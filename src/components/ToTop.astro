@@ -1,0 +1,12 @@
+<button type="button" class="to-top" aria-label="回到頁首" title="回到頁首"></button>
+<script>
+  // 捲動超過約半個畫面才顯示
+  const btn = document.querySelector<HTMLButtonElement>('.to-top')!;
+  const update = () => btn.classList.toggle('show', window.scrollY > window.innerHeight / 2);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  btn.addEventListener('click', () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+</script>

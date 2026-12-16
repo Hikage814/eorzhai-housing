@@ -47,10 +47,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       </div>
     </section>
 
-    <!-- WHY -->
+    <!-- ENJOY -->
     <section class="section alt" id="why">
       <div class="container">
-        <header class="sec-head"><p class="en">WHY</p><h2 class="h2">入居與參觀，各有收穫</h2></header>
+        <header class="sec-head"><p class="en">ENJOY</p><h2 class="h2">入居與參觀，各有收穫</h2></header>
         <div class="cols-2">
           <div class="why-col">
             <h3 class="h3">入居者</h3>
@@ -136,8 +136,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           {theme?.recruit_start && (
             <div class="tl-seg recruit"><p class="h3">企劃籌備期</p><p class="small muted">{fmtDate(theme.recruit_start)} 起，居民招募</p></div>
           )}
-          <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">{theme ? `${fmtDate(theme.make_start)}～${fmtDate(theme.public_start)}` : '約 1 個月'}，不公開全貌</p></div>
-          <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">{theme ? `${fmtDate(theme.public_start)}～${fmtDate(theme.public_end)}` : '製作期間結束後，公開 2 個月'}</p></div>
+          <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">{theme ? `${fmtDate(theme.make_start)} ～ ${fmtDate(theme.public_start)}` : '約 1 個月'}，不公開全貌</p></div>
+          <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">{theme ? `${fmtDate(theme.public_start)} ～ ${fmtDate(theme.public_end)}` : '製作期間結束後，公開 2 個月'}</p></div>
         </div>
       </div>
     </section>
@@ -152,10 +152,6 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           <dt>伺服器</dt><dd>{site.server}</dd>
           <dt>門牌</dt><dd>{site.address}</dd>
         </dl>
-        <div class="access-links small">
-          <p>Discord：<a href={site.discord} {...ext}>{site.discord.replace('https://', '')}</a></p>
-          <p>{site.hashtags.join('　')}</p>
-        </div>
       </div>
     </section>
   </main>

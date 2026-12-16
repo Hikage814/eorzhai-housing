@@ -112,6 +112,8 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .work-player{font-size:var(--fs-small);color:var(--c-ink-2)}
 .work-embed{min-height:200px;display:grid;place-items:center;padding:var(--s-5);background:var(--c-surface-2);text-align:center}
 .work-embed .btn{background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-ink)}
+/* 窄螢幕縮小左右留白：Threads 嵌入框太窄時，內文右側會被切掉 */
+@media(max-width:600px){.work-embed{padding-inline:var(--s-2)}}
 
 /* ---- 分頁 ---- */
 .pager{display:flex;gap:var(--s-2);justify-content:center;list-style:none;padding:0}
@@ -128,6 +130,9 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .notice{display:grid;grid-template-columns:auto 1fr;gap:var(--s-3);padding:var(--s-4) var(--s-5);background:var(--c-surface);border-left:4px solid var(--c-aqua);font-size:var(--fs-small)}
 .notice::before{content:"";width:12px;height:12px;margin-top:.6em;background:var(--c-aqua);clip-path:var(--diamond)}
 .notice.warn{border-left-color:var(--c-coral)}.notice.warn::before{background:var(--c-coral)}
+/* 每句是一個區塊：優先在句號處換行；連結文字不拆行 */
+.notice p span{display:inline-block}
+.notice a,.lead a{white-space:nowrap}
 
 /* ---- 表單嵌入框 ---- */
 .form-frame{background:var(--c-surface);padding:var(--s-3);box-shadow:inset 0 0 0 1px var(--c-line)}
@@ -178,3 +183,25 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 
 /* 主題卡期數：貼近下方的主題名稱 */
 .theme-card .theme-no{letter-spacing:.2em;margin-bottom:calc(var(--s-2) * -1)}
+
+/* 回到頁首：右下角懸浮，捲動後才出現（visibility 讓隱藏時無法聚焦）；白邊讓它在深色頁尾上仍清楚 */
+.to-top{position:fixed;right:var(--s-4);bottom:var(--s-4);z-index:20;width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid #fff;background:var(--c-ink);color:#fff;cursor:pointer;
+ opacity:0;visibility:hidden;transition:opacity var(--t),visibility var(--t),background var(--t)}
+.to-top::before{content:"";width:11px;height:11px;border:solid currentColor;border-width:2px 0 0 2px;transform:translateY(3px) rotate(45deg)}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{background:var(--c-aqua-text)}
+/* 手機版頁尾加高，避免按鈕蓋住版權文字 */
+@media(max-width:600px){.footer{padding-bottom:var(--s-9)}}
+
+/* 主題頁與房間頁標題區（公版）：主圖置中裁切鋪滿，蓋深青遮罩、白字；任何圖片的色調都壓到同一範圍 */
+.banner-head{position:relative;isolation:isolate;overflow:hidden;background:var(--c-night);color:#fff}
+.head-banner{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.banner-head::after{content:"";position:absolute;inset:0;z-index:-1;background:#0f2f2ecc}
+/* 圖片讀取失敗：深青底配淡色菱形 */
+.banner-head.no-image::after{display:none}
+.banner-head.no-image::before{content:"";position:absolute;z-index:-1;right:8%;top:50%;height:70%;aspect-ratio:1;translate:0 -50%;background:var(--c-aqua);opacity:.16;clip-path:var(--diamond)}
+.banner-head a{color:#fff}
+.banner-head a:hover{color:var(--c-aqua)}
+.banner-head .muted,.banner-head .sec-head .en{color:#cfe3de}
+.banner-head .badge-recruit{background:var(--c-bg);color:var(--c-ink)}
+.banner-head .badge-end{box-shadow:inset 0 0 0 1px #cfe3de;color:#cfe3de}

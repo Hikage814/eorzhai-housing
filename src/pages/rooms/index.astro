@@ -2,12 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import { rooms, roomLabel } from '../../lib/data';
 const sorted = [...rooms].sort((a, b) => a.room.localeCompare(b.room));
-const groups = new Map<string, typeof sorted>();
+// 依房號每 15 間一組（1–15、16–30…）
+const buckets = new Map<number, typeof sorted>();
 for (const r of sorted) {
-  const lo = Math.floor((Number(r.room) - 1) / 50) * 50 + 1;
-  const key = `${lo}–${lo + 49} 號室`;
-  groups.set(key, [...(groups.get(key) ?? []), r]);
+  const i = Math.floor((Number(r.room) - 1) / 15);
+  buckets.set(i, [...(buckets.get(i) ?? []), r]);
 }
+// 標題取該組實際的首尾房號，不足 15 間時編號跟著縮短
+const groups = [...buckets.values()].map((list) => {
+  const first = Number(list[0].room);
+  const last = Number(list[list.length - 1].room);
+  return { range: first === last ? `${first} 號室` : `${first}–${last} 號室`, list };
+});
 ---
 <Base title="房間｜艾歐宅亞" description="艾歐宅亞的房號與玩家 ID 列表。">
   <main>
@@ -18,7 +24,7 @@ for (const r of sorted) {
     <section class="section alt" style="padding-block:var(--s-8)">
       <div class="container">
         {sorted.length === 0 && <p class="empty">房間資料整理中。</p>}
-        {[...groups].map(([range, list]) => (
+        {groups.map(({ range, list }) => (
           <div class="room-range">
             <h2 class="h3" style="margin-bottom:var(--s-4)">{range}</h2>
             <ul class="room-grid">

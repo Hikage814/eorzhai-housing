@@ -24,7 +24,7 @@ const list = [...themes].reverse();
                   <span class={`badge ${cls}`} style="justify-self:start">{label}</span>
                   {t.no && <p class="small muted theme-no">{themeNoLabel(t.no)}</p>}
                   <h2 class="h3">{t.name}</h2>
-                  <p class="small muted">製作 {fmtDate(t.make_start)}～{fmtDate(t.public_start)}<br />公開 {fmtDate(t.public_start)}～{fmtDate(t.public_end)}<br />{worksOfTheme(t.id).length} 件作品</p>
+                  <p class="small muted">製作 {fmtDate(t.make_start)} ～ {fmtDate(t.public_start)}<br />公開 {fmtDate(t.public_start)} ～ {fmtDate(t.public_end)}<br />{worksOfTheme(t.id).length} 件作品</p>
                 </div>
               </a>
             );

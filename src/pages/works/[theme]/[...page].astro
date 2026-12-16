@@ -1,10 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Visiting from '../../../components/Visiting.astro';
 import WorkCard from '../../../components/WorkCard.astro';
 import EmbedScript from '../../../components/EmbedScript.astro';
-import { site, rooms, themes, worksOfTheme, roomOf, perPage, statusLabel, fmtDate } from '../../../lib/data';
+import { site, rooms, themes, worksOfTheme, roomOf, bannerOf, perPage, statusLabel, fmtDate } from '../../../lib/data';
 
 // 依房號區間分頁（1–15、16–30…）：區間固定，當期沒參與的房號不遞補
 const lastRoom = Math.max(site.roomCount, ...rooms.map((r) => Number(r.room)));
@@ -32,11 +33,14 @@ const href = (i: number) => (i === 0 ? base : `${base}/${i + 1}`);
 ---
 <Base title={`${theme.name}｜作品｜艾歐宅亞`} description={`艾歐宅亞「${theme.name}」的作品。`}>
   <main>
-    <div class="container page-head">
-      <p class="small"><a href="/works">← 全部主題</a></p>
-      <header class="sec-head" style="margin-top:var(--s-4)"><p class="en">THEME</p><h1 class="h2">{theme.name}</h1></header>
-      <p class="meta-line small muted"><span class={`badge ${cls}`}>{label}</span><span>公開 {fmtDate(theme.public_start)}～{fmtDate(theme.public_end)}</span></p>
-      {theme.description && <p class="lead" style="margin-top:var(--s-4)">{theme.description}</p>}
+    <div class="banner-head">
+      <Image class="head-banner" onerror="this.parentElement.classList.add('no-image');this.remove()" src={bannerOf(theme)} alt="" widths={[800, 1280, 1920]} sizes="100vw" />
+      <div class="container page-head">
+        <p class="small"><a href="/works">← 全部主題</a></p>
+        <header class="sec-head" style="margin-top:var(--s-4)"><p class="en">THEME</p><h1 class="h2">{theme.name}</h1></header>
+        <p class="meta-line small muted"><span class={`badge ${cls}`}>{label}</span><span>公開 {fmtDate(theme.public_start)} ～ {fmtDate(theme.public_end)}</span></p>
+        {theme.description && <p class="lead" style="margin-top:var(--s-4)">{theme.description}</p>}
+      </div>
     </div>
     <section class="section alt" style="padding-block:var(--s-8)">
       <div class="container room-layout">

@@ -4,7 +4,7 @@ import worksRaw from '../data/works.json';
 import themesRaw from '../data/themes.json';
 
 export type Platform = 'threads' | 'x' | 'other';
-export interface Room { room: string; player: string; intro?: string; links?: { label: string; url: string }[] }
+export interface Room { room: string; player: string; intro?: string; banner?: string; links?: { label: string; url: string }[] }
 export interface Theme { id: string; name: string; banner: string; description?: string; make_start: string; public_start: string; public_end: string; status: 'past' | 'recruit' | 'make' | 'open'; no?: number; recruit_start?: string }
 export interface Work { theme: string; room: string; post: string; title?: string; platform: Platform }
 
@@ -48,6 +48,10 @@ const works: Work[] = (worksRaw as Omit<Work, 'platform'>[]).map((w) => {
 }).sort((a, b) => a.room.localeCompare(b.room));
 
 export { site, rooms, themes, works, perPage };
+// 房間主圖（選填）：外部圖床網址；開頭為 / 的站內路徑僅供示範資料使用
+for (const r of rooms) {
+  if (r.banner && !/^(https:\/\/|\/(?!\/))/.test(r.banner)) fail(`房號 ${r.room} 的 banner 須為 https 網址：${r.banner}`);
+}
 // 畫面顯示用：資料與網址維持三位數（"001"），顯示時去掉前面的 0
 export const roomLabel = (id: string) => `${Number(id)} 號室`;
 export const roomOf = (id: string) => rooms.find((r) => r.room === id)!;
@@ -61,3 +65,8 @@ export const fmtDate = (s: string) => s.slice(0, 10).replace(/-/g, '/');
 
 const banners = import.meta.glob<{ default: ImageMetadata }>('../assets/banners/*', { eager: true });
 export const bannerOf = (t: Theme) => banners[`../assets/banners/${t.banner}`]?.default ?? fail(`找不到主題 banner：${t.banner}`);
+// 主題主視覺固定 1920×960，建置時一次檢查所有主題
+for (const t of themes) {
+  const { width, height } = bannerOf(t);
+  if (width !== 1920 || height !== 960) fail(`主題 ${t.id} 的主視覺須為 1920×960，目前是 ${width}×${height}`);
+}
