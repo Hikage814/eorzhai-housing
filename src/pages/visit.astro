@@ -2,24 +2,41 @@
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 const form = site.visitForm;
+// 注意事項內文逐字取自 Notion「參觀者注意事項」，修改時請與原文件同步
 ---
 <Base title="參觀與直播｜艾歐宅亞" description="參觀艾歐宅亞房間與實況直播的注意事項，並可預約直播，通知會轉發給住戶。">
   <main>
     <div class="narrow page-head">
-      <header class="sec-head"><p class="en">VISIT</p><h1 class="h2">參觀與直播</h1></header>
-      <p class="lead">歡迎到房間參觀，也歡迎在 YouTube、Twitch 等平台介紹作品或直播。請先看下面的約定。</p>
+      <header class="sec-head"><p class="en">VISIT</p><h1 class="h2">參觀作品・直播注意事項</h1></header>
+      <p class="lead">非常歡迎大家透過 YouTube、Twitch 等平台介紹作品或進行直播！<br />為了讓所有參與者都能自在、愉快地享受參觀過程，請在直播或參觀時遵守以下指南。</p>
     </div>
 
     <section class="section alt" style="padding-block:var(--s-8)">
       <div class="narrow">
-        <h2 class="h3" style="margin-bottom:var(--s-4)">參觀與直播的約定</h2>
-        <ul class="diamonds stack" style="--x:0">
-          <li>直播前最好提早 24 小時告知，下方可直接預約。</li>
-          <li>遵守 FF14 官方規範與著作物利用條件；直播的 BGM 建議只用遊戲音。</li>
-          <li>建議把其他玩家的角色名稱設為不顯示。</li>
-          <li>避免批評或中傷作品與創作者。想分享想法很歡迎，也請尊重不同的詮釋。</li>
-          <li>未經屋主同意，不可以用房內造景錄製無關的創作影片（直播精華與 VOD 可以）。</li>
-        </ul>
+        <div class="rule-block">
+          <h2 class="h3">歡迎事先告知直播預定</h2>
+          <p>您可以將直播預定分享給《艾歐宅亞》的入居者，讓大家知道即將進行的參觀直播。<br />(請提早24小時告知。)</p>
+        </div>
+        <div class="rule-block">
+          <h2 class="h3">請遵守 FF14 官方相關規範</h2>
+          <p>直播內容請遵守《FINAL FANTASY XIV》的官方使用規範及著作物利用條件。<br />另外，建議將直播背景音樂設定為僅播放遊戲內音訊，在遵守相關規範的同時，也能好好享受作品原本想呈現的氛圍。</p>
+        </div>
+        <div class="rule-block">
+          <h2 class="h3">請留意其他玩家的角色名稱顯示</h2>
+          <p>參觀房屋時，屋內可能會有沒有參與直播的其他玩家。<br />因此，建議將其他玩家的角色名稱設定為不顯示，以尊重其他玩家的隱私。<br />至於參與直播的隊伍等，以及自己的角色名稱，則可以依照個人喜好自由選擇是否顯示。</p>
+        </div>
+        <div class="rule-block">
+          <h2 class="h3">請避免批評或中傷作品及創作者</h2>
+          <p>每一間房間的裝潢，都蘊含著創作者個人的喜好、想法與巧思。<br />比起負面的批評，更希望大家能以正面的態度欣賞作品。<br />讓創作者與觀看直播的觀眾，都能一起享受愉快的參觀時光。</p>
+          <p>每個人對於裝潢作品，都可能有不同的感受與理解。<br />歡迎分享自己的想法與觀點，同時也請尊重創作者及其他觀眾的不同詮釋，讓大家都能自在地享受作品。</p>
+        </div>
+        <div class="rule-block">
+          <h2 class="h3">禁止未經同意使用房間內造景來錄製影片</h2>
+          <p>如果您是影音創作者，禁止在未經房間屋主的同意之下使用房間內的造景、裝潢來錄製影片，例如使用房間內造景錄製其他不相關的創作影片。<br />（參觀直播的短片精華、VOD是可以的。）</p>
+        </div>
+        <div class="rule-block">
+          <p>希望大家在遵守以上規範的前提下，享受《艾歐宅亞》的參觀活動。<br />感謝理解與配合！</p>
+        </div>
         <div style="margin-top:var(--s-6)">
           <dl class="address" style="width:auto;justify-items:start;text-align:left">
             <dt>伺服器</dt><dd>{site.server}</dd>

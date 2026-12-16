@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>設計規範｜艾歐宅亞</title>
-<link rel="stylesheet" href="tokens.css">
-<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<link rel="stylesheet" href="../src/styles/components.css">
+<link rel="stylesheet" href="../src/styles/home.css">
 <style>
 .guide-nav{position:sticky;top:0;z-index:40;background:#eaf5f1f0;backdrop-filter:blur(6px);border-bottom:1px solid var(--c-line)}
 .guide-nav ul{display:flex;gap:var(--s-5);list-style:none;padding:12px var(--gutter);overflow-x:auto;font-size:var(--fs-small);white-space:nowrap}
@@ -49,7 +50,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 <header class="container spec-title">
   <p class="en">Design System</p>
   <h1 class="h2" style="margin-top:var(--s-3)">艾歐宅亞 設計規範</h1>
-  <p class="lead muted" style="margin-top:var(--s-4);max-width:var(--measure)">以「薄荷三晶」為基礎。所有數值都定義在 <span class="token">tokens.css</span>，元件寫在 <span class="token">components.css</span>，實作 Astro 時直接沿用。</p>
+  <p class="lead muted" style="margin-top:var(--s-4);max-width:var(--measure)">以「薄荷三晶」為基礎。本頁直接載入網站使用的 <span class="token">src/styles/</span>：數值在 <span class="token">tokens.css</span>，元件在 <span class="token">components.css</span>，頁面專用樣式在 <span class="token">home.css</span>。</p>
 </header>
 
 <!-- ========== 原則 ========== -->
@@ -59,7 +60,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <div class="cols">
     <div class="stage"><p class="h3">一個形狀：菱形</p><p class="small muted" style="margin-top:8px">水晶窗口、項目符號、狀態徽章、流程標記、展開箭頭全部用菱形。除此之外頁面保持直角方格，菱形才會被記住。</p></div>
     <div class="stage"><p class="h3">一個行動色：珊瑚橘</p><p class="small muted" style="margin-top:8px">珊瑚橘只用在「我要入居」等要玩家行動的地方和焦點框。以太綠與深青負責其餘一切，頁面上的珊瑚橘越少越有效。</p></div>
-    <div class="stage"><p class="h3">一個動態時刻</p><p class="small muted" style="margin-top:8px">只有首頁 Hero 的菱形載入動畫。其餘只做回應操作的變化（懸停、展開、對焦），不做捲動進場。</p></div>
+    <div class="stage"><p class="h3">克制的動態</p><p class="small muted" style="margin-top:8px">首頁 Hero 的菱形載入與視差、ACCESS 背景的輕微視差、貼文載入中的菱形。其餘只回應操作（懸停、展開、對焦），不做捲動進場。</p></div>
   </div>
 </div></section>
 
@@ -77,7 +78,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
     <div class="sw"><i style="background:#4fc2b0"></i><div><b>以太綠 aqua</b><span class="token">#4fc2b0</span><br>裝飾、徽章底<br><span class="ok">深青字 5.6:1</span></div></div>
     <div class="sw"><i style="background:#17766a"></i><div><b>以太綠（文字版）</b><span class="token">#17766a</span><br>連結文字<br><span class="ok">對 bg 4.9:1</span></div></div>
     <div class="sw"><i style="background:#ff7f61"></i><div><b>珊瑚橘 coral</b><span class="token">#ff7f61</span><br>主要 CTA、焦點框<br><span class="ok">深青字 4.9:1</span></div></div>
-    <div class="sw"><i style="background:#b83a20"></i><div><b>珊瑚橘（文字版）</b><span class="token">#b83a20</span><br>錯誤文字等<br><span class="ok">對白 5.7:1</span></div></div>
+    <div class="sw"><i style="background:#b83a20"></i><div><b>珊瑚橘（文字版）</b><span class="token">#b83a20</span><br>錯誤文字、規範重要警告<br><span class="ok">對白 5.7:1</span></div></div>
     <div class="sw"><i style="background:#0f2f2e"></i><div><b>夜青 night</b><span class="token">#0f2f2e</span><br>頁尾、深色帶</div></div>
   </div>
   <p class="sub">與初版 V3 不同的地方</p>
@@ -112,7 +113,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 <!-- ========== 間距與形狀 ========== -->
 <section class="spec" id="space"><div class="container">
   <h2>間距與形狀</h2>
-  <p class="why">4px 為基準。區塊之間用大間距分隔，不靠分隔線與底色硬切。</p>
+  <p class="why">4px 為基準。區塊之間用大間距分隔，需要時以交錯的淡薄荷底色區分。</p>
   <div class="stage bg"><div class="row" style="align-items:flex-end;gap:var(--s-5)">
     <div><div style="width:4px;height:4px;background:var(--c-ink)"></div><span class="small">s-1 4</span></div>
     <div><div style="width:8px;height:8px;background:var(--c-ink)"></div><span class="small">s-2 8</span></div>
@@ -157,13 +158,13 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <h2>按鈕與導覽</h2>
   <p class="why">一個畫面只有一個珊瑚橘按鈕。其餘用深青外框或文字連結。</p>
   <div class="stage bg"><div class="row">
-    <a class="btn btn-primary" href="#">我要入居</a><a class="btn btn-secondary" href="#">瀏覽作品</a><a class="link-arrow" href="#">前往貼文</a><a class="btn btn-primary btn-sm" href="#">我要入居</a></div></div>
+    <a class="btn btn-primary" href="#">我要入居</a><a class="btn btn-secondary" href="#">瀏覽作品</a><a class="link-arrow" href="#">前往貼文</a><a class="btn btn-secondary btn-sm" href="#">我要入居</a></div></div>
   <p class="small muted" style="margin-top:var(--s-3)">懸停：兩種按鈕都變深青底白字。鍵盤對焦：3px 珊瑚橘外框。按鈕文字用「我要入居」「瀏覽作品」這類動詞，不用「提交」「了解更多」。</p>
   <p class="sub">導覽列</p>
   <div class="stage bg" style="padding:0"><nav class="nav" aria-label="示意"><b>艾歐宅亞</b>
-    <ul><li><a href="#">關於</a></li><li><a href="#">參加流程</a></li><li><a href="#">現在主題</a></li><li><a href="#" aria-current="page">作品</a></li><li><a href="#">參觀與直播</a></li><li><a href="#">規範</a></li></ul>
-    <a class="btn btn-primary btn-sm" href="#">我要入居</a></nav></div>
-  <p class="small muted" style="margin-top:var(--s-3)">目前頁面用珊瑚橘底線標示。手機（760px 以下）收起連結，只留名稱與「我要入居」；選單用 <span class="token">&lt;dialog&gt;</span> 開啟。</p>
+    <ul><li><a href="#">關於</a></li><li><a href="#">參加流程</a></li><li><a href="#">FAQ</a></li><li><a href="#">現在主題</a></li><li><a href="#">作品</a></li><li><a href="#">參觀與直播</a></li><li><a href="#">規範</a></li></ul>
+    <a class="btn btn-secondary btn-sm" href="#">我要入居</a></nav></div>
+  <p class="small muted" style="margin-top:var(--s-3)">導覽列固定在頂端；懸停以珊瑚橘底線標示。導覽列的「我要入居」用深青外框。手機（760px 以下）收起連結，改由「選單」按鈕展開。</p>
 </div></section>
 
 <!-- ========== 首頁元件 ========== -->
@@ -179,45 +180,52 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 
   <p class="sub">FAQ</p>
   <div class="stage bg"><div class="faq">
-    <details open><summary>入居需要什麼條件？</summary><div class="a">任意職業 50 級以上、軍階少甲士以上，持有 30 萬 Gil。土地所有情況不限。</div></details>
+    <details open><summary>入居需要什麼條件？</summary><div class="a">任意職業或特職 50 級以上、軍階少甲士以上，並備有 30 萬 Gil。土地所有情況不限。</div></details>
     <details><summary>一定要配合主題嗎？</summary><div class="a">不用。主題自由參加，不強迫配合。</div></details>
     <details><summary>可以只參觀嗎？</summary><div class="a">入居的角色必須加入公會，不開放純參觀用途。想看作品請看作品頁。</div></details></div></div>
 
-  <p class="sub">THEME：時程條</p>
-  <div class="stage bg"><p class="h3">目前主題名稱 <span class="badge badge-make" style="vertical-align:middle;margin-left:8px">製作中</span></p>
-    <div class="timeline">
-      <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">1 個月，不公開全貌</p></div>
-      <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">前一天台灣時間 20:00 統一公開，之後公開 2 個月</p></div></div></div>
-  <p class="small muted" style="margin-top:var(--s-3)">色條對應狀態：珊瑚橘＝製作中、以太綠＝公開中、淡青＝已結束。兩段交界的菱形是「公開前一天 20:00」。</p>
+  <p class="sub">THEME：主題名片卡與時程條</p>
+  <div class="stage bg">
+    <a class="theme-namecard" href="#"><img src="sample.webp" alt="主題主視覺示意"><div class="info"><p class="no">第一期</p><p class="name">主題名稱</p><span class="badge badge-recruit">招募中</span></div></a>
+    <div class="timeline has-recruit">
+      <div class="tl-seg recruit"><p class="h3">企劃籌備期</p><p class="small muted">起始日起，居民招募</p></div>
+      <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">起日～公開日，不公開全貌</p></div>
+      <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">起日～迄日</p></div></div></div>
+  <p class="small muted" style="margin-top:var(--s-3)">名片卡：左圖右文，圖片保持原比例，文字不疊在圖上。色條：深青＝籌備期（僅第一期）、珊瑚橘＝製作中、以太綠＝公開中。</p>
 </div></section>
 
 <!-- ========== 作品元件 ========== -->
 <section class="spec" id="works"><div class="container">
   <h2>作品元件</h2>
-  <p class="why">核心目的是讓玩家知道「去哪裡、找哪一間」。房號是卡片最大的字，貼文預覽延遲載入。</p>
+  <p class="why">核心目的是讓玩家知道「去哪裡、找哪一間」。房號是卡片最大的字，貼文預覽自動載入。</p>
 
-  <p class="sub">主題 banner 卡（作品總覽）</p>
-  <a class="theme-card" href="#"><div class="pic" style="background-image:url(sample.webp)"></div>
-    <div class="body"><span class="badge badge-open" style="justify-self:start">公開中</span><h3 class="h3">主題名稱</h3><p class="small muted">製作 2026/12/01 – 12/31　公開 2027/01/01 – 02/28</p><span class="link-arrow">看這期作品</span></div></a>
+  <p class="sub">主題卡（作品總覽）</p>
+  <a class="theme-card" href="#"><div class="pic"><img src="sample.webp" alt="主題主視覺示意"></div>
+    <div class="body"><span class="badge badge-open" style="justify-self:start">公開中</span><p class="small muted theme-no">第一期</p><h3 class="h3">主題名稱</h3><p class="small muted">製作 起日～迄日<br>公開 起日～迄日<br>12 件作品</p></div></a>
 
   <p class="sub">作品卡：三種狀態</p>
-  <div class="works">
-    <article class="work"><header class="work-head"><a class="work-room" href="#">012</a><span class="work-player">玩家 ID</span></header>
-      <div class="work-embed"><div><p class="small muted" style="margin-bottom:12px">貼文預覽尚未載入</p><button class="btn btn-sm">載入預覽</button></div></div>
-      <footer class="work-foot"><span class="muted">Threads</span><a href="#">前往貼文</a></footer></article>
-    <article class="work"><header class="work-head"><a class="work-room" href="#">027</a><span class="work-player">玩家 ID</span></header>
-      <div class="work-embed"><p class="small muted">預覽載入失敗，請直接前往貼文</p></div>
-      <footer class="work-foot"><span class="muted">X</span><a href="#">前往貼文</a></footer></article>
-    <article class="work"><header class="work-head"><a class="work-room" href="#">031</a><span class="work-player">玩家 ID</span></header>
-      <div class="work-embed"><p class="small muted">此平台不提供內嵌預覽</p></div>
-      <footer class="work-foot"><span class="muted">Instagram</span><a href="#">前往貼文</a></footer></article>
-  </div>
-  <p class="small muted" style="margin-top:var(--s-3)">依序是：待載入（點擊或捲到可視範圍才載入）、載入失敗（退回純連結）、不支援的平台（只顯示連結）。每頁 20 筆，桌機約三欄。</p>
+  <div class="stage bg"><div class="room-layout" style="grid-template-columns:minmax(0,1fr)">
+    <div class="works">
+      <article class="work"><header class="work-head"><a class="work-room" href="#">12 號室</a><span class="work-title">作品名</span><span class="work-player">玩家 ID</span></header>
+        <div class="work-embed"><div class="embed-loading" role="status" aria-label="預覽載入中"><i></i><i></i><i></i></div></div></article>
+      <article class="work"><header class="work-head"><a class="work-room" href="#">27 號室</a><span class="work-player">玩家 ID</span></header>
+        <div class="work-embed"><p class="small muted">預覽載入失敗。<a href="#">前往貼文</a></p></div></article>
+      <article class="work"><header class="work-head"><a class="work-room" href="#">31 號室</a><span class="work-player">玩家 ID</span></header>
+        <div class="work-embed"><p class="small muted">這個平台不提供內嵌預覽。<a href="#">前往貼文</a></p></div></article>
+    </div></div></div>
+  <p class="small muted" style="margin-top:var(--s-3)">依序是：載入中（卡片接近畫面時自動載入，不需點擊）、載入失敗（10 秒內沒出現內嵌框）、不支援的平台。標題列左側是房號與作品名（選填），右側是玩家 ID；卡片沒有頁尾列。每行固定一張、寬度上限 640px。</p>
 
-  <p class="sub">分頁</p>
-  <ul class="pager"><li><a href="#" aria-label="上一頁">‹</a></li><li><a href="#" aria-current="page">1</a></li><li><a href="#">2</a></li><li><a href="#">3</a></li><li><a href="#" aria-label="下一頁">›</a></li></ul>
+  <p class="sub">房號區間導覽（主題頁）與期數選單（房間頁）</p>
+  <div class="stage bg"><div class="cols">
+    <nav class="room-nav" aria-label="房號區間示意" style="position:static"><p class="small muted">房間</p><ul><li><a href="#" aria-current="page">1–15 號室</a></li><li><a href="#">16–30 號室</a></li><li><a href="#">31–45 號室</a></li></ul></nav>
+    <nav class="room-nav" aria-label="期數示意" style="position:static"><p class="small muted">主題</p><ul><li><a href="#" aria-current="true">第二期 主題名稱</a></li><li><span class="no-work">第一期 主題名稱</span></li></ul></nav></div></div>
+  <p class="small muted" style="margin-top:var(--s-3)">桌機在左側並隨捲動固定，窄螢幕改在上方。沒有投稿的期數以灰底顯示、不可點。</p>
+
+  <p class="sub">房號列表（房間總覽）</p>
+  <div class="stage bg"><ul class="room-grid"><li><a href="#"><b>1 號室</b><span>玩家 ID</span></a></li><li><a href="#"><b>2 號室</b><span>玩家 ID</span></a></li></ul></div>
+
   <p class="sub">空狀態</p>
-  <div class="stage bg"><p>作品將於公開日後陸續上架。</p><p class="small muted">公開時間：前一天台灣時間 20:00。想先入居？<a href="#">看入居流程</a></p></div>
+  <div class="stage bg"><p class="empty">作品將於公開日後陸續上架。</p></div>
 </div></section>
 
 <!-- ========== 資訊元件 ========== -->
@@ -228,8 +236,17 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <div class="stage bg" style="display:grid;justify-items:center"><dl class="address"><dt>伺服器</dt><dd>繁體中文服 鳳凰</dd><dt>門牌</dt><dd>薰衣草苗圃 6 區 12 號</dd></dl></div>
   <p class="sub">提示框</p>
   <div class="cols">
-    <div class="notice"><p>填寫的內容會轉發到住戶的 Discord 頻道。</p></div>
-    <div class="notice warn"><p>貼文預覽由 Threads、X 提供，載入時會使用它們的腳本與 cookie。</p></div></div>
+    <div class="notice"><p>想實地走訪？到伺服器與門牌，點門牌就能進入。</p></div>
+    <div class="notice warn"><p>珊瑚橘版本，用於需要特別留意的提醒。</p></div></div>
+  <p class="sub">條件表（規範頁）</p>
+  <table class="spec-table"><tr><th>等級</th><td>任意職業或特職 50 級以上</td></tr><tr><th>費用</th><td>30 萬 Gil</td></tr></table>
+  <p class="sub">規範項目（規範頁、參觀頁）</p>
+  <div class="stage bg"><div class="rule-block">
+    <h3 class="h3">項目標題</h3>
+    <p>一般內文。</p>
+    <p class="text-alert">重要警告用珊瑚橘文字版。</p>
+    <p class="muted">補充說明用次要文字色。</p>
+    <p class="text-mark">※ 標示框用淡黃底 #fbefc6。</p></div></div>
   <p class="sub">表單嵌入框</p>
   <div class="form-frame"><div style="min-height:120px;display:grid;place-items:center;color:var(--c-ink-2);font-size:14px">Google 表單 iframe（開新分頁填寫：<a href="#">備用連結</a>）</div></div>
   <p class="sub">頁尾</p>
@@ -245,17 +262,17 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <table>
     <tr><th>類別</th><th>規則</th></tr>
     <tr><td>斷點</td><td>760px 以下為手機版（導覽收起、流程改直排、卡片單欄）；其餘用 <span class="token">auto-fill</span> 自動排欄，不另設斷點</td></tr>
-    <tr><td>Hero 動態</td><td>菱形載入時由小放大淡入，中間先、兩側依序，約 0.9 秒。這是唯一的非操作動態</td></tr>
-    <tr><td>互動動態</td><td>懸停顏色 0.25 秒；FAQ 展開時箭頭旋轉；其餘不加</td></tr>
+    <tr><td>Hero 動態</td><td>菱形載入時由小放大淡入，中間先、兩側依序；三個菱形與標題隨捲動與游標輕微位移（視差）</td></tr>
+    <tr><td>互動動態</td><td>懸停顏色 0.25 秒；FAQ 展開時箭頭旋轉；ACCESS 背景視差；貼文載入中三顆菱形依序亮起</td></tr>
     <tr><td>減少動態</td><td>系統設為「減少動態」時，所有動畫時間歸零（<span class="token">prefers-reduced-motion</span>）</td></tr>
     <tr><td>鍵盤</td><td>所有互動元素可用 Tab 到達，對焦框 3px 珊瑚橘，不得移除</td></tr>
-    <tr><td>點擊區域</td><td>手機上按鈕與分頁至少 44 × 44px</td></tr>
+    <tr><td>點擊區域</td><td>手機上按鈕、選單與房號區間至少 44 × 44px</td></tr>
     <tr><td>狀態不靠顏色</td><td>徽章一律是「菱形＋文字」，色條旁一定有文字說明</td></tr>
     <tr><td>圖片</td><td>主題 banner 與 Hero 截圖都要有 <span class="token">alt</span>；裝飾性菱形框用空 alt</td></tr>
     <tr><td>文字疊圖</td><td>Hero 標題疊在截圖上時，用薄荷白描邊（四方向 3px）確保可讀；換正式截圖後要再驗證</td></tr>
     <tr><td>外部連結</td><td>新分頁開啟，加 <span class="token">rel="noopener noreferrer"</span></td></tr></table>
   <p class="sub">文案</p>
-  <div class="dd"><div class="y"><b>要這樣</b>按鈕寫動詞：「我要入居」「載入預覽」「前往貼文」。同一個動作全站同一個名稱。</div>
+  <div class="dd"><div class="y"><b>要這樣</b>按鈕寫動詞：「我要入居」「瀏覽作品」「加入 Discord」。同一個動作全站同一個名稱。</div>
     <div class="n"><b>不要這樣</b>「提交」「點擊這裡」「了解更多」；狀態文字不要賣關子，寫清楚「製作中」「公開中」。</div></div>
 </div></section>
 </body>

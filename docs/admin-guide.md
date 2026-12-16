@@ -74,6 +74,24 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 建置時若 `theme` 或 `room` 對不上，或網址無效，`npm run build` 會直接報錯並指出哪一筆。
 
+## 修改規範文字
+
+規範文字不在 JSON 裡，直接寫在頁面檔，逐字照 Notion 原文：
+
+| 頁面 | 檔案 | Notion 原文 |
+|---|---|---|
+| `/rules` | `src/pages/rules.astro` | 入居者注意事項（購買條件表來自企劃主頁） |
+| `/visit` | `src/pages/visit.astro` | 參觀者注意事項 |
+
+每個項目是一個 `<div class="rule-block">`，標題用 `<h2 class="h3">`，一段一個 `<p>`，段內換行用 `<br />`。原文有格式時加上 class：
+
+| 原文格式 | 寫法 |
+|---|---|
+| 紅字 | `class="text-alert"` |
+| 灰字 | `class="muted"` |
+| 底色標示 | `class="text-mark"` |
+| 粗體 | `<strong>` |
+
 ## 更新流程
 
 1. 改 JSON 或放入圖片。
@@ -87,7 +105,7 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 - `public/robots.txt` 目前禁止搜尋引擎收錄；內容正式後把 `Disallow: /` 改成 `Allow: /`。
 - `src/assets/hero-sample.webp` 是參考截圖，不是正式素材（首頁 Hero 與 ACCESS 背景都用它）。換上正式截圖後，要重調首頁 Hero 三個菱形的裁切（`src/styles/home.css` 的 `.trio .a/.b/.c` 的 `--p`、`--z`），並確認標題疊圖仍清楚可讀。
 - `site.json` 的 `joinForm`、`visitForm` 尚未填。
-- 規範頁的「部隊儲物櫃」規則、首頁 FAQ 的正式內容尚待補。
+- 首頁 FAQ 的正式內容尚待補。
 
 ## 連結失效
 

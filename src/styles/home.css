@@ -83,8 +83,12 @@ section[id]{scroll-margin-top:64px}
 .page-head h1{margin:0}
 .page-head .lead{max-width:var(--measure)}
 .rule-block+.rule-block{margin-top:var(--s-8)}
-.rule-block .h3{margin-bottom:var(--s-4)}
-.rule-block li+li{margin-top:var(--s-3)}
+.rule-block .h3{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-4);padding:var(--s-3) var(--s-4);font-size:clamp(20px,2.4vw,26px);background:var(--c-surface);border-left:6px solid var(--c-aqua)}
+.rule-block .h3::before{content:"";flex:none;width:.55em;height:.55em;background:var(--c-coral);clip-path:var(--diamond)}
+.rule-block li+li,.rule-block p+p{margin-top:var(--s-3)}
+.rule-block .text-alert{color:var(--c-coral-text)}
+.rule-block .text-alert a{color:inherit;text-decoration:underline}
+.rule-block .text-mark{padding:var(--s-2) var(--s-3);background:#fbefc6}
 .spec-table{width:100%;border-collapse:collapse;background:var(--c-surface)}
 .spec-table th,.spec-table td{text-align:left;padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--c-line);vertical-align:top}
 .spec-table th{width:9em;font-weight:var(--w-medium);color:var(--c-ink-2);font-size:var(--fs-small);letter-spacing:.1em}
