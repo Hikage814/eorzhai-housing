@@ -1,0 +1,32 @@
+---
+// 設計規範頁（/design）：給共同企劃人看的，站內不放連結、不進 sitemap、不給搜尋引擎收錄。
+// 內容只維護 design/design-system.html 一份，這裡讀它的 <style> 與 <body>。
+import '@fontsource-variable/noto-sans-tc';
+import '../styles/tokens.css';
+import '../styles/components.css';
+import '../styles/home.css';
+import source from '../../design/design-system.html?raw';
+import sample from '../../design/sample.webp';
+
+const pick = (tag: string) => source.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*)</${tag}>`))![1];
+const style = pick('style');
+const body = pick('body')
+  .replaceAll('url(sample.webp)', `url(${sample.src})`)
+  .replaceAll('src="sample.webp"', `src="${sample.src}"`)
+  .replaceAll('src="../public/', 'src="/');
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>設計規範｜艾歐宅亞</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={style}></style>
+  </head>
+  <body>
+    <Fragment set:html={body} />
+  </body>
+</html>
