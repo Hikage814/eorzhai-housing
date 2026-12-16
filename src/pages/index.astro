@@ -5,6 +5,9 @@ import site from '../data/site.json';
 import { Image } from 'astro:assets';
 import { themes, bannerOf, statusLabel, themeNoLabel, fmtDate, fmtRange, isPublic } from '../lib/data';
 import hero from '../assets/hero-sample.webp';
+import heroCenter from '../assets/hero-center.webp';
+import heroLeft from '../assets/hero-left.webp';
+import heroRight from '../assets/hero-right.webp';
 
 const theme = themes.find((t) => t.status === 'recruit' || t.status === 'make') ?? themes.find((t) => t.status === 'open') ?? null;
 const badge = theme ? statusLabel[theme.status] : null;
@@ -18,7 +21,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
 <Base>
   <main>
     <!-- Hero -->
-    <section class="hero" style={`--hero-img:url(${hero.src})`}>
+    <section class="hero" style={`--hero-img:url(${hero.src});--hero-center:url(${heroCenter.src});--hero-left:url(${heroLeft.src});--hero-right:url(${heroRight.src})`}>
       <div class="trio intro" role="img" aria-label="遊戲內裝潢截圖的三個局部（參考用）">
         <i class="dia a"></i><span class="edge"></span><i class="dia b"></i><i class="dia c"></i>
         <!-- 開場動畫：網站圖示組合起來，再散開露出照片。形狀與 public/favicon.svg 相同 -->
