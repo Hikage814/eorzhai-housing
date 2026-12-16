@@ -97,7 +97,7 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 | 頁面 | 檔案 | Notion 原文 |
 |---|---|---|
-| `/rules` | `src/pages/rules.astro` | 入居者注意事項（購買條件表來自企劃主頁） |
+| `/rules` | `src/pages/rules.astro` | 入厝者注意事項（購買條件表來自企劃主頁） |
 | `/visit` | `src/pages/visit.astro` | 參觀者注意事項 |
 
 每個項目是一個 `<div class="rule-block">`，標題用 `<h2 class="h3">`，一段一個 `<p>`，段內換行用 `<br />`。原文有格式時加上 class：

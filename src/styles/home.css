@@ -21,14 +21,17 @@
 
 /* Hero */
 .hero{position:relative;min-height:calc(100svh - 64px);padding:var(--s-7) var(--gutter) var(--s-8);display:grid;justify-items:center;align-content:center;background:var(--g-glow)}
-.trio{position:relative;width:min(1100px,100%);height:clamp(250px,42vw,470px)}
+/* 大螢幕：視窗夠高時，菱形與標題一起放大（上限 760px）；一般筆電與手機維持原尺寸。
+   560px 是導覽列、標題以下文字與上下留白所需的高度。 */
+.hero{--trio-h:max(clamp(250px,42vw,470px),min(calc(100svh - 560px),40vw,760px))}
+.trio{position:relative;width:min(calc(var(--trio-h)*2.34),100%);height:var(--trio-h)}
 .trio .dia{position:absolute;display:block;aspect-ratio:1;clip-path:var(--diamond);background:var(--hero-img) var(--p)/var(--z);animation:pop var(--t-slow) var(--ease) both;animation-delay:var(--d)}
 .trio .a{background-image:var(--hero-left);--p:50% 45%;--z:cover;--d:.25s;height:62%;left:2%;top:26%;filter:brightness(1.5)}
 .trio .b{background-image:var(--hero-center);--p:64% 50%;--z:cover;--d:0s;height:100%;left:50%;translate:-50% 0;z-index:2}
 .trio .c{background-image:var(--hero-right);--p:50% 50%;--z:cover;--d:.4s;height:70%;right:2%;top:12%;filter:brightness(1.4)}
 .trio .edge{position:absolute;height:100%;aspect-ratio:1;left:50%;translate:-50% 0;z-index:var(--z-edge);clip-path:var(--diamond);background:var(--g-crystal);scale:1.035;animation:pop var(--t-slow) var(--ease) both}
 @keyframes pop{from{opacity:0;scale:.4}}
-.hero h1{position:relative;z-index:var(--z-title);margin-top:-.6em;padding-left:.12em;text-align:center;
+.hero h1{font-size:max(var(--fs-display),calc(var(--trio-h)*.34));position:relative;z-index:var(--z-title);margin-top:-.6em;padding-left:.12em;text-align:center;
  text-shadow:3px 3px 0 var(--c-bg),-3px -3px 0 var(--c-bg),3px -3px 0 var(--c-bg),-3px 3px 0 var(--c-bg)}
 .hero .en{margin:6px 0 var(--s-3);padding-left:.5em;text-align:center}
 .hero .lead{max-width:28em;text-align:center;margin-bottom:var(--s-5)}
@@ -37,7 +40,7 @@
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:var(--s-5)}
 .hero .addr{font-size:var(--fs-small);font-weight:var(--w-medium);text-align:center}
 .hero .addr .bullet{margin:0 .8em}
-@media(max-width:760px){.trio{height:56vw}.hero h1{margin-top:-.4em}}
+@media(max-width:760px){.trio{height:56vw}.hero h1{font-size:var(--fs-display);margin-top:-.4em}}
 
 /* Hero 開場：圖示組合 → 散開露出中央照片 → 兩側照片展開。要求減少動態時不顯示圖示。
    圖示的菱形佔 viewBox 的 480/512，放大 106.667% 後與中央照片重合。
@@ -75,6 +78,24 @@
 .trio .c{transform:translate(calc(var(--mx)*22px),calc(var(--sy)*.20px + var(--my)*-14px))}
 .hero h1{transform:translateY(calc(var(--sy)*-.05px))}
 @media(prefers-reduced-motion:no-preference){.trio .dia,.trio .edge{will-change:transform}}
+
+/* 兩側裝飾：淡色小菱形與線框，固定在視窗上，一路陪到「入厝」區塊後淡出。寬度不足時隱藏，避免擠到主視覺。
+   --x 是離左右邊緣的距離、--w 是邊長、--depth 是游標視差幅度，
+   --drift 是捲動時往上移的比例（越小看起來越遠）。
+   --scroll 與 --fade 由 index.astro 的 script 設定。 */
+.deco{display:none;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.deco i{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;rotate:45deg;border:1.5px solid var(--c-aqua);opacity:calc(var(--o,.5)*var(--fade,1));translate:calc(var(--mx)*var(--depth,-10px)) calc(var(--scroll,0)*var(--drift,.1)*-1px + var(--my)*var(--depth,-10px))}
+.deco i:nth-child(n+5){left:auto;right:var(--x)}
+.deco i:nth-child(1){--drift:0.12;--x:6%;--y:20%;--w:3.4vw}
+.deco i:nth-child(2){--drift:0.04;--x:11%;--y:36%;--w:1vw;--o:.45;--depth:18px;background:var(--c-aqua)}
+.deco i:nth-child(3){--drift:0.09;--x:3.5%;--y:62%;--w:1.8vw;--o:.55;--depth:-16px}
+.deco i:nth-child(4){--drift:0.18;--x:12%;--y:77%;--w:2.6vw;--o:.18;--depth:8px;background:var(--c-aqua)}
+.deco i:nth-child(5){--drift:0.06;--x:10%;--y:14%;--w:1.6vw;--o:.55;--depth:14px}
+.deco i:nth-child(6){--drift:0.2;--x:4%;--y:32%;--w:2.8vw;--o:.18;--depth:-8px;background:var(--c-aqua)}
+.deco i:nth-child(7){--drift:0.14;--x:7%;--y:68%;--w:3.8vw;--o:.45}
+.deco i:nth-child(8){--drift:0.05;--x:13%;--y:84%;--w:.9vw;--o:.5;--depth:-18px;background:var(--c-aqua)}
+@media(min-width:1400px){.deco{display:block}}
+@media(prefers-reduced-motion:no-preference){.deco{animation:intro-show var(--t-slow) 3s both}}
 
 /* 區塊通用 */
 section[id]{scroll-margin-top:64px}

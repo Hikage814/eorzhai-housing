@@ -62,8 +62,8 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <p class="why">這個網站的任務是讓看到貼文的玩家走進遊戲。畫面要安靜、明亮，讓各種風格的作品都不被搶走。</p>
   <div class="cols">
     <div class="stage"><p class="h3">一個形狀：菱形</p><p class="small muted" style="margin-top:8px">水晶窗口、項目符號、狀態徽章、流程標記、展開箭頭全部用菱形。除此之外頁面保持直角方格，菱形才會被記住。</p></div>
-    <div class="stage"><p class="h3">一個行動色：珊瑚橘</p><p class="small muted" style="margin-top:8px">珊瑚橘只用在「我要入居」等要玩家行動的地方和深色底的焦點框（淺色底的焦點框用深青）。以太綠與深青負責其餘一切，頁面上的珊瑚橘越少越有效。</p></div>
-    <div class="stage"><p class="h3">克制的動態</p><p class="small muted" style="margin-top:8px">首頁 Hero 的開場動畫與視差、ACCESS 背景的輕微視差、貼文載入中的菱形。其餘只回應操作（懸停、展開、對焦），不做捲動進場。</p></div>
+    <div class="stage"><p class="h3">一個行動色：珊瑚橘</p><p class="small muted" style="margin-top:8px">珊瑚橘只用在「我要入厝」等要玩家行動的地方和深色底的焦點框（淺色底的焦點框用深青）。以太綠與深青負責其餘一切，頁面上的珊瑚橘越少越有效。</p></div>
+    <div class="stage"><p class="h3">克制的動態</p><p class="small muted" style="margin-top:8px">首頁 Hero 的開場動畫與視差、首頁兩側裝飾菱形的視差與淡出、ACCESS 背景的輕微視差、貼文載入中的菱形。其餘只回應操作（懸停、展開、對焦），不做捲動進場。</p></div>
   </div>
 </div></section>
 
@@ -100,7 +100,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   </div>
   <table style="margin-top:var(--s-5)">
     <tr><th>層級</th><th>字級（手機到桌機）</th><th>字重</th><th>字距</th><th>行高</th><th>用途</th></tr>
-    <tr><td class="h3">Display</td><td>60 – 160px</td><td>900</td><td>.12em</td><td>1.0</td><td>僅首頁 Hero 的企劃名稱</td></tr>
+    <tr><td class="h3">Display</td><td>60 – 160px（大螢幕最大約 258px）</td><td>900</td><td>.12em</td><td>1.0</td><td>僅首頁 Hero 的企劃名稱；視窗夠高時跟著主視覺一起放大</td></tr>
     <tr><td class="h3">H2</td><td>28 – 44px</td><td>700</td><td>.08em</td><td>1.3</td><td>區塊標題</td></tr>
     <tr><td class="h3">H3</td><td>18 – 22px</td><td>700</td><td>.06em</td><td>1.5</td><td>卡片、步驟標題</td></tr>
     <tr><td>Lead</td><td>16 – 18px</td><td>300</td><td>0</td><td>1.9</td><td>區塊開頭的一句話</td></tr>
@@ -138,7 +138,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 <!-- ========== 菱形語彙 ========== -->
 <section class="spec" id="motif"><div class="container">
   <h2>菱形語彙</h2>
-  <p class="why">菱形（水晶）是唯一的裝飾形狀。同一個 <span class="token">--diamond</span> 路徑用在七個地方，頁面其他位置保持方正。</p>
+  <p class="why">菱形（水晶）是唯一的裝飾形狀。同一個 <span class="token">--diamond</span> 路徑用在七個地方；另有首頁兩側的裝飾菱形（見「響應式、動態、無障礙」）。其他位置保持方正。</p>
   <div class="hero-demo" aria-label="Hero 示意">
     <div class="trio">
       <div class="diamond-frame plain a"><i class="diamond" style="background-image:url(sample.webp);background-position:14% 60%;background-size:auto 230%"></i></div>
@@ -185,13 +185,13 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <h2>按鈕與導覽</h2>
   <p class="why">一個畫面只有一個珊瑚橘按鈕。其餘用深青外框或文字連結。</p>
   <div class="stage bg"><div class="row">
-    <a class="btn btn-primary" href="#">我要入居</a><a class="btn btn-secondary" href="#">瀏覽作品</a><a class="link-arrow" href="#">前往貼文</a><a class="btn btn-secondary btn-sm" href="#">我要入居</a></div></div>
-  <p class="small muted" style="margin-top:var(--s-3)">懸停：兩種按鈕都變深青底白字。鍵盤對焦：3px 外框，淺色底深青、深色底珊瑚橘。按鈕文字用「我要入居」「瀏覽作品」這類動詞，不用「提交」「了解更多」。</p>
+    <a class="btn btn-primary" href="#">我要入厝</a><a class="btn btn-secondary" href="#">瀏覽作品</a><a class="link-arrow" href="#">前往貼文</a><a class="btn btn-secondary btn-sm" href="#">我要入厝</a></div></div>
+  <p class="small muted" style="margin-top:var(--s-3)">懸停：兩種按鈕都變深青底白字。鍵盤對焦：3px 外框，淺色底深青、深色底珊瑚橘。按鈕文字用「我要入厝」「瀏覽作品」這類動詞，不用「提交」「了解更多」。</p>
   <p class="sub">導覽列</p>
   <div class="stage bg" style="padding:0"><nav class="nav" aria-label="示意"><b style="display:flex;align-items:center;gap:var(--s-3)"><img src="../public/favicon.svg" alt="" width="24" height="24">艾歐宅亞</b>
     <ul><li><a href="#">關於</a></li><li><a href="#">參加流程</a></li><li><a href="#">FAQ</a></li><li><a href="#">當前主題</a></li><li><a href="#">作品</a></li><li><a href="#">參觀與直播</a></li><li><a href="#">規範</a></li></ul>
-    <a class="btn btn-secondary btn-sm" href="#">我要入居</a></nav></div>
-  <p class="small muted" style="margin-top:var(--s-3)">導覽列固定在頂端；懸停以珊瑚橘底線標示。導覽列的「我要入居」用深青外框。手機（760px 以下）收起連結，改由「選單」按鈕展開；420px 以下再收緊字距與留白，維持一行。名稱前放網站圖示（24px）。</p>
+    <a class="btn btn-secondary btn-sm" href="#">我要入厝</a></nav></div>
+  <p class="small muted" style="margin-top:var(--s-3)">導覽列固定在頂端；懸停以珊瑚橘底線標示。導覽列的「我要入厝」用深青外框。手機（760px 以下）收起連結，改由「選單」按鈕展開；420px 以下再收緊字距與留白，維持一行。名稱前放網站圖示（24px）。</p>
   <p class="sub">按鈕內的平台圖示</p>
   <div class="stage bg"><a class="btn btn-primary" href="#">加入 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" /></svg>Discord</a></div>
 </div></section>
@@ -207,16 +207,16 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
     <div><div class="about-photo placeholder" aria-hidden="true"><span>活動照片</span></div><h3 class="h3">佔位框</h3><p class="small muted">部分照片未提供時。</p></div>
     <div><h3 class="h3">沒有照片</h3><p class="small muted">三張都未提供時，分隔線下直接接標題。</p></div>
   </div>
-  <p class="sub">JOIN：入居三步驟（真的有順序，所以用編號）</p>
+  <p class="sub">JOIN：入厝三步驟（真的有順序，所以用編號）</p>
   <div class="stage bg"><ol class="steps">
-    <li class="step"><h3 class="h3">加入 Discord</h3><p class="small muted">進入企劃的公開伺服器，入居者有專屬頻道。</p></li>
+    <li class="step"><h3 class="h3">加入 Discord</h3><p class="small muted">進入企劃的公開伺服器，入厝者有專屬頻道。</p></li>
     <li class="step"><h3 class="h3">申請公會</h3><p class="small muted">到薰衣草苗圃 6 區 12 號，點門牌申請，等待核准。</p></li>
     <li class="step"><h3 class="h3">Discord 頻道填寫資料</h3><p class="small muted">到指定頻道填寫基本資料，及修改伺服器暱稱。</p></li></ol></div>
 
   <p class="sub">FAQ</p>
   <div class="stage bg"><div class="faq">
-    <details open><summary>入居需要什麼條件？</summary><div class="a">不管你是裝潢愛好者或是裝潢初心者，都歡迎你來參加這個企劃。</div></details>
-    <details><summary>一定要配合主題嗎？</summary><div class="a">裝潢主題採自由參加，不會強迫所有入居玩家都一定要配合裝潢主題。</div></details>
+    <details open><summary>入厝需要什麼條件？</summary><div class="a">不管你是裝潢愛好者或是裝潢初心者，都歡迎你來參加這個企劃。</div></details>
+    <details><summary>一定要配合主題嗎？</summary><div class="a">裝潢主題採自由參加，不會強迫所有入厝玩家都一定要配合裝潢主題。</div></details>
     <details><summary>一定要用新角色嗎？</summary><div class="a">不用。可以用原本在鳳凰的角色，也可以在鳳凰另創角色。</div></details>
     <details><summary>只參觀可以加入公會嗎？</summary><div class="a">公會不開放純參觀用途。想看作品，請到<a href="#works">作品頁</a>，再依地址進遊戲實地走訪。</div></details>
     <details><summary>作品什麼時候公開？</summary><div class="a">製作期間約 1 個月，之後公開 2 個月。作品的社群貼文統一在公開日前一天的台灣時間 20:00 發布。</div></details></div></div>
@@ -338,6 +338,8 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
     <tr><td>斷點</td><td>760px 以下為手機版（導覽收起、流程改直排、卡片單欄）；其餘用 <span class="token">auto-fill</span> 自動排欄，不另設斷點</td></tr>
     <tr><td>Hero 開場</td><td>約 3.9 秒：菱形出現 → 深青牆面滑入 → 珊瑚橘走道由左往右延伸 → 窗光由左上灑進 → 散開露出中央照片，兩側照片展開。標題與按鈕一開始就可用；減少動態時直接顯示三張照片</td></tr>
     <tr><td>Hero 視差</td><td>三個菱形與標題隨捲動與游標輕微位移</td></tr>
+    <tr><td>Hero 尺寸</td><td>菱形高度一般為 250 – 470px；視窗夠高時放大，上限 760px，標題依比例放大。手機維持原尺寸</td></tr>
+    <tr><td>首頁兩側裝飾</td><td>八個小菱形與線框，只用以太綠、低透明度，不用珊瑚橘。視窗寬 1400px 以上才顯示；固定在畫面兩側，捲動時以不同速度緩慢上移，經過「關於」「入厝」區塊，接近 FAQ 時淡出。游標視差只在 Hero 內。減少動態時不上移</td></tr>
     <tr><td>互動動態</td><td>懸停顏色 0.25 秒；FAQ 展開時箭頭旋轉；ACCESS 背景視差；貼文載入中三顆菱形依序亮起</td></tr>
     <tr><td>減少動態</td><td>系統設為「減少動態」時，所有動畫時間歸零（<span class="token">prefers-reduced-motion</span>）</td></tr>
     <tr><td>鍵盤</td><td>所有互動元素可用 Tab 到達；對焦框 3px，淺色底深青、深色底珊瑚橘，不得移除。每頁第一個是「跳到主要內容」；手機選單可用 Esc 關閉</td></tr>
@@ -348,7 +350,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
     <tr><td>文字疊圖</td><td>Hero 標題疊在截圖上時，用薄荷白描邊（四方向 3px）確保可讀；更換截圖後要再驗證</td></tr>
     <tr><td>外部連結</td><td>新分頁開啟，加 <span class="token">rel="noopener noreferrer"</span></td></tr></table>
   <p class="sub">文案</p>
-  <div class="dd"><div class="y"><b>要這樣</b>按鈕寫動詞：「我要入居」「瀏覽作品」「加入 Discord」。同一個動作全站同一個名稱。</div>
+  <div class="dd"><div class="y"><b>要這樣</b>按鈕寫動詞：「我要入厝」「瀏覽作品」「加入 Discord」。同一個動作全站同一個名稱。</div>
     <div class="n"><b>不要這樣</b>「提交」「點擊這裡」「了解更多」；狀態文字不要賣關子，寫清楚「製作中」「公開中」。</div></div>
 </div></section>
 </body>

@@ -22,6 +22,8 @@ const hasPhotos = aboutPhotos.some(Boolean);
   <main id="main" tabindex="-1">
     <!-- Hero -->
     <section class="hero" style={`--hero-img:url(${hero.src});--hero-center:url(${heroCenter.src});--hero-left:url(${heroLeft.src});--hero-right:url(${heroRight.src})`}>
+      <!-- 兩側裝飾：只在寬螢幕顯示 -->
+      <div class="deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="trio intro" role="img" aria-label="遊戲內裝潢截圖的三個局部">
         <i class="dia a"></i><span class="edge"></span><i class="dia b"></i><i class="dia c"></i>
         <!-- 開場動畫：網站圖示組合起來，再散開露出照片。形狀與 public/favicon.svg 相同 -->
@@ -40,7 +42,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
       <p class="en">{site.nameEn}</p>
       <p class="lead">{site.tagline.split(/(?<=。)/).map((s) => <span>{s}</span>)}</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#join">我要入居</a>
+        <a class="btn btn-primary" href="#join">我要入厝</a>
         <a class="btn btn-secondary" href="/works">瀏覽作品</a>
       </div>
       <p class="addr">{site.server}<span class="bullet" aria-hidden="true"></span>{site.address}</p>
@@ -79,10 +81,10 @@ const hasPhotos = aboutPhotos.some(Boolean);
     <!-- ENJOY -->
     <section class="section alt" id="why">
       <div class="container">
-        <header class="sec-head"><p class="en">ENJOY</p><h2 class="h2">入居與參觀，各有收穫</h2></header>
+        <header class="sec-head"><p class="en">ENJOY</p><h2 class="h2">入厝與參觀，各有收穫</h2></header>
         <div class="cols-2">
           <div class="why-col">
-            <h3 class="h3">入居者</h3>
+            <h3 class="h3">入厝者</h3>
             <ul class="diamonds">
               <li>和同樣愛裝潢的人互相學習、交換靈感</li>
               <li>有固定的製作與公開時程，作品做得完、被看見</li>
@@ -104,11 +106,11 @@ const hasPhotos = aboutPhotos.some(Boolean);
     <!-- JOIN -->
     <section class="section" id="join">
       <div class="container">
-        <header class="sec-head"><p class="en">JOIN</p><h2 class="h2">三步驟入居</h2></header>
+        <header class="sec-head"><p class="en">JOIN</p><h2 class="h2">三步驟入厝</h2></header>
         <ol class="steps">
           <li class="step">
             <h3 class="h3">加入 Discord</h3>
-            <p class="small muted">進入企劃的公開伺服器，入居者有專屬頻道。</p>
+            <p class="small muted">進入企劃的公開伺服器，入厝者有專屬頻道。</p>
           </li>
           <li class="step">
             <h3 class="h3">申請公會</h3>
@@ -121,7 +123,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
         </ol>
         <div class="join-cta">
           <a class="btn btn-primary" href={site.discord} {...ext}>加入 <DiscordIcon />Discord</a>
-          <a class="link-arrow" href="/rules">先看入居規範與購買條件</a>
+          <a class="link-arrow" href="/rules">先看入厝規範與購買條件</a>
         </div>
       </div>
     </section>
@@ -131,8 +133,8 @@ const hasPhotos = aboutPhotos.some(Boolean);
       <div class="narrow">
         <header class="sec-head"><p class="en">FAQ</p><h2 class="h2">常見問題</h2></header>
         <div class="faq">
-          <details open><summary>入居需要什麼條件？</summary><div class="a">不管你是裝潢愛好者或是裝潢初心者，都歡迎你來參加這個企劃。</div></details>
-          <details><summary>一定要配合主題嗎？</summary><div class="a">裝潢主題採自由參加，不會強迫所有入居玩家都一定要配合裝潢主題。</div></details>
+          <details open><summary>入厝需要什麼條件？</summary><div class="a">不管你是裝潢愛好者或是裝潢初心者，都歡迎你來參加這個企劃。</div></details>
+          <details><summary>一定要配合主題嗎？</summary><div class="a">裝潢主題採自由參加，不會強迫所有入厝玩家都一定要配合裝潢主題。</div></details>
           <details><summary>一定要用新角色嗎？</summary><div class="a">不用。可以用原本在鳳凰的角色，也可以在鳳凰另創角色。</div></details>
           <details><summary>只參觀可以加入公會嗎？</summary><div class="a">公會不開放純參觀用途。想看作品，請到<a href="/works">作品頁</a>，再依地址進遊戲實地走訪。</div></details>
           <details><summary>作品什麼時候公開？</summary><div class="a">製作期間約 1 個月，之後公開 2 個月。作品的社群貼文統一在公開日前一天的台灣時間 20:00 發布。</div></details>
@@ -198,6 +200,25 @@ const hasPhotos = aboutPhotos.some(Boolean);
       // 區塊中心與視窗中心的距離，限制在背景預留的範圍內。
       const offset = (r.top + r.height / 2 - window.innerHeight / 2) * -0.15;
       access.style.setProperty('--ay', calm.matches ? '0' : String(Math.max(-70, Math.min(70, offset))));
+    };
+    const queue = () => { if (!pending) pending = requestAnimationFrame(update); };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    calm.addEventListener('change', queue);
+    update();
+  }
+
+  // 兩側裝飾：隨捲動慢慢上移（減少動態時不移動），接近 FAQ 時淡出。
+  const deco = document.querySelector<HTMLElement>('.deco');
+  const faq = document.querySelector<HTMLElement>('#faq');
+  if (deco && faq) {
+    let pending = 0;
+    const update = () => {
+      pending = 0;
+      const vh = window.innerHeight;
+      const fade = Math.max(0, Math.min(1, (faq.getBoundingClientRect().top - vh * 0.3) / (vh * 0.4)));
+      deco.style.setProperty('--fade', fade.toFixed(3));
+      deco.style.setProperty('--scroll', calm.matches ? '0' : String(window.scrollY));
     };
     const queue = () => { if (!pending) pending = requestAnimationFrame(update); };
     window.addEventListener('scroll', queue, { passive: true });
