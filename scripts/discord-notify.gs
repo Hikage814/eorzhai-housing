@@ -21,9 +21,6 @@ const Q = {
 // 每次預約都會 @ 這個身分組：Discord 開啟開發者模式後，右鍵身分組 →「複製身分組 ID」
 const ROLE_ID = '';
 
-// 只有要發到論壇裡某一串時才填討論串 ID；留空就直接發到 Webhook 設定的頻道
-const THREAD_ID = '';
-
 // ===== 一次性建置：建立表單 =====
 
 const FORM_TITLE = '艾歐宅亞 實況參觀預約';
@@ -112,14 +109,15 @@ function onFormSubmit(e) {
   const url = PropertiesService.getScriptProperties().getProperty('DISCORD_WEBHOOK');
   if (!url) throw new Error('尚未設定指令碼屬性 DISCORD_WEBHOOK');
 
-  const res = UrlFetchApp.fetch(THREAD_ID ? `${url}?thread_id=${THREAD_ID}` : url, {
+  const res = UrlFetchApp.fetch(url, {
     method: 'post',
     contentType: 'application/json',
     payload: JSON.stringify(payload),
     muteHttpExceptions: true,
   });
   if (res.getResponseCode() >= 300) {
-    console.error('Discord 回應錯誤：' + res.getResponseCode() + ' ' + res.getContentText());
+    // 丟出錯誤，執行項目才會標成失敗，Google 也會寄信通知觸發條件的擁有者
+    throw new Error('Discord 回應錯誤：' + res.getResponseCode() + ' ' + res.getContentText());
   }
 }
 
