@@ -1,6 +1,6 @@
 # 管理員更新手冊
 
-管理員只需要改 JSON 與圖片，不必碰前端程式。專案簡介見根目錄 [README](../README.md)；實況預約的 Discord 通知設定放在本機的 `private/notify/`（不進 git）。
+管理員只需要改 JSON 與圖片，不必碰前端程式。專案簡介見根目錄 [README](../README.md)；實況預約的 Discord 通知程式與部署說明見 [scripts/setup.md](../scripts/setup.md)。
 
 ## 指令
 
@@ -128,6 +128,7 @@ public/         直接輸出的檔案（robots.txt、網站圖示）
 icon/           網站圖示原始檔（不屬於網站建置）
 design/         設計規範與原型（不屬於網站建置）
 docs/           文件（本手冊、規格）
+scripts/        Discord 通知的 Apps Script（不屬於網站建置）
 ```
 
 設計規範見 [design-system.html](../design/design-system.html)。

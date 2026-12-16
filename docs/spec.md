@@ -230,6 +230,7 @@ eorzhai-housing/
 │  ├─ data/         site、themes、rooms、works（JSON）
 │  ├─ assets/       需處理的圖片
 │  └─ styles/
+├─ scripts/         Discord 通知的 Apps Script 與部署說明（不屬於網站建置）
 ├─ public/          robots.txt、網站圖示（favicon.svg／.ico、apple-touch-icon.png）、示範圖（demo/）
 ├─ icon/            網站圖示原始檔與設計理念
 ├─ design/          設計規範與原型
@@ -240,7 +241,7 @@ eorzhai-housing/
 
 ### 6.2 實況預約通知
 1. 網頁表單（`src/components/BookingForm.astro`）直接送到 Google 表單的 `formResponse`，回覆寫入試算表。欄位代號在 `site.visitFormFields`。瀏覽器讀不到回應，只能偵測網路錯誤；此送法非 Google 正式支援。
-2. Apps Script（`private/notify/discord-notify.gs`（本機保存，不進 git））在表單送出時觸發，組成訊息送至 Discord Webhook，@ 住戶身分組。
+2. Apps Script（`scripts/discord-notify.gs`，部署說明見 `scripts/setup.md`）在表單送出時觸發，組成訊息送至 Discord Webhook，@ 住戶身分組。
 3. 表單由同一支程式的 `setupForm` 建立（題目名稱取自 `Q` 區塊，房間為自由填寫、不限定房號，並一併設定試算表與觸發條件）；`ROLE_ID` 填住戶身分組 ID，不記錄個別住戶的 Discord ID。
 4. Webhook 網址存於 Apps Script 的指令碼屬性 `DISCORD_WEBHOOK`，不進 repo、不進前端。
 5. Google 表單不開「限制回覆 1 次」或「上傳檔案」（需登入，網站送出會失敗）。
