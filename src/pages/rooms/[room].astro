@@ -5,7 +5,7 @@ import WorkCard from '../../components/WorkCard.astro';
 import EmbedScript from '../../components/EmbedScript.astro';
 import { rooms, worksOfRoom, themes, roomLabel } from '../../lib/data';
 
-export const getStaticPaths = () => rooms.map((r) => ({ params: { room: r.room }, props: { room: r } }));
+export const getStaticPaths = () => rooms.map((r) => ({ params: { room: String(r.room) }, props: { room: r } }));
 const { room } = Astro.props;
 const mine = worksOfRoom(room.room);
 const banner = room.banner;

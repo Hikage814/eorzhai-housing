@@ -1,14 +1,14 @@
 [
   {
-    "room": "001",
+    "room": 1,
     "player": "示範玩家001", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "002",
+    "room": 2,
     "player": "示範玩家002", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "003",
+    "room": 3,
     "player": "示範玩家003", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。",
     "links": [
       {
@@ -18,87 +18,87 @@
     ]
   },
   {
-    "room": "004",
+    "room": 4,
     "player": "示範玩家004", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "005",
+    "room": 5,
     "player": "示範玩家005", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "006",
+    "room": 6,
     "player": "示範玩家006", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "007",
+    "room": 7,
     "player": "示範玩家007", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "008",
+    "room": 8,
     "player": "示範玩家008", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "009",
+    "room": 9,
     "player": "示範玩家009", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "010",
+    "room": 10,
     "player": "示範玩家010", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "011",
+    "room": 11,
     "player": "示範玩家011", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "012",
+    "room": 12,
     "player": "示範玩家012", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "013",
+    "room": 13,
     "player": "示範玩家013", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "014",
+    "room": 14,
     "player": "示範玩家014", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "015",
+    "room": 15,
     "player": "示範玩家015", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "016",
+    "room": 16,
     "player": "示範玩家016", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "017",
+    "room": 17,
     "player": "示範玩家017", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "018",
+    "room": 18,
     "player": "示範玩家018", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "019",
+    "room": 19,
     "player": "示範玩家019", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "020",
+    "room": 20,
     "player": "示範玩家020", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "021",
+    "room": 21,
     "player": "示範玩家021", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "022",
+    "room": 22,
     "player": "示範玩家022", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "023",
+    "room": 23,
     "player": "示範玩家023", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   },
   {
-    "room": "024",
+    "room": 24,
     "player": "示範玩家024", "banner": "/demo/room-sample.webp", "intro": "喜歡和風與夜景的裝潢初心者，歡迎來房間坐坐。"
   }
 ]

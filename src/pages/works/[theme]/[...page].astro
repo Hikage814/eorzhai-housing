@@ -5,20 +5,18 @@ import Base from '../../../layouts/Base.astro';
 import Visiting from '../../../components/Visiting.astro';
 import WorkCard from '../../../components/WorkCard.astro';
 import EmbedScript from '../../../components/EmbedScript.astro';
-import { site, rooms, themes, worksOfTheme, roomOf, bannerOf, perPage, statusLabel, fmtDate } from '../../../lib/data';
+import { site, themes, worksOfTheme, roomOf, bannerOf, perPage, statusLabel, fmtDate } from '../../../lib/data';
 
 // 依房號區間分頁（1–15、16–30…）：區間固定，當期沒參與的房號不遞補
-const lastRoom = Math.max(site.roomCount, ...rooms.map((r) => Number(r.room)));
-const ranges = Array.from({ length: Math.ceil(lastRoom / perPage) }, (_, i) => {
+const ranges = Array.from({ length: Math.ceil(site.roomCount / perPage) }, (_, i) => {
   const from = i * perPage + 1;
-  return { from, to: Math.min(from + perPage - 1, lastRoom) };
+  return { from, to: Math.min(from + perPage - 1, site.roomCount) };
 });
 
 export const getStaticPaths = (() =>
   themes.flatMap((t) => {
-    const last = Math.max(site.roomCount, ...rooms.map((r) => Number(r.room)));
-    return Array.from({ length: Math.ceil(last / perPage) }, (_, i) => ({
-      params: { theme: t.id, page: i === 0 ? undefined : String(i + 1) },
+    return Array.from({ length: Math.ceil(site.roomCount / perPage) }, (_, i) => ({
+      params: { theme: String(t.id), page: i === 0 ? undefined : String(i + 1) },
       props: { theme: t, index: i },
     }));
   })
@@ -26,7 +24,7 @@ export const getStaticPaths = (() =>
 
 const { theme, index } = Astro.props;
 const range = ranges[index];
-const list = worksOfTheme(theme.id).filter((w) => Number(w.room) >= range.from && Number(w.room) <= range.to);
+const list = worksOfTheme(theme.id).filter((w) => w.room >= range.from && w.room <= range.to);
 const [cls, label] = statusLabel[theme.status];
 const base = `/works/${theme.id}`;
 const href = (i: number) => (i === 0 ? base : `${base}/${i + 1}`);

@@ -34,9 +34,9 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 ```json
 {
-  "id": "theme-01",
+  "id": 1,
   "name": "主題名稱",
-  "banner": "theme-01.webp",
+  "banner": "newyear.webp",
   "description": "一句話介紹（選填）",
   "make_start": "2027-01-15",
   "public_start": "2027-02-15",
@@ -47,7 +47,7 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 日期都寫 `YYYY-MM-DD`，以當天為準；`public_start`～`public_end` 是公開期間。社群貼文在 `public_start` 前一天 20:00 發布，這是給住戶的約定，不寫進資料。
 
-`id` 會成為網址（`/works/theme-01`），只用英數與連字號。`status` 只能是：
+`id` 是正整數（不加引號）、不可重複，會成為網址（`/works/1`）。`status` 只能是：
 
 - `recruit`：招募中（第一期的籌備期）
 - `make`：製作中
@@ -57,18 +57,18 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 首頁「現在主題」會顯示第一筆 `recruit` 或 `make`，沒有的話顯示第一筆 `open`。選填欄位：`no`（期數，顯示成「第一期」）、`recruit_start`（有填時，時間條會多一段「企劃籌備期」，只有第一期需要）。主視覺建議用官方素材；首頁以名片卡呈現、不裁切，文字在圖片右側。`description` 目前刻意不填，讓玩家自由發想。換階段時只要改 `status`。
 
 ### 新增房間與作品
-1. 新住戶：在 `rooms.json` 加 `{ "room": "012", "player": "玩家 ID" }`。房號是三位數字、不可重複。
+1. 新住戶：在 `rooms.json` 加 `{ "room": 12, "player": "玩家 ID" }`。房號是整數（不加引號、不補 0），不可重複，也不可超過 `roomCount`。
    玩家自願公開的連結可加 `"links": [{ "label": "實況頻道", "url": "https://…" }]`。
-   房間主圖（選填）：圖片上傳到外部圖床（建議 1920×960），再加 `"banner": "https://…/012.webp"`，須是直接開啟就是圖片的網址。不要用 Discord 附件連結（會失效）。
+   房間主圖（選填）：圖片上傳到外部圖床（建議 1920×960），再加 `"banner": "https://…/12.webp"`，須是直接開啟就是圖片的網址。不要用 Discord 附件連結（會失效）。
    自介（選填）加 `"intro": "一兩句話"`，顯示在房間頁的玩家 ID 下方。
 2. 公開日後，每筆作品在 `works.json` 加一筆：
 
 ```json
-{ "theme": "theme-01", "room": "012", "post": "https://x.com/…/status/…", "title": "作品名（選填）" }
+{ "theme": 1, "room": 12, "post": "https://x.com/…/status/…", "title": "作品名（選填）" }
 ```
 
 - 每個房號每一期只能有一筆；重複會建置失敗。
-- `post` 是玩家自己發布的貼文網址。Threads 與 X 會提供內嵌預覽，其他平台只顯示連結。
+- `post` 是玩家自己發布的貼文網址，`post` 與個人連結 `links.url` 都須以 `https://` 開頭，否則建置失敗。Threads 與 X 會提供內嵌預覽，其他平台只顯示連結。
 - 當期沒參與的房號不用補資料。主題頁依房號區間分頁，該房號就是少一件，不會由後面的房號遞補。
 - Threads 請填 `https://www.threads.com/@帳號/post/…` 格式；`/share/` 短連結無法內嵌（用瀏覽器開啟後複製網址列）。
 - 網站不存放玩家作品圖片。
