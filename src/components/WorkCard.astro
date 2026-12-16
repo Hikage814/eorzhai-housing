@@ -8,7 +8,7 @@ const supported = work.platform !== 'other';
   <div class="work-head">
     {hideRoomLink ? <span class="work-room">{roomLabel(room.room)}</span> : <a class="work-room" href={`/rooms/${room.room}`} aria-label={`${roomLabel(room.room)}，查看房間頁`}>{roomLabel(room.room)}</a>}
     {work.title && <span class="work-title">{work.title}</span>}
-    <span class="work-player">{themeName ?? room.player}</span>
+    {themeName && <span class="work-theme">{themeName}</span>}
   </div>
   <div class="work-embed">
     {supported

@@ -4,7 +4,7 @@ import worksRaw from '../data/works.json';
 import themesRaw from '../data/themes.json';
 
 export type Platform = 'threads' | 'x' | 'other';
-export interface Room { room: number; player: string; intro?: string; banner?: string; links?: { label: string; url: string }[] }
+export interface Room { room: number; banner?: string }
 export interface Theme { id: number; name: string; banner: string; description?: string; make_start: string; public_start: string; public_end: string; status: 'past' | 'recruit' | 'make' | 'open'; no?: number; recruit_start?: string; room_max?: number | '' }
 export interface Work { theme: number; room: number; post: string; title?: string; platform: Platform }
 
@@ -28,9 +28,6 @@ const roomSet = new Set<number>();
 for (const r of rooms) {
   if (!Number.isInteger(r.room) || r.room < 1 || r.room > site.roomCount) fail(`房號須為 1 至 ${site.roomCount} 的整數：${JSON.stringify(r.room)}`);
   if (roomSet.has(r.room)) fail(`房號重複：${r.room}`);
-  // 空字串代表尚未填寫玩家名稱；欄位本身仍要有
-  if (typeof r.player !== 'string') fail(`房號 ${r.room} 缺少 player`);
-  for (const l of r.links ?? []) if (!isHttps(l.url)) fail(`房號 ${r.room} 的個人連結須為 https 網址：${l.url}`);
   roomSet.add(r.room);
 }
 const themeSet = new Set<number>();

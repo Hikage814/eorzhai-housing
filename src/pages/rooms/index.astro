@@ -2,11 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import { rooms, roomLabel, roomGroups } from '../../lib/data';
 ---
-<Base title="房間｜艾歐宅亞" description="艾歐宅亞的房號與玩家 ID 列表。">
+<Base title="房間｜艾歐宅亞" description="艾歐宅亞的房號列表。">
   <main>
     <div class="container page-head">
       <header class="sec-head"><p class="en">ROOMS</p><h1 class="h2">房間</h1></header>
-      <p class="lead">依房號找房間，看每位住戶歷期的作品。</p>
+      <p class="lead">依房號找房間，看歷期的作品。</p>
     </div>
     <section class="section alt" style="padding-block:var(--s-8)">
       <div class="container">
@@ -15,7 +15,7 @@ import { rooms, roomLabel, roomGroups } from '../../lib/data';
           <div class="room-range">
             <h2 class="h3" style="margin-bottom:var(--s-4)">{range}</h2>
             <ul class="room-grid">
-              {list.map((r) => <li><a href={`/rooms/${r.room}`}><b>{roomLabel(r.room)}</b><span>{r.player}</span></a></li>)}
+              {list.map((r) => <li><a href={`/rooms/${r.room}`}><b>{roomLabel(r.room)}</b></a></li>)}
             </ul>
           </div>
         ))}
