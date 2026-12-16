@@ -1,20 +1,19 @@
 /* 首頁專用樣式 — 只用 tokens.css 的變數 */
 .site-nav{position:sticky;top:0;z-index:var(--z-nav);background:#eaf5f1e8;backdrop-filter:blur(6px)}
 .site-nav .brand{display:flex;align-items:center;gap:var(--s-3);font-weight:var(--w-black);letter-spacing:.3em;color:var(--c-ink);text-decoration:none;white-space:nowrap}
-.nav-right{display:flex;align-items:center;gap:var(--s-3)}
-.menu-btn{display:none;font:inherit;font-size:var(--fs-small);font-weight:var(--w-medium);letter-spacing:.12em;background:none;border:0;color:var(--c-ink);min-height:44px;padding:0 var(--s-3);cursor:pointer}
+.site-nav .btn-sm{white-space:nowrap}
+@media(min-width:761px){.site-nav .nav ul a{display:inline-block;padding-block:2px}}
+.menu-btn{display:none;font:inherit;font-size:var(--fs-small);font-weight:var(--w-medium);letter-spacing:.12em;background:none;border:0;color:var(--c-ink);min-height:44px;padding:0 var(--s-3);white-space:nowrap;cursor:pointer}
 .menu-btn .bullet{margin-right:.5em}
 /* 窄手機：收緊字距與留白，導覽列維持一行 */
-.nav-right{white-space:nowrap}
 @media(max-width:420px){
   .site-nav .brand{gap:var(--s-2);letter-spacing:.15em}
   .site-nav .nav{gap:var(--s-2)}
-  .site-nav .nav-right{gap:0}
-  .site-nav .menu-btn{padding-inline:var(--s-2);letter-spacing:0}
+  .site-nav .menu-btn{margin-right:calc(var(--s-2) * -1);padding-inline:var(--s-2);letter-spacing:0}
   .site-nav .btn-sm{padding-inline:var(--s-3);letter-spacing:.08em}
 }
 @media(max-width:760px){
-  .menu-btn{display:inline-block}
+  .menu-btn{display:inline-block;margin-left:auto;margin-right:calc(var(--s-3) - var(--s-5))}
   .nav ul{display:none}
   .nav ul.open{display:grid;position:absolute;left:0;right:0;top:100%;gap:0;background:var(--c-bg);padding:var(--s-3) var(--gutter) var(--s-5);border-bottom:1px solid var(--c-line)}
   .nav ul.open a{display:block;padding:var(--s-3) 0;min-height:44px}

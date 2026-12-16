@@ -19,7 +19,7 @@ const aboutPhotos = [1, 2, 3].map((n) => Object.entries(aboutFiles).find(([path]
 const hasPhotos = aboutPhotos.some(Boolean);
 ---
 <Base>
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Hero -->
     <section class="hero" style={`--hero-img:url(${hero.src});--hero-center:url(${heroCenter.src});--hero-left:url(${heroLeft.src});--hero-right:url(${heroRight.src})`}>
       <div class="trio intro" role="img" aria-label="遊戲內裝潢截圖的三個局部（參考用）">

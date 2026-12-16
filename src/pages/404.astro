@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 // 建置後輸出 404.html；網址不存在時 Vercel 會回傳這一頁（狀態碼 404）
 ---
 <Base title="找不到頁面｜艾歐宅亞" description="這個網址沒有對應的頁面。">
-  <main class="narrow section lost">
+  <main id="main" tabindex="-1" class="narrow section lost">
     <div class="diamond-frame mark" aria-hidden="true"><div class="diamond">404</div></div>
     <h1 class="h2">找不到這個頁面</h1>
     <p class="lead">網址可能打錯了，或是頁面已經搬走。</p>

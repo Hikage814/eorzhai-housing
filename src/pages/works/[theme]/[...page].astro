@@ -26,11 +26,11 @@ const base = `/works/${theme.id}`;
 const href = (i: number) => (i === 0 ? base : `${base}/${i + 1}`);
 ---
 <Base title={`${theme.name}｜作品｜艾歐宅亞`} description={`艾歐宅亞「${theme.name}」的作品。`}>
-  <main>
+  <main id="main" tabindex="-1">
     <div class="banner-head">
       <Image class="head-banner" onerror="this.parentElement.classList.add('no-image');this.remove()" src={bannerOf(theme)} alt="" widths={[800, 1280, 1920]} sizes="100vw" />
       <div class="container page-head">
-        <p class="small"><a href="/works">← 全部主題</a></p>
+        <p class="small"><a class="tap" href="/works">← 全部主題</a></p>
         <header class="sec-head" style="margin-top:var(--s-4)"><p class="en">THEME</p><h1 class="h2">{theme.name}</h1></header>
         <p class="meta-line small muted"><span class={`badge ${cls}`}>{label}</span>{fmtRange(theme.public_start, theme.public_end) && <span>公開 {fmtRange(theme.public_start, theme.public_end)}</span>}</p>
         {theme.description && <p class="lead" style="margin-top:var(--s-4)">{theme.description}</p>}

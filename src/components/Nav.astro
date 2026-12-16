@@ -9,30 +9,38 @@ const links = [
   ['參觀與直播', '/visit'],
   ['規範', '/rules'],
 ];
+// 目前所在頁面：本頁標 page，底下的子頁（如 /works/1）標 true
+const path = Astro.url.pathname.replace(/\/$/, '');
+const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 ---
 <header class="site-nav">
   <nav class="nav" aria-label="主要導覽">
     <a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24" />{site.name}</a>
+    <!-- 按鈕排在清單前面，展開選單後按 Tab 才會走進項目 -->
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span class="bullet" aria-hidden="true"></span>選單</button>
     <ul id="nav-list">
-      {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+      {links.map(([label, href]) => <li><a href={href} aria-current={current(href)}>{label}</a></li>)}
     </ul>
-    <div class="nav-right">
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span class="bullet" aria-hidden="true"></span>選單</button>
-      <a class="btn btn-secondary btn-sm" href="/#join">我要入居</a>
-    </div>
+    <a class="btn btn-secondary btn-sm" href="/#join">我要入居</a>
   </nav>
 </header>
 <script>
   const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
   const list = document.getElementById('nav-list');
+  const close = () => {
+    list!.classList.remove('open');
+    btn?.setAttribute('aria-expanded', 'false');
+  };
   btn?.addEventListener('click', () => {
     const open = list!.classList.toggle('open');
     btn.setAttribute('aria-expanded', String(open));
   });
   list?.addEventListener('click', (e) => {
-    if ((e.target as HTMLElement).closest('a')) {
-      list.classList.remove('open');
-      btn?.setAttribute('aria-expanded', 'false');
-    }
+    if ((e.target as HTMLElement).closest('a')) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !list?.classList.contains('open')) return;
+    close();
+    btn?.focus();
   });
 </script>

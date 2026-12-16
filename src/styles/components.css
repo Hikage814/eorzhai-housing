@@ -4,7 +4,18 @@ body{background:var(--c-bg);color:var(--c-ink);font-family:var(--f-sans);font-si
 img{max-width:100%;display:block}
 a{color:var(--c-aqua-text);text-underline-offset:.25em}
 a:hover{color:var(--c-ink)}
-:focus-visible{outline:3px solid var(--c-coral);outline-offset:3px}
+/* 焦點框：淺色底用深青（10.9:1），深色底用珊瑚橘（珊瑚橘在淺色底僅 2.2:1） */
+:focus-visible{outline:3px solid var(--c-ink);outline-offset:3px}
+.section.night :focus-visible,.footer :focus-visible,.banner-head :focus-visible{outline-color:var(--c-coral)}
+.section.night .address :focus-visible{outline-color:var(--c-ink)}
+/* 跳到主要內容：平常藏在畫面外，按 Tab 聚焦時出現 */
+.skip{position:absolute;left:var(--s-3);top:-100px;z-index:40;padding:var(--s-3) var(--s-4);background:var(--c-ink);color:#fff;font-weight:var(--w-medium)}
+.skip:hover{color:#fff}
+.skip:focus{top:var(--s-3)}
+main:focus{outline:none}
+/* 點擊範圍：單獨成行的連結拉到 44px，句子裡與頁尾的連結加上下內距 */
+.tap{display:inline-flex;align-items:center;min-height:44px}
+.tap-inline{display:inline-block;padding-block:4px}
 .container{width:min(var(--container),100% - var(--gutter)*2);margin-inline:auto}
 .narrow{width:min(var(--container-narrow),100% - var(--gutter)*2);margin-inline:auto}
 .section{padding-block:var(--section-y)}
@@ -157,7 +168,7 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 
 /* ---- 頁尾 ---- */
 .footer{background:var(--c-night);color:#cfe3de;padding:var(--s-8) var(--gutter) var(--s-6);font-size:var(--fs-caption);line-height:var(--lh-caption)}
-.footer a{color:#fff}
+.footer a{color:#fff;display:inline-block;padding-block:5px}
 .footer .brand{font-size:var(--fs-small);font-weight:var(--w-black);letter-spacing:.3em;color:#fff}
 .footer small{display:block;margin-top:var(--s-5);color:#9fbdb6}
 /* 社群圖示＋hashtag：成組換行，不拆開 */
@@ -209,6 +220,8 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 .to-top::before{content:"";width:11px;height:11px;border:solid currentColor;border-width:2px 0 0 2px;transform:translateY(3px) rotate(45deg)}
 .to-top.show{opacity:1;visibility:visible}
 .to-top:hover{background:var(--c-aqua-text)}
+/* 懸浮按鈕可能蓋在淺色或深色底上：深青框外再加白邊 */
+.to-top:focus-visible{box-shadow:0 0 0 8px #fff}
 /* 手機版頁尾加高，避免按鈕蓋住版權文字 */
 @media(max-width:600px){.footer{padding-bottom:var(--s-9)}}
 

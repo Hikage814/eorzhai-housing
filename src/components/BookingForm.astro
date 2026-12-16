@@ -58,7 +58,7 @@ const entry = (id: number) => `entry.${id}`;
     <button class="btn btn-secondary btn-sm" type="button">再填一筆</button>
   </div>
 </div>
-<p class="small muted" style="margin-top:var(--s-3)">送不出去？<a href={site.visitForm} target="_blank" rel="noopener noreferrer">改用 Google 表單填寫</a></p>
+<p class="small muted" style="margin-top:var(--s-3)">送不出去？<a class="tap-inline" href={site.visitForm} target="_blank" rel="noopener noreferrer">改用 Google 表單填寫</a></p>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('.booking');
