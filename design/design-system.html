@@ -39,13 +39,16 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 .hero-demo .diamond-frame{position:absolute}
 .hero-demo .a{height:62%;left:2%;top:26%}.hero-demo .b{height:100%;left:50%;translate:-50% 0;z-index:2}.hero-demo .c{height:70%;right:2%;top:12%}
 .hero-demo h3{position:absolute;bottom:14px;z-index:3;font-size:60px;font-weight:900;letter-spacing:.12em;padding-left:.12em;text-shadow:3px 3px 0 var(--c-bg),-3px -3px 0 var(--c-bg),3px -3px 0 var(--c-bg),-3px 3px 0 var(--c-bg)}
+.safe{position:relative;aspect-ratio:2/1;background:var(--c-night);color:#fff;display:grid;place-items:center;max-width:640px;font-size:var(--fs-small);text-align:center}
+.safe::before{content:"";position:absolute;inset:25%;border:2px dashed var(--c-aqua)}
+.safe span{position:absolute;left:var(--s-3);top:var(--s-2);color:#cfe3de}
 @media(max-width:700px){.dd{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <nav class="guide-nav" aria-label="規範目錄"><ul>
 <li><a href="#principles">原則</a></li><li><a href="#color">色彩</a></li><li><a href="#type">字體</a></li><li><a href="#space">間距與形狀</a></li><li><a href="#motif">菱形語彙</a></li>
-<li><a href="#buttons">按鈕與導覽</a></li><li><a href="#home">首頁元件</a></li><li><a href="#works">作品元件</a></li><li><a href="#info">資訊元件</a></li><li><a href="#rules">響應式、動態、無障礙</a></li></ul></nav>
+<li><a href="#buttons">按鈕與導覽</a></li><li><a href="#home">首頁元件</a></li><li><a href="#works">作品元件</a></li><li><a href="#artwork">作圖規範</a></li><li><a href="#info">資訊元件</a></li><li><a href="#rules">響應式、動態、無障礙</a></li></ul></nav>
 
 <header class="container spec-title">
   <p class="en">Design System</p>
@@ -226,6 +229,41 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 
   <p class="sub">空狀態</p>
   <div class="stage bg"><p class="empty">作品將於公開日後陸續上架。</p></div>
+</div></section>
+
+<!-- ========== 作圖規範 ========== -->
+<section class="spec" id="artwork"><div class="container">
+  <h2>作圖規範：主題圖與房間圖</h2>
+  <p class="why">兩種圖用同一套規格。各版位的裁切方式是固定的，不會針對個別圖片調整，所以請在製圖時預留空間。</p>
+
+  <div class="safe" role="img" aria-label="1920×960 畫布，虛線內的中央 960×480 為安全範圍">
+    <span>畫布 1920 × 960（2:1）</span>
+    <p><b>安全範圍 960 × 480</b><br>主體放在虛線內</p>
+  </div>
+
+  <p class="sub">共同規則</p>
+  <table>
+    <tr><th>項目</th><th>規則</th></tr>
+    <tr><td>尺寸</td><td>1920 × 960（2:1，橫式），建議存成 WebP</td></tr>
+    <tr><td>文字</td><td>圖上不放標題、日期、標語、浮水印字樣；名稱與期間由頁面排版</td></tr>
+    <tr><td>構圖</td><td>主體置中，放在中央一半寬、一半高的範圍；外圍只放背景，可能被裁掉</td></tr>
+    <tr><td>明暗</td><td>頁面標題區會蓋 80% 深青遮罩，暗圖幾乎看不清；盡量用明亮、輪廓分明的圖</td></tr></table>
+
+  <p class="sub">主題圖與房間圖的差別</p>
+  <table>
+    <tr><th></th><th>主題圖（企劃提供）</th><th>房間圖（住戶提供）</th></tr>
+    <tr><td>放哪裡</td><td><span class="token">src/assets/banners/</span></td><td>外部圖床，<span class="token">rooms.json</span> 只填 https 網址（不可用 Discord 附件連結）</td></tr>
+    <tr><td>是否必填</td><td>必填</td><td>選填，沒填維持淺色標題區</td></tr>
+    <tr><td>尺寸檢查</td><td>不是 1920 × 960 會建置失敗</td><td>建置時不檢查，其他尺寸會置中裁切</td></tr>
+    <tr><td>讀取失敗</td><td colspan="2">深青底配淡色菱形，文字照常顯示</td></tr></table>
+
+  <p class="sub">各版位實際看得到的範圍</p>
+  <table>
+    <tr><th>版位</th><th>用哪種圖</th><th>顯示方式</th></tr>
+    <tr><td>首頁主題名片卡</td><td>主題圖</td><td>完整顯示，不裁切、不加遮罩</td></tr>
+    <tr><td>作品總覽主題卡</td><td>主題圖</td><td>裁成約 16:9，左右各少約 6%</td></tr>
+    <tr><td>主題頁、房間頁標題區（桌機）</td><td>兩種</td><td>寬扁裁切，約只剩中間一半高度；蓋深青遮罩</td></tr>
+    <tr><td>主題頁、房間頁標題區（手機）</td><td>兩種</td><td>左右裁切，約只剩中間一半寬度；蓋深青遮罩</td></tr></table>
 </div></section>
 
 <!-- ========== 資訊元件 ========== -->
