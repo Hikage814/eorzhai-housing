@@ -23,7 +23,8 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 | `works.json` | 作品：某房間在某一期的貼文網址 |
 
 ### 更新 `site.json`
-- `visitForm`：實況預約表單網址。填入後 `/visit` 會自動內嵌表單，並出現「開新分頁填寫」連結。
+- `visitForm`：實況預約表單網址。貼上表單的填寫網址（`…/viewform`），`/visit` 會顯示網站自己的預約表單，送出的內容寫進這份 Google 表單。
+- `visitFormFields`：Google 表單各題的欄位代號。只改題目說明不必動；改題目文字要同步改 Apps Script 的 `Q`；新增、刪除或重建題目時，要更新代號並修改 `src/components/BookingForm.astro`，改完實際送一次測試。
 - 首頁 ABOUT 的活動照片：檔案放進 `src/assets/about/`，命名 `1`、`2`、`3`（jpg／png／webp），由左到右；建議橫式 16:9，其他比例會置中裁切。一張都沒放時照片區不顯示。
 - `worksPerPage`：主題頁每個房號區間的房間數，只能是 10 至 25（目前 15）。
 - `roomCount`：企劃的房號上限（目前 50）。各期主題頁的房號區間另由 `themes.json` 的 `room_max` 決定。
@@ -105,7 +106,6 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 - 目前 `works.json` 是示範作品（他人的貼文），正式上線前要換掉。第一期主題名稱與主視覺是「票選中」佔位。
 - `public/robots.txt` 目前禁止搜尋引擎收錄；內容正式後把 `Disallow: /` 改成 `Allow: /`。
 - `src/assets/hero-sample.webp` 是參考截圖，不是正式素材（首頁 Hero 與 ACCESS 背景都用它）。換上正式截圖後，要重調首頁 Hero 三個菱形的裁切（`src/styles/home.css` 的 `.trio .a/.b/.c` 的 `--p`、`--z`），並確認標題疊圖仍清楚可讀。
-- `site.json` 的 `visitForm` 尚未填。
 
 ## 連結失效
 

@@ -124,7 +124,7 @@
 
 ### 4.4 參觀與直播頁（`/visit`）
 - 頁面標題「參觀作品・直播注意事項」，刊載 2.3 規範全文，下方附伺服器與門牌。標題前的 emoji 與「○」符號不沿用。
-- 內嵌 Google 表單做實況預約，並提供「開新分頁填寫」備用連結。
+- 網站自製的預約表單（樣式依第 9 章），送出的內容寫進 Google 表單；另提供「改用 Google 表單填寫」備用連結。
 - 明示「填寫內容會轉發到住戶的 Discord 頻道」。
 - 送出後的通知流程見 6.2。
 
@@ -195,7 +195,7 @@
 - 主題頁會蓋深青遮罩當背景，圖會明顯變暗；清楚的原圖見作品總覽與首頁主題卡。
 
 ### 5.3 `site`（共用設定）
-名稱與一句話介紹、伺服器與地址、Discord 網址、實況預約表單網址、Hashtag、版權字串、每個房號區間的房間數（`worksPerPage`，10 至 25）、房號總數（`roomCount`）。
+名稱與一句話介紹、伺服器與地址、Discord 網址、實況預約表單網址與欄位代號、Hashtag、版權字串、每個房號區間的房間數（`worksPerPage`，10 至 25）、房號總數（`roomCount`）。
 
 ### 5.4 圖片
 - 玩家作品與角色圖片不存放於站內；站內圖片僅有各期主題主視覺（目前使用官方素材）與版面素材（主視覺、OGP、圖示）。使用官方素材須符合其素材使用規範【待確認】。
@@ -215,7 +215,7 @@
 | 資料 | JSON（`src/data/`，`src/lib/data.ts` 驗證） | 見第 5 章 |
 | 託管 | **Vercel（Hobby）** | 推送自動建置部署 |
 | 版本管理 | Git＋**私人 GitHub repo**（個人帳號） | 連接 Vercel |
-| 表單 | Google 表單 | 實況預約（入居申請在 Discord 填資料，不用表單） |
+| 表單 | 站內表單＋Google 表單收件 | 實況預約（入居申請在 Discord 填資料，不用表單） |
 | 通知 | Google 試算表 → Apps Script → Discord Webhook | 見 6.2 |
 | 本機環境 | Node（fnm；v26.14.0 / npm 11.21.3） | 專案內 `npm install`；開發伺服器 `astro dev` |
 
@@ -239,12 +239,12 @@ eorzhai-housing/
 ```
 
 ### 6.2 實況預約通知
-1. 網頁內嵌 Google 表單，回覆寫入試算表。
-2. Apps Script（`private/notify/discord-notify.gs`（本機保存，不進 git））在表單送出時觸發，組成訊息送至 Discord Webhook，僅 @ 被選房間的住戶。
-3. 題目名稱須與程式中 `Q` 區塊完全一致；`ROOM_OWNERS` 填入房號對應的 Discord 使用者 ID。
+1. 網頁表單（`src/components/BookingForm.astro`）直接送到 Google 表單的 `formResponse`，回覆寫入試算表。欄位代號在 `site.visitFormFields`。瀏覽器讀不到回應，只能偵測網路錯誤；此送法非 Google 正式支援。
+2. Apps Script（`private/notify/discord-notify.gs`（本機保存，不進 git））在表單送出時觸發，組成訊息送至 Discord Webhook，@ 住戶身分組。
+3. 表單由同一支程式的 `setupForm` 建立（題目名稱取自 `Q` 區塊，房間為自由填寫、不限定房號，並一併設定試算表與觸發條件）；`ROLE_ID` 填住戶身分組 ID，不記錄個別住戶的 Discord ID。
 4. Webhook 網址存於 Apps Script 的指令碼屬性 `DISCORD_WEBHOOK`，不進 repo、不進前端。
-5. 內嵌表單不開「限制回覆 1 次」或「上傳檔案」（需登入，iframe 內常被擋）。
-6. 狀態：`discord-notify.gs` 尚未經實際部署測試。
+5. Google 表單不開「限制回覆 1 次」或「上傳檔案」（需登入，網站送出會失敗）。
+6. 狀態：已部署並實測成功（2026-12-17），通知發到 Discord `#參觀直播通知`（文字頻道）。
 
 ---
 
@@ -253,7 +253,7 @@ eorzhai-housing/
 - **網址不得含個人 ID**：正式網址 `eorzhai.vercel.app`；Vercel 帳號 slug 與團隊名稱為 `eorzhai-studio`；預覽網址以 Vercel Authentication 保護。
 - GitHub 帳號與 commit 資訊可含個人資料（已確認不在意），repo 設為私人。
 - 網站只記錄房號與玩家自願公開的作品貼文網址，不記錄玩家 ID，不收集本人資料。
-- Webhook 網址、住戶 Discord ID 名單不得進 repo 或前端。
+- Webhook 網址不得進 repo 或前端。
 - 帳號開啟 2FA。
 - 頁尾標註 `© SQUARE ENIX` 與非官方聲明。
 - 預約表單須註明內容會轉發到住戶 Discord 頻道。
@@ -284,7 +284,7 @@ eorzhai-housing/
 - **字體**：只用 Noto Sans TC 一個家族，靠字重與字距分層次（標題 900、英文副標 100 加寬字距、內文 400）。中文內文行高 1.9，單行最長 34 字。
 - **網站圖示**：「切面寓所」，一顆 45 度菱形切成深青牆面、以太綠面、薄荷白窗與珊瑚橘楔形（原始檔 `icon/var03aperture.svg`，理念見 `icon/設計理念.md`）。圖形在 `public/favicon.svg`、`favicon.ico`、`apple-touch-icon.png` 與 `index.astro` 的開場動畫各有一份，修改時要一起換。
 - **動態**：首頁 Hero 有開場動畫（圖示組合後散開，露出中央照片，兩側照片再展開，約 3.9 秒；標題與按鈕不必等動畫，啟用「減少動態」時不顯示圖示），以及視差效果（三個菱形與標題隨捲動以不同速度位移；桌機滑鼠移動時另有輕微位移）；ACCESS 背景有輕微視差，貼文載入中有菱形動畫；其餘僅回應操作；遵守「減少動態」設定（啟用時不做視差）。
-- **元件**：導覽、按鈕、區塊標題、JOIN 步驟、FAQ、時程條、主題名片卡、主題列表卡、作品卡（載入中／失敗／不支援三種狀態）、房號區間導覽、期數選單、地址卡、提示框、表單嵌入框、頁尾、回到頁首按鈕（全站右下角）、規範項目標題。
+- **元件**：導覽、按鈕、區塊標題、JOIN 步驟、FAQ、時程條、主題名片卡、主題列表卡、作品卡（載入中／失敗／不支援三種狀態）、房號區間導覽、期數選單、地址卡、提示框、表單、頁尾、回到頁首按鈕（全站右下角）、規範項目標題。
 - **規範頁文字**（`/rules`、`/visit`，樣式在 `src/styles/home.css` 的 `.rule-block`）：項目標題為白底、左側 6px 以太綠粗線、珊瑚橘菱形，字級 20–26px；重要警告用珊瑚橘文字版 `#b83a20`（`.text-alert`）；補充說明用次要文字色（`.muted`）；標示框用淡黃底 `#fbefc6`（`.text-mark`）。
 
 【待補】正式截圖到位後，須重調三個菱形的裁切位置，並驗證標題疊圖的可讀性。
@@ -336,9 +336,6 @@ eorzhai-housing/
 - 貼文以社群平台內嵌預覽呈現（延遲載入，失敗退回純連結），支援 Threads 與 X（Twitter）
 - 另依房號提供個別房客作品頁
 - 作品頁的核心目的是引導玩家進入遊戲實地走訪
-
-**待驗證**
-- `discord-notify.gs` 實際部署測試
 
 ---
 

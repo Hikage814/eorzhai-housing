@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BookingForm from '../components/BookingForm.astro';
 import site from '../data/site.json';
 const form = site.visitForm;
 // 注意事項內文逐字取自 Notion「參觀者注意事項」，修改時請與原文件同步
@@ -49,13 +50,10 @@ const form = site.visitForm;
     <section class="section" id="booking" style="padding-block:var(--s-8)">
       <div class="narrow">
         <header class="sec-head"><p class="en">BOOKING</p><h2 class="h2">預約直播</h2></header>
-        <div class="notice" style="margin-bottom:var(--s-5)"><p>填寫的內容會轉發到住戶的 Discord 頻道，只會通知你選的房間。</p></div>
-        <div class="form-frame">
-          {form
-            ? <iframe src={form} title="實況預約表單" loading="lazy">載入中…</iframe>
-            : <div class="form-pending"><p>預約表單準備中，開放後會顯示在這裡。<br />急的話，請直接到 <a href={site.discord} target="_blank" rel="noopener noreferrer">Discord</a> 告訴我們。</p></div>}
-        </div>
-        {form && <p class="small muted" style="margin-top:var(--s-3)">表單沒顯示？<a href={form} target="_blank" rel="noopener noreferrer">開新分頁填寫</a></p>}
+        <div class="notice" style="margin-bottom:var(--s-5)"><p>填寫的內容會轉發到住戶的 Discord 頻道，並通知住戶。</p></div>
+        {form
+          ? <BookingForm />
+          : <div class="form-frame"><div class="form-pending"><p>預約表單準備中，開放後會顯示在這裡。<br />急的話，請直接到 <a href={site.discord} target="_blank" rel="noopener noreferrer">Discord</a> 告訴我們。</p></div></div>}
       </div>
     </section>
   </main>

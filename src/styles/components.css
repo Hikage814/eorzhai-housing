@@ -135,9 +135,25 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 .notice p span{display:inline-block}
 .notice a,.lead a{white-space:nowrap}
 
-/* ---- 表單嵌入框 ---- */
-.form-frame{background:var(--c-surface);padding:var(--s-3);box-shadow:inset 0 0 0 1px var(--c-line)}
-.form-frame iframe{width:100%;min-height:640px;border:0;display:block}
+/* ---- 表單 ---- */
+.form-frame{background:var(--c-surface);padding:clamp(20px,4vw,32px);box-shadow:inset 0 0 0 1px var(--c-line)}
+.booking{display:grid;gap:var(--s-5)}
+.booking[hidden],.form-done[hidden]{display:none}
+.field{display:grid;gap:var(--s-2);align-content:start}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5)}
+@media(max-width:600px){.field-row{grid-template-columns:1fr}}
+.field label{font-weight:var(--w-bold);letter-spacing:.06em}
+.field .hint{font-size:var(--fs-small);line-height:var(--lh-small);color:var(--c-ink-2)}
+.req{color:var(--c-coral-text);margin-inline:.15em}
+.field input,.field textarea{width:100%;min-width:0;min-height:48px;padding:var(--s-2) var(--s-3);font:inherit;color:var(--c-ink);background:var(--c-surface-2);border:1px solid var(--c-ink-2);border-radius:var(--radius-field)}
+.field textarea{resize:vertical}
+.field input:user-invalid,.field textarea:user-invalid{border:2px solid var(--c-coral-text)}
+.booking .btn{justify-self:start;min-height:48px}
+.booking .btn:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.booking .btn{justify-self:stretch}}
+.form-error{color:var(--c-coral-text);font-weight:var(--w-medium)}
+.form-done{display:grid;justify-items:center;gap:var(--s-4);padding:var(--s-8) var(--s-4);text-align:center}
+.form-done::before{content:"";width:40px;height:40px;background:var(--c-aqua);clip-path:var(--diamond)}
 
 /* ---- 頁尾 ---- */
 .footer{background:var(--c-night);color:#cfe3de;padding:var(--s-8) var(--gutter) var(--s-6);font-size:var(--fs-caption);line-height:var(--lh-caption)}

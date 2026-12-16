@@ -1,0 +1,112 @@
+---
+// 實況預約表單：畫面是網站自己的，送出的內容寫進同一份 Google 表單。
+// 欄位代號在 site.json 的 visitFormFields；Google 表單增刪題目時，這裡與代號要一起改。
+import site from '../data/site.json';
+const action = site.visitForm.replace(/viewform.*$/, 'formResponse');
+const f = site.visitFormFields;
+const entry = (id: number) => `entry.${id}`;
+---
+<div class="form-frame">
+  <form class="booking" action={action} method="post" target="_blank">
+    <p class="small muted"><span class="req" aria-hidden="true">＊</span>為必填</p>
+
+    <div class="field">
+      <label for="bk-name">實況主名稱<span class="req" aria-hidden="true">＊</span></label>
+      <input id="bk-name" name={entry(f.name)} type="text" required maxlength="100" autocomplete="nickname" />
+    </div>
+
+    <div class="field">
+      <label for="bk-channel">頻道網址<span class="req" aria-hidden="true">＊</span></label>
+      <p class="hint" id="bk-channel-hint">Twitch、YouTube 等頻道網址，以 https:// 開頭</p>
+      <input id="bk-channel" name={entry(f.channel)} type="url" required pattern="https?://\S+" maxlength="300" autocomplete="url" aria-describedby="bk-channel-hint" />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="bk-date">預約日期<span class="req" aria-hidden="true">＊</span></label>
+        <p class="hint" id="bk-date-hint">請提早 24 小時告知</p>
+        <input id="bk-date" name={entry(f.date)} type="date" required aria-describedby="bk-date-hint" />
+      </div>
+      <div class="field">
+        <label for="bk-time">預約時段<span class="req" aria-hidden="true">＊</span></label>
+        <p class="hint" id="bk-time-hint">台灣時間，例：21:00～22:00</p>
+        <input id="bk-time" name={entry(f.time)} type="text" required maxlength="50" aria-describedby="bk-time-hint" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="bk-rooms">想參觀的房間</label>
+      <p class="hint" id="bk-rooms-hint">自由填寫，例：1號室、5號室</p>
+      <input id="bk-rooms" name={entry(f.rooms)} type="text" maxlength="200" aria-describedby="bk-rooms-hint" />
+    </div>
+
+    <div class="field">
+      <label for="bk-note">備註</label>
+      <textarea id="bk-note" name={entry(f.note)} rows="4" maxlength="1000"></textarea>
+    </div>
+
+    <!-- 給垃圾訊息機器人的誘餌欄位，一般人看不到 -->
+    <div class="sr-only" aria-hidden="true"><label>請勿填寫<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+
+    <p class="form-error" role="alert" hidden>送出失敗，請檢查網路後再試一次。</p>
+    <button class="btn btn-primary" type="submit">送出預約</button>
+  </form>
+
+  <div class="form-done" tabindex="-1" hidden>
+    <p class="h3">已送出預約</p>
+    <p>住戶會在 Discord 收到通知。</p>
+    <button class="btn btn-secondary btn-sm" type="button">再填一筆</button>
+  </div>
+</div>
+<p class="small muted" style="margin-top:var(--s-3)">送不出去？<a href={site.visitForm} target="_blank" rel="noopener noreferrer">改用 Google 表單填寫</a></p>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.booking');
+  if (form) {
+    const done = form.parentElement!.querySelector<HTMLElement>('.form-done')!;
+    const error = form.querySelector<HTMLElement>('.form-error')!;
+    const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const date = form.querySelector<HTMLInputElement>('[type=date]')!;
+
+    const finish = () => {
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('website')) return finish();
+      data.delete('website');
+
+      // Google 表單的日期欄位要拆成年、月、日
+      const [year, month, day] = date.value.split('-');
+      data.delete(date.name);
+      data.set(`${date.name}_year`, year);
+      data.set(`${date.name}_month`, month);
+      data.set(`${date.name}_day`, day);
+
+      button.disabled = true;
+      button.textContent = '送出中…';
+      error.hidden = true;
+      try {
+        // no-cors：讀不到 Google 的回應，只能偵測網路錯誤
+        await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data as unknown as Record<string, string>) });
+        finish();
+      } catch {
+        error.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = '送出預約';
+      }
+    });
+
+    done.querySelector('button')!.addEventListener('click', () => {
+      form.reset();
+      done.hidden = true;
+      form.hidden = false;
+      form.querySelector('input')!.focus();
+    });
+  }
+</script>
