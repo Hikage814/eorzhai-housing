@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+// 建置後輸出 404.html；網址不存在時 Vercel 會回傳這一頁（狀態碼 404）
+---
+<Base title="找不到頁面｜艾歐宅亞" description="這個網址沒有對應的頁面。">
+  <main class="narrow section lost">
+    <div class="diamond-frame mark" aria-hidden="true"><div class="diamond">404</div></div>
+    <h1 class="h2">找不到這個頁面</h1>
+    <p class="lead">網址可能打錯了，或是頁面已經搬走。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">回首頁</a>
+      <a class="btn btn-secondary" href="/works">看作品</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .lost{display:grid;justify-items:center;gap:var(--s-4);text-align:center;padding-block:var(--s-9)}
+  .mark{width:min(240px,60vw);margin-bottom:var(--s-5)}
+  .mark .diamond{display:grid;place-items:center;background:var(--c-surface);font-size:56px;font-weight:var(--w-thin);letter-spacing:.12em;padding-left:.12em}
+  .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-3);margin-top:var(--s-4)}
+</style>
