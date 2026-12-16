@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 單色版「切面寓所」：用鏤空的窗與切縫區分各面。顏色跟著外層的 color（currentColor） -->
+  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff" />
+    <polygon points="196,208 316,134 316,338 196,290" fill="#000" />
+    <g fill="none" stroke="#000" stroke-width="20" stroke-linejoin="miter">
+      <path d="M364,100 L196,208 V344 L268,508" />
+      <path d="M196,290 L404,373" />
+    </g>
+  </mask>
+  <polygon points="256,16 496,256 256,496 16,256" fill="currentColor" mask="url(#cut)" />
+</svg>
