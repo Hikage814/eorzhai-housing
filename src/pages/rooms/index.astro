@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { rooms } from '../../lib/data';
+import { rooms, roomLabel } from '../../lib/data';
 const sorted = [...rooms].sort((a, b) => a.room.localeCompare(b.room));
 const groups = new Map<string, typeof sorted>();
 for (const r of sorted) {
   const lo = Math.floor((Number(r.room) - 1) / 50) * 50 + 1;
-  const key = `${String(lo).padStart(3, '0')}–${String(lo + 49).padStart(3, '0')}`;
+  const key = `${lo}–${lo + 49} 號室`;
   groups.set(key, [...(groups.get(key) ?? []), r]);
 }
 ---
@@ -22,7 +22,7 @@ for (const r of sorted) {
           <div class="room-range">
             <h2 class="h3" style="margin-bottom:var(--s-4)">{range}</h2>
             <ul class="room-grid">
-              {list.map((r) => <li><a href={`/rooms/${r.room}`}><b>{r.room}</b><span>{r.player}</span></a></li>)}
+              {list.map((r) => <li><a href={`/rooms/${r.room}`}><b>{roomLabel(r.room)}</b><span>{r.player}</span></a></li>)}
             </ul>
           </div>
         ))}

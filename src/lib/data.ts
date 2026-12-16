@@ -4,9 +4,9 @@ import worksRaw from '../data/works.json';
 import themesRaw from '../data/themes.json';
 
 export type Platform = 'threads' | 'x' | 'other';
-export interface Room { room: string; player: string; links?: { label: string; url: string }[] }
-export interface Theme { id: string; name: string; banner: string; description?: string; make_start: string; reveal: string; public_end: string; status: 'past' | 'make' | 'open' }
-export interface Work { theme: string; room: string; post: string; title?: string; tags?: string[]; platform: Platform }
+export interface Room { room: string; player: string; intro?: string; links?: { label: string; url: string }[] }
+export interface Theme { id: string; name: string; banner: string; description?: string; make_start: string; public_start: string; public_end: string; status: 'past' | 'recruit' | 'make' | 'open'; no?: number; recruit_start?: string }
+export interface Work { theme: string; room: string; post: string; title?: string; platform: Platform }
 
 export function platformOf(url: string): Platform {
   const h = new URL(url).hostname.replace(/^www\./, '');
@@ -32,7 +32,7 @@ for (const r of rooms) {
 const themeSet = new Set<string>();
 for (const t of themes) {
   if (themeSet.has(t.id)) fail(`主題 id 重複：${t.id}`);
-  if (!['past', 'make', 'open'].includes(t.status)) fail(`主題 ${t.id} 的 status 須為 past／make／open`);
+  if (!['past', 'recruit', 'make', 'open'].includes(t.status)) fail(`主題 ${t.id} 的 status 須為 past／recruit／make／open`);
   themeSet.add(t.id);
 }
 const seen = new Set<string>();
@@ -48,12 +48,15 @@ const works: Work[] = (worksRaw as Omit<Work, 'platform'>[]).map((w) => {
 }).sort((a, b) => a.room.localeCompare(b.room));
 
 export { site, rooms, themes, works, perPage };
+// 畫面顯示用：資料與網址維持三位數（"001"），顯示時去掉前面的 0
+export const roomLabel = (id: string) => `${Number(id)} 號室`;
 export const roomOf = (id: string) => rooms.find((r) => r.room === id)!;
 export const themeOf = (id: string) => themes.find((t) => t.id === id)!;
 export const worksOfTheme = (id: string) => works.filter((w) => w.theme === id);
 export const worksOfRoom = (id: string) =>
   works.filter((w) => w.room === id).sort((a, b) => themes.findIndex((t) => t.id === a.theme) - themes.findIndex((t) => t.id === b.theme));
-export const statusLabel = { make: ['badge-make', '製作中'], open: ['badge-open', '公開中'], past: ['badge-end', '已結束'] } as const;
+export const themeNoLabel = (no: number) => `第${'一二三四五六七八九十'[no - 1] ?? no}期`;
+export const statusLabel = { recruit: ['badge-recruit', '招募中'], make: ['badge-make', '製作中'], open: ['badge-open', '公開中'], past: ['badge-end', '已結束'] } as const;
 export const fmtDate = (s: string) => s.slice(0, 10).replace(/-/g, '/');
 
 const banners = import.meta.glob<{ default: ImageMetadata }>('../assets/banners/*', { eager: true });

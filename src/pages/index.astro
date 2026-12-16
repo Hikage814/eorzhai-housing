@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import { themes, statusLabel, fmtDate } from '../lib/data';
+import { Image } from 'astro:assets';
+import { themes, bannerOf, statusLabel, themeNoLabel, fmtDate } from '../lib/data';
 import hero from '../assets/hero-sample.webp';
 
-const theme = themes.find((t) => t.status === 'make') ?? themes.find((t) => t.status === 'open') ?? null;
+const theme = themes.find((t) => t.status === 'recruit' || t.status === 'make') ?? themes.find((t) => t.status === 'open') ?? null;
 const badge = theme ? statusLabel[theme.status] : null;
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
@@ -17,7 +18,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       </div>
       <h1 class="h-display">{site.name}</h1>
       <p class="en">{site.nameEn}</p>
-      <p class="lead">{site.tagline}</p>
+      <p class="lead">{site.tagline.split(/(?<=。)/).map((s) => <span>{s}</span>)}</p>
       <div class="cta">
         <a class="btn btn-primary" href="#join">我要入居</a>
         <a class="btn btn-secondary" href="/works">瀏覽作品</a>
@@ -52,7 +53,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="sec-head"><p class="en">WHY</p><h2 class="h2">入居與參觀，各有收穫</h2></header>
         <div class="cols-2">
           <div class="why-col">
-            <h3 class="h3">入居的人</h3>
+            <h3 class="h3">入居者</h3>
             <ul class="diamonds">
               <li>和同樣愛裝潢的人互相學習、交換靈感</li>
               <li>有固定的製作與公開時程，作品做得完、被看見</li>
@@ -60,7 +61,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
             </ul>
           </div>
           <div class="why-col">
-            <h3 class="h3">參觀的人</h3>
+            <h3 class="h3">參觀者</h3>
             <ul class="diamonds">
               <li>同一個地點，一次走完所有房間的作品</li>
               <li>公開日統一公開，不用到處找貼文</li>
@@ -102,10 +103,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="sec-head"><p class="en">FAQ</p><h2 class="h2">常見問題</h2></header>
         <div class="faq">
           <details open><summary>入居需要什麼條件？</summary><div class="a">任意職業或特職 50 級以上、軍階少甲士（黑渦團）／少牙士（雙蛇黨）／少鬥士（不滅隊）以上，並備有 30 萬 Gil。土地所有情況不限。</div></details>
-          <details><summary>一定要配合主題嗎？</summary><div class="a">不用。主題自由參加，不強迫配合。</div></details>
+          <details><summary>一定要配合主題嗎？</summary><div class="a">裝潢主題採自由參加，不會強迫所有入居玩家都一定要配合裝潢主題。</div></details>
           <details><summary>一定要用新角色嗎？</summary><div class="a">不用。可以用原本在鳳凰服的角色，也可以另創角色。須用要開房間的角色加入公會。</div></details>
-          <details><summary>可以只參觀嗎？</summary><div class="a">公會不開放純參觀用途。想看作品，請到<a href="/works">作品頁</a>，再依地址進遊戲實地走訪。</div></details>
-          <details><summary>作品什麼時候公開？</summary><div class="a">製作期間約 1 個月，公開前一天的台灣時間 20:00 統一公開全貌，之後公開 2 個月（可能延長）。</div></details>
+          <details><summary>只參觀可以加入公會嗎？</summary><div class="a">公會不開放純參觀用途。想看作品，請到<a href="/works">作品頁</a>，再依地址進遊戲實地走訪。</div></details>
+          <details><summary>作品什麼時候公開？</summary><div class="a">製作期間約 1 個月，之後公開 2 個月（可能延長）。作品的社群貼文統一在公開日前一天的台灣時間 20:00 發布。</div></details>
         </div>
       </div>
     </section>
@@ -116,8 +117,14 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="sec-head"><p class="en">THEME</p><h2 class="h2">現在主題</h2></header>
         {theme && badge ? (
           <>
-            <p class="h3 theme-name"><a href={`/works/${theme.id}`} style="color:inherit">{theme.name}</a><span class={`badge ${badge[0]}`}>{badge[1]}</span></p>
-            {theme.description && <p class="small muted theme-note">{theme.description}</p>}
+            <a class="theme-namecard" href={`/works/${theme.id}`}>
+              <Image src={bannerOf(theme)} alt={`${theme.name} 主題主視覺`} widths={[480, 800, 1200]} sizes="(max-width:760px) 100vw, 640px" />
+              <div class="info">
+                {theme.no && <p class="no">{themeNoLabel(theme.no)}</p>}
+                <p class="name">{theme.name}</p>
+                <span class={`badge ${badge[0]}`}>{badge[1]}</span>
+              </div>
+            </a>
           </>
         ) : (
           <>
@@ -125,16 +132,20 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
             <p class="small muted theme-note">主題與期間公布後，會更新在這裡。</p>
           </>
         )}
-        <div class="timeline">
-          <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">{theme ? `${fmtDate(theme.make_start)} 起，` : ''}約 1 個月，不公開全貌</p></div>
-          <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">{theme ? `${fmtDate(theme.reveal)} 20:00 統一公開，至 ${fmtDate(theme.public_end)}` : '前一天台灣時間 20:00 統一公開，之後公開 2 個月'}</p></div>
+        <div class={`timeline${theme?.recruit_start ? ' has-recruit' : ''}`}>
+          {theme?.recruit_start && (
+            <div class="tl-seg recruit"><p class="h3">企劃籌備期</p><p class="small muted">{fmtDate(theme.recruit_start)} 起，居民招募</p></div>
+          )}
+          <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">{theme ? `${fmtDate(theme.make_start)}～${fmtDate(theme.public_start)}` : '約 1 個月'}，不公開全貌</p></div>
+          <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">{theme ? `${fmtDate(theme.public_start)}～${fmtDate(theme.public_end)}` : '製作期間結束後，公開 2 個月'}</p></div>
         </div>
-        <p class="small muted" style="margin-top:var(--s-4)">珊瑚橘色條是製作中，以太綠色條是公開中；兩段交界的菱形是公開前一天 20:00。</p>
       </div>
     </section>
 
     <!-- ACCESS -->
-    <section class="section night" id="access">
+    <section class="section night has-bg" id="access">
+      <!-- 模糊背景：目前沿用 Hero 示範圖，正式的苗圃街景到位後換掉 --access-img -->
+      <div class="access-bg" style={`--access-img:url(${hero.src})`} aria-hidden="true"></div>
       <div class="container access">
         <header class="sec-head center"><p class="en">ACCESS</p><h2 class="h2">前往企劃地址</h2></header>
         <dl class="address" style="color:var(--c-ink)">
@@ -149,3 +160,63 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
     </section>
   </main>
 </Base>
+
+<script>
+  // ACCESS 背景視差：背景比內容捲得慢一點。要求減少動態時不移動。
+  const access = document.querySelector<HTMLElement>('#access');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (access) {
+    let pending = 0;
+    const update = () => {
+      pending = 0;
+      const r = access.getBoundingClientRect();
+      // 區塊中心與視窗中心的距離，限制在背景預留的範圍內。
+      const offset = (r.top + r.height / 2 - window.innerHeight / 2) * -0.15;
+      access.style.setProperty('--ay', calm.matches ? '0' : String(Math.max(-70, Math.min(70, offset))));
+    };
+    const queue = () => { if (!pending) pending = requestAnimationFrame(update); };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    calm.addEventListener('change', queue);
+    update();
+  }
+
+  // Hero 視差（捲動 + 游標）。使用者要求減少動態時完全不啟用。
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero && !reduce.matches) {
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const MAX_SCROLL = 800;
+    let sy = 0, tx = 0, ty = 0, mx = 0, my = 0, raf = 0;
+
+    const tick = () => {
+      mx += (tx - mx) * 0.08;
+      my += (ty - my) * 0.08;
+      hero.style.setProperty('--sy', String(sy));
+      hero.style.setProperty('--mx', mx.toFixed(3));
+      hero.style.setProperty('--my', my.toFixed(3));
+      const settled = Math.abs(tx - mx) < 0.002 && Math.abs(ty - my) < 0.002;
+      raf = settled ? 0 : requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf && !reduce.matches) raf = requestAnimationFrame(tick); };
+
+    const onScroll = () => { sy = Math.min(window.scrollY, MAX_SCROLL); kick(); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (fine) {
+      hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        kick();
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
+    }
+
+    // 使用者中途開啟「減少動態」：回到靜態。
+    reduce.addEventListener('change', () => {
+      if (reduce.matches) ['--sy', '--mx', '--my'].forEach((k) => hero.style.setProperty(k, '0'));
+    });
+  }
+</script>

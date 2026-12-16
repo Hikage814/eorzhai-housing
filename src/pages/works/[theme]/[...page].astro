@@ -4,41 +4,56 @@ import Base from '../../../layouts/Base.astro';
 import Visiting from '../../../components/Visiting.astro';
 import WorkCard from '../../../components/WorkCard.astro';
 import EmbedScript from '../../../components/EmbedScript.astro';
-import { themes, worksOfTheme, roomOf, perPage, statusLabel, fmtDate } from '../../../lib/data';
+import { site, rooms, themes, worksOfTheme, roomOf, perPage, statusLabel, fmtDate } from '../../../lib/data';
 
-export const getStaticPaths = (({ paginate }) =>
-  themes.flatMap((t) => paginate(worksOfTheme(t.id), { params: { theme: t.id }, pageSize: perPage, props: { theme: t } }))
+// 依房號區間分頁（1–15、16–30…）：區間固定，當期沒參與的房號不遞補
+const lastRoom = Math.max(site.roomCount, ...rooms.map((r) => Number(r.room)));
+const ranges = Array.from({ length: Math.ceil(lastRoom / perPage) }, (_, i) => {
+  const from = i * perPage + 1;
+  return { from, to: Math.min(from + perPage - 1, lastRoom) };
+});
+
+export const getStaticPaths = (() =>
+  themes.flatMap((t) => {
+    const last = Math.max(site.roomCount, ...rooms.map((r) => Number(r.room)));
+    return Array.from({ length: Math.ceil(last / perPage) }, (_, i) => ({
+      params: { theme: t.id, page: i === 0 ? undefined : String(i + 1) },
+      props: { theme: t, index: i },
+    }));
+  })
 ) satisfies GetStaticPaths;
 
-const { page, theme } = Astro.props;
+const { theme, index } = Astro.props;
+const range = ranges[index];
+const list = worksOfTheme(theme.id).filter((w) => Number(w.room) >= range.from && Number(w.room) <= range.to);
 const [cls, label] = statusLabel[theme.status];
 const base = `/works/${theme.id}`;
-const href = (n: number) => (n === 1 ? base : `${base}/${n}`);
+const href = (i: number) => (i === 0 ? base : `${base}/${i + 1}`);
 ---
 <Base title={`${theme.name}｜作品｜艾歐宅亞`} description={`艾歐宅亞「${theme.name}」的作品。`}>
   <main>
     <div class="container page-head">
       <p class="small"><a href="/works">← 全部主題</a></p>
       <header class="sec-head" style="margin-top:var(--s-4)"><p class="en">THEME</p><h1 class="h2">{theme.name}</h1></header>
-      <p class="meta-line small muted"><span class={`badge ${cls}`}>{label}</span><span>公開 {fmtDate(theme.reveal)} 20:00 起，至 {fmtDate(theme.public_end)}</span></p>
+      <p class="meta-line small muted"><span class={`badge ${cls}`}>{label}</span><span>公開 {fmtDate(theme.public_start)}～{fmtDate(theme.public_end)}</span></p>
       {theme.description && <p class="lead" style="margin-top:var(--s-4)">{theme.description}</p>}
     </div>
     <section class="section alt" style="padding-block:var(--s-8)">
-      <div class="container stack">
-        <Visiting />
-        <div class="notice warn"><p>貼文預覽由 Threads、X 提供，載入時會使用它們的腳本與 cookie。不想載入的話，直接點「前往貼文」即可。</p></div>
-        {page.data.length === 0
-          ? <p class="empty">作品將於公開日後陸續上架。</p>
-          : <div class="works">{page.data.map((w) => <WorkCard work={w} room={roomOf(w.room)} />)}</div>}
-        {page.lastPage > 1 && (
-          <nav aria-label="作品分頁">
-            <ul class="pager">
-              {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) => (
-                <li><a href={href(n)} aria-current={n === page.currentPage ? 'page' : undefined} aria-label={`第 ${n} 頁`}>{n}</a></li>
-              ))}
-            </ul>
-          </nav>
-        )}
+      <div class="container room-layout">
+        <nav class="room-nav" aria-label="依房號瀏覽">
+          <p class="small muted">房間</p>
+          <ul>
+            {ranges.map((r, i) => (
+              <li><a href={href(i)} aria-current={i === index ? 'page' : undefined}>{r.from}–{r.to} 號室</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="stack">
+          <Visiting />
+          {list.length === 0
+            ? <p class="empty">{worksOfTheme(theme.id).length === 0 ? '作品將於公開日後陸續上架。' : '這個房號區間目前沒有作品。'}</p>
+            : <div class="works">{list.map((w) => <WorkCard work={w} room={roomOf(w.room)} />)}</div>}
+        </div>
       </div>
     </section>
   </main>

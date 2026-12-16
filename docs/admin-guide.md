@@ -17,7 +17,7 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 | 檔案 | 內容 |
 |---|---|
-| `site.json` | 地址、Discord、表單網址、版權字串、每頁作品數 |
+| `site.json` | 地址、Discord、表單網址、版權字串、房號區間大小與房號總數 |
 | `themes.json` | 各期主題 |
 | `rooms.json` | 房號與玩家 ID |
 | `works.json` | 作品：某房間在某一期的貼文網址 |
@@ -25,7 +25,8 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 ### 更新 `site.json`
 - `joinForm`：入居申請表單網址（目前空白）。
 - `visitForm`：實況預約表單網址。填入後 `/visit` 會自動內嵌表單，並出現「開新分頁填寫」連結。
-- `worksPerPage`：每頁作品數，只能是 10 至 25。
+- `worksPerPage`：主題頁每個房號區間的房間數，只能是 10 至 25（目前 15）。
+- `roomCount`：企劃的房號總數（目前 50），決定主題頁左側有幾個房號區間。
 
 ### 新增一期主題
 1. 把主題主視覺轉成 WebP，放進 `src/assets/banners/`。
@@ -38,32 +39,37 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
   "banner": "theme-01.webp",
   "description": "一句話介紹（選填）",
   "make_start": "2027-01-15",
-  "reveal": "2027-02-14T20:00:00+08:00",
+  "public_start": "2027-02-15",
   "public_end": "2027-04-14",
   "status": "make"
 }
 ```
 
+日期都寫 `YYYY-MM-DD`，以當天為準；`public_start`～`public_end` 是公開期間。社群貼文在 `public_start` 前一天 20:00 發布，這是給住戶的約定，不寫進資料。
+
 `id` 會成為網址（`/works/theme-01`），只用英數與連字號。`status` 只能是：
 
+- `recruit`：招募中（第一期的籌備期）
 - `make`：製作中
 - `open`：公開中
 - `past`：已結束
 
-首頁「現在主題」會顯示第一筆 `make`，沒有的話顯示第一筆 `open`。換階段時只要改 `status`。
+首頁「現在主題」會顯示第一筆 `recruit` 或 `make`，沒有的話顯示第一筆 `open`。選填欄位：`no`（期數，顯示成「第一期」）、`recruit_start`（有填時，時間條會多一段「企劃籌備期」，只有第一期需要）。主視覺建議用官方素材，橫式約 2:1；首頁以名片卡呈現、不裁切，文字在圖片右側。`description` 目前刻意不填，讓玩家自由發想。換階段時只要改 `status`。
 
 ### 新增房間與作品
 1. 新住戶：在 `rooms.json` 加 `{ "room": "012", "player": "玩家 ID" }`。房號是三位數字、不可重複。
    玩家自願公開的連結可加 `"links": [{ "label": "實況頻道", "url": "https://…" }]`。
+   自介（選填）加 `"intro": "一兩句話"`，顯示在房間頁的玩家 ID 下方。
 2. 公開日後，每筆作品在 `works.json` 加一筆：
 
 ```json
-{ "theme": "theme-01", "room": "012", "post": "https://x.com/…/status/…", "title": "作品名（選填）", "tags": ["室內", "庭院"] }
+{ "theme": "theme-01", "room": "012", "post": "https://x.com/…/status/…", "title": "作品名（選填）" }
 ```
 
 - 每個房號每一期只能有一筆；重複會建置失敗。
 - `post` 是玩家自己發布的貼文網址。Threads 與 X 會提供內嵌預覽，其他平台只顯示連結。
-- 當期沒參與的房號不用補空缺，頁面會自動接續排列。
+- 當期沒參與的房號不用補資料。主題頁依房號區間分頁，該房號就是少一件，不會由後面的房號遞補。
+- Threads 請填 `https://www.threads.com/@帳號/post/…` 格式；`/share/` 短連結無法內嵌（用瀏覽器開啟後複製網址列）。
 - 網站不存放玩家作品圖片。
 
 建置時若 `theme` 或 `room` 對不上，或網址無效，`npm run build` 會直接報錯並指出哪一筆。
@@ -77,14 +83,15 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 ## 目前仍是假資料／佔位
 
-- `rooms.json`、`works.json`、`themes.json` 是示範用假資料（主題名稱含「假資料」），上線前要換成正式資料。
-- `src/assets/hero-sample.webp` 與 `src/assets/banners/demo-*.webp` 都是參考截圖，不是正式素材。換上正式截圖後，要重調首頁 Hero 三個菱形的裁切（`src/styles/home.css` 的 `.trio .a/.b/.c` 的 `--p`、`--z`），並確認標題疊圖仍清楚可讀。
+- 本機的 `rooms.json`、`works.json` 若含「示範玩家」，是版面預覽用的假資料（貼文是他人的），不要提交上線。`themes.json` 只有第一期「新年」，日期是暫定值；主視覺使用官方素材。
+- `public/robots.txt` 目前禁止搜尋引擎收錄；內容正式後把 `Disallow: /` 改成 `Allow: /`。
+- `src/assets/hero-sample.webp` 是參考截圖，不是正式素材（首頁 Hero 與 ACCESS 背景都用它）。換上正式截圖後，要重調首頁 Hero 三個菱形的裁切（`src/styles/home.css` 的 `.trio .a/.b/.c` 的 `--p`、`--z`），並確認標題疊圖仍清楚可讀。
 - `site.json` 的 `joinForm`、`visitForm` 尚未填。
 - 規範頁的「部隊儲物櫃」規則、首頁 FAQ 的正式內容尚待補。
 
 ## 連結失效
 
-外部貼文可能被刪除或帳號改名。目前沒有自動檢查，作品頁一律保留「前往貼文」連結；請定期（例如每期公開前）抽查貼文是否還能開啟。是否在建置時自動檢查連結，尚待決定。
+外部貼文可能被刪除或帳號改名。目前沒有自動檢查，嵌入失敗的卡片會顯示「前往貼文」連結；請定期（例如每期公開前）抽查貼文是否還能開啟。是否在建置時自動檢查連結，尚待決定。
 
 ## 結構
 
