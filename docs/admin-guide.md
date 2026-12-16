@@ -107,8 +107,6 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 ## 目前仍是假資料／佔位
 
-- 目前 `works.json` 是示範作品（他人的貼文），正式上線前要換掉。第一期主題名稱與主視覺是「票選中」佔位。
-- `public/robots.txt` 目前禁止搜尋引擎收錄；內容正式後把 `Disallow: /` 改成 `Allow: /`。
 - `src/assets/hero-sample.webp` 是參考截圖，不是正式素材（首頁 Hero 與 ACCESS 背景都用它）。換上正式截圖後，要重調首頁 Hero 三個菱形的裁切（`src/styles/home.css` 的 `.trio .a/.b/.c` 的 `--p`、`--z`），並確認標題疊圖仍清楚可讀。
 
 ## 連結失效
