@@ -13,8 +13,15 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
   <main>
     <!-- Hero -->
     <section class="hero" style={`--hero-img:url(${hero.src})`}>
-      <div class="trio" role="img" aria-label="遊戲內裝潢截圖的三個局部（參考用）">
+      <div class="trio intro" role="img" aria-label="遊戲內裝潢截圖的三個局部（參考用）">
         <i class="dia a"></i><span class="edge"></span><i class="dia b"></i><i class="dia c"></i>
+        <!-- 開場動畫：網站圖示組合起來，再散開露出照片。形狀與 public/favicon.svg 相同 -->
+        <svg class="mark" viewBox="0 0 512 512" aria-hidden="true">
+          <polygon class="base" points="256,16 496,256 256,496 16,256" fill="#4fc2b0" />
+          <polygon class="win" points="196,208 316,134 316,338 196,290" fill="#eaf5f1" />
+          <polygon class="fire" points="196,290 386,366 256,496 196,344" fill="#ff7f61" />
+          <polygon class="wall" points="256,16 352,112 196,208 196,344 256,496 16,256" fill="#123c3a" />
+        </svg>
       </div>
       <h1 class="h-display">{site.name}</h1>
       <p class="en">{site.nameEn}</p>

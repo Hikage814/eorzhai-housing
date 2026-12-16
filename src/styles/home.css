@@ -1,9 +1,18 @@
 /* 首頁專用樣式 — 只用 tokens.css 的變數 */
 .site-nav{position:sticky;top:0;z-index:var(--z-nav);background:#eaf5f1e8;backdrop-filter:blur(6px)}
-.site-nav .brand{font-weight:var(--w-black);letter-spacing:.3em;color:var(--c-ink);text-decoration:none}
+.site-nav .brand{display:flex;align-items:center;gap:var(--s-3);font-weight:var(--w-black);letter-spacing:.3em;color:var(--c-ink);text-decoration:none;white-space:nowrap}
 .nav-right{display:flex;align-items:center;gap:var(--s-3)}
 .menu-btn{display:none;font:inherit;font-size:var(--fs-small);font-weight:var(--w-medium);letter-spacing:.12em;background:none;border:0;color:var(--c-ink);min-height:44px;padding:0 var(--s-3);cursor:pointer}
 .menu-btn .bullet{margin-right:.5em}
+/* 窄手機：收緊字距與留白，導覽列維持一行 */
+.nav-right{white-space:nowrap}
+@media(max-width:420px){
+  .site-nav .brand{gap:var(--s-2);letter-spacing:.15em}
+  .site-nav .nav{gap:var(--s-2)}
+  .site-nav .nav-right{gap:0}
+  .site-nav .menu-btn{padding-inline:var(--s-2);letter-spacing:0}
+  .site-nav .btn-sm{padding-inline:var(--s-3);letter-spacing:.08em}
+}
 @media(max-width:760px){
   .menu-btn{display:inline-block}
   .nav ul{display:none}
@@ -31,11 +40,37 @@
 .hero .addr .bullet{margin:0 .8em}
 @media(max-width:760px){.trio{height:56vw}.hero h1{margin-top:-.4em}}
 
+/* Hero 開場：圖示組合 → 散開露出中央照片 → 兩側照片展開。要求減少動態時不顯示圖示。
+   圖示的菱形佔 viewBox 的 480/512，放大 106.667% 後與中央照片重合。
+   兩側照片只動 translate／scale，transform 留給下方的視差。 */
+.trio .mark{display:none;position:absolute;z-index:2;height:106.667%;aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;overflow:visible;pointer-events:none}
+.mark *{transform-box:view-box;transform-origin:256px 256px}
+@media(prefers-reduced-motion:no-preference){
+  .trio .mark{display:block}
+  .mark .base{animation:intro-base .5s var(--ease) both,intro-gone .5s 2.2s var(--ease) forwards}
+  .mark .wall{animation:intro-wall .6s .45s var(--ease) both,intro-wall-out .7s 2.1s var(--ease) forwards}
+  .mark .win{animation:intro-light .45s .95s ease-out both,intro-gone .35s 2.1s forwards}
+  .mark .fire{animation:intro-fire .5s 1.25s var(--ease) both,intro-fire-out .7s 2.1s var(--ease) forwards}
+  .trio.intro .b,.trio.intro .edge{animation:intro-show .01s 2.1s both}
+  .trio.intro .a{animation:intro-a .9s 2.4s var(--ease) both}
+  .trio.intro .c{animation:intro-c .9s 2.4s var(--ease) both}
+}
+@keyframes intro-base{from{opacity:0;transform:scale(.6)}}
+@keyframes intro-wall{from{opacity:0;transform:translate(-110px,-110px)}}
+@keyframes intro-light{from{opacity:0}40%{opacity:1;fill:#fff}}
+@keyframes intro-fire{from{opacity:0;transform:translate(90px,90px)}}
+@keyframes intro-gone{to{opacity:0}}
+@keyframes intro-wall-out{to{opacity:0;transform:translate(-150px,-60px)}}
+@keyframes intro-fire-out{to{opacity:0;transform:translate(90px,110px)}}
+@keyframes intro-show{from{opacity:0}}
+@keyframes intro-a{from{opacity:0;translate:70% 0;scale:.6}}
+@keyframes intro-c{from{opacity:0;translate:-60% 0;scale:.6}}
+
 /* Hero 視差：由 index.astro 的 script 設定 --sy（捲動，px）、--mx／--my（游標，-1 到 1）。
    沒有 script 或使用者要求減少動態時，變數保持 0，版面與原本相同。 */
 .hero{--sy:0;--mx:0;--my:0}
 .trio .a{transform:translate(calc(var(--mx)*-16px),calc(var(--sy)*.14px + var(--my)*-10px))}
-.trio .b,.trio .edge{transform:translate(calc(var(--mx)*-6px),calc(var(--sy)*.07px + var(--my)*-4px))}
+.trio .b,.trio .edge,.trio .mark{transform:translate(calc(var(--mx)*-6px),calc(var(--sy)*.07px + var(--my)*-4px))}
 .trio .c{transform:translate(calc(var(--mx)*22px),calc(var(--sy)*.20px + var(--my)*-14px))}
 .hero h1{transform:translateY(calc(var(--sy)*-.05px))}
 @media(prefers-reduced-motion:no-preference){.trio .dia,.trio .edge{will-change:transform}}
