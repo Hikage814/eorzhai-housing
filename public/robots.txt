@@ -2,3 +2,5 @@
 # 內容正式後，把下面兩行改成「Allow: /」即可開放。
 User-agent: *
 Disallow: /
+
+Sitemap: https://eorzhai.vercel.app/sitemap-index.xml
