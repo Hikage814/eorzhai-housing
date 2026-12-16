@@ -22,7 +22,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
   <main id="main" tabindex="-1">
     <!-- Hero -->
     <section class="hero" style={`--hero-img:url(${hero.src});--hero-center:url(${heroCenter.src});--hero-left:url(${heroLeft.src});--hero-right:url(${heroRight.src})`}>
-      <div class="trio intro" role="img" aria-label="遊戲內裝潢截圖的三個局部（參考用）">
+      <div class="trio intro" role="img" aria-label="遊戲內裝潢截圖的三個局部">
         <i class="dia a"></i><span class="edge"></span><i class="dia b"></i><i class="dia c"></i>
         <!-- 開場動畫：網站圖示組合起來，再散開露出照片。形狀與 public/favicon.svg 相同 -->
         <svg class="mark" viewBox="0 0 512 512" aria-hidden="true">
@@ -173,7 +173,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
 
     <!-- ACCESS -->
     <section class="section night has-bg" id="access">
-      <!-- 模糊背景：目前沿用 Hero 示範圖，正式的苗圃街景到位後換掉 --access-img -->
+      <!-- 模糊背景：沿用 hero-sample 截圖，要換圖改 --access-img -->
       <div class="access-bg" style={`--access-img:url(${hero.src})`} aria-hidden="true"></div>
       <div class="container access">
         <header class="sec-head center"><p class="en">ACCESS</p><h2 class="h2">前往企劃地址</h2></header>

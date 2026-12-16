@@ -52,9 +52,9 @@ const entry = (id: number) => `entry.${id}`;
     <button class="btn btn-primary" type="submit">送出預約</button>
   </form>
 
-  <div class="form-done" tabindex="-1" hidden>
-    <p class="h3">已送出預約</p>
-    <p>住戶會在 Discord 收到通知。</p>
+  <div class="form-done" tabindex="-1" role="group" aria-labelledby="bk-done-title" aria-describedby="bk-done-text" hidden>
+    <p class="h3" id="bk-done-title">已送出預約</p>
+    <p id="bk-done-text">住戶會在 Discord 收到通知。</p>
     <button class="btn btn-secondary btn-sm" type="button">再填一筆</button>
   </div>
 </div>

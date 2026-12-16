@@ -21,7 +21,7 @@ const social = [
     </div>
     <div class="footer-tags">
       {social.map(([name, search, d]) => (
-        <p class="tags"><svg viewBox="0 0 24 24" role="img" aria-label={name}><path d={d} /></svg>{site.hashtags.map((tag, i) => <>{i > 0 && ' '}<a href={search + encodeURIComponent(tag)} target="_blank" rel="noopener noreferrer">{tag}</a></>)}</p>
+        <p class="tags"><svg viewBox="0 0 24 24" role="img" aria-label={name}><path d={d} /></svg>{site.hashtags.map((tag, i) => <>{i > 0 && ' '}<a href={search + encodeURIComponent(tag)} target="_blank" rel="noopener noreferrer" aria-label={`${tag}（在 ${name} 搜尋）`}>{tag}</a></>)}</p>
       ))}
     </div>
     <p>本企劃經《ハウジンガーマンション》兩位發起人授權，沿用其企劃理念。非官方活動。</p>

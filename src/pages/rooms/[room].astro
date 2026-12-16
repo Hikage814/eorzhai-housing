@@ -39,7 +39,7 @@ const current = periods.find((p) => p.work)?.id;
               <li>
                 {p.work
                   ? <a href={`#${p.id}`} data-period={p.id} aria-current={p.id === current ? 'true' : undefined}>{p.label}</a>
-                  : <span class="no-work" title={p.open ? '這一期沒有投稿' : '這一期尚未公開'}>{p.label}<em class="sr-only">（{p.open ? '沒有投稿' : '尚未公開'}）</em></span>}
+                  : <span class="no-work">{p.label}<em class="sr-only">（{p.open ? '沒有投稿' : '尚未公開'}）</em></span>}
               </li>
             ))}
           </ul>
