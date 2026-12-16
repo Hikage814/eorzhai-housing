@@ -3,19 +3,22 @@ import Base from '../../layouts/Base.astro';
 import Visiting from '../../components/Visiting.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import EmbedScript from '../../components/EmbedScript.astro';
-import { rooms, worksOfRoom, themes, roomLabel } from '../../lib/data';
+import { rooms, worksOfRoom, themes, roomLabel, isPublic } from '../../lib/data';
 
 export const getStaticPaths = () => rooms.map((r) => ({ params: { room: String(r.room) }, props: { room: r } }));
 const { room } = Astro.props;
 const mine = worksOfRoom(room.room);
 const banner = room.banner;
-// 期數選單：新的在上面；預設選這位住戶有投稿的最新一期
+// 期數選單：新的在上面；預設選這位住戶有投稿的最新一期。未公開的期數不帶出作品
 const periods = [...themes].reverse().map((t) => ({
   id: t.id,
   name: t.name,
   label: `${t.no ? `第${'一二三四五六七八九十'[t.no - 1] ?? t.no}期 ` : ''}${t.name}`,
-  work: mine.find((w) => w.theme === t.id),
+  open: isPublic(t),
+  work: isPublic(t) ? mine.find((w) => w.theme === t.id) : undefined,
 }));
+// 還沒有任何一期公開時，內容區只顯示「準備中」
+const preparing = !themes.some(isPublic);
 const current = periods.find((p) => p.work)?.id;
 ---
 <Base title={`${roomLabel(room.room)}｜艾歐宅亞`} description={`艾歐宅亞 ${[roomLabel(room.room), room.player].filter(Boolean).join(' ')} 的歷期作品。`}>
@@ -43,14 +46,16 @@ const current = periods.find((p) => p.work)?.id;
               <li>
                 {p.work
                   ? <a href={`#${p.id}`} data-period={p.id} aria-current={p.id === current ? 'true' : undefined}>{p.label}</a>
-                  : <span class="no-work" title="這一期沒有投稿">{p.label}<em class="sr-only">（沒有投稿）</em></span>}
+                  : <span class="no-work" title={p.open ? '這一期沒有投稿' : '這一期尚未公開'}>{p.label}<em class="sr-only">（{p.open ? '沒有投稿' : '尚未公開'}）</em></span>}
               </li>
             ))}
           </ul>
         </nav>
         <div class="stack">
           <Visiting />
-          {!current && <p class="empty">作品將於公開日後陸續上架。</p>}
+          {preparing
+            ? <div class="preparing"><p class="h3">準備中</p><p class="small muted">作品將於公開日後陸續上架。</p></div>
+            : !current && <p class="empty">作品將於公開日後陸續上架。</p>}
           <div class="works">
             {periods.map((p) => p.work && (
               <div data-panel={p.id} hidden={p.id !== current}>
@@ -78,4 +83,6 @@ const current = periods.find((p) => p.work)?.id;
   }
   window.addEventListener('hashchange', show);
   show();
+  // 準備中（還沒有任何一期公開）的網址固定顯示 #0；主題 id 從 1 起算，不會撞號
+  if (document.querySelector('.preparing')) history.replaceState(null, '', '#0');
 </script>

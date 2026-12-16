@@ -77,6 +77,8 @@ export const roomGroups = <T extends { room: number }>(items: T[]) => {
   });
 };
 export const themeOf = (id: number) => themes.find((t) => t.id === id)!;
+// 公開中或已結束的主題才能點進主題頁
+export const isPublic = (t: Theme) => t.status === 'open' || t.status === 'past';
 
 // 主題頁的房號區間：從 1 到該期的房號上限，中間沒有作品的區間照樣列出；
 // 沒填上限時以最後一件作品的房號為準

@@ -99,7 +99,7 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 
 /* ---- 主題 banner 卡（作品總覽） ---- */
 .theme-card{display:grid;grid-template-columns:1.4fr 1fr;background:var(--c-surface);text-decoration:none;color:var(--c-ink);transition:box-shadow var(--t)}
-.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
+a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 .theme-card .pic{aspect-ratio:16/9;background-size:cover;background-position:center}
 .theme-card .body{padding:var(--s-6);display:grid;align-content:center;gap:var(--s-3)}
 @media(max-width:760px){.theme-card{grid-template-columns:1fr}}

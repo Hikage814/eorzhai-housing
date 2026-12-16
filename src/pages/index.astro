@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import DiscordIcon from '../components/DiscordIcon.astro';
 import site from '../data/site.json';
 import { Image } from 'astro:assets';
-import { themes, bannerOf, statusLabel, themeNoLabel, fmtDate, fmtRange } from '../lib/data';
+import { themes, bannerOf, statusLabel, themeNoLabel, fmtDate, fmtRange, isPublic } from '../lib/data';
 import hero from '../assets/hero-sample.webp';
 
 const theme = themes.find((t) => t.status === 'recruit' || t.status === 'make') ?? themes.find((t) => t.status === 'open') ?? null;
 const badge = theme ? statusLabel[theme.status] : null;
+const ThemeCard = theme && isPublic(theme) ? 'a' : 'div';
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 <Base>
@@ -129,14 +130,14 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="sec-head"><p class="en">THEME</p><h2 class="h2">當前主題</h2></header>
         {theme && badge ? (
           <>
-            <a class="theme-namecard" href={`/works/${theme.id}`}>
+            <ThemeCard class="theme-namecard" href={isPublic(theme) ? `/works/${theme.id}` : undefined}>
               <Image src={bannerOf(theme)} alt={`${theme.name} 主題主視覺`} widths={[480, 800, 1200]} sizes="(max-width:760px) 100vw, 640px" />
               <div class="info">
                 {theme.no && <p class="no">{themeNoLabel(theme.no)}</p>}
                 <p class="name">{theme.name}</p>
                 <span class={`badge ${badge[0]}`}>{badge[1]}</span>
               </div>
-            </a>
+            </ThemeCard>
           </>
         ) : (
           <>
