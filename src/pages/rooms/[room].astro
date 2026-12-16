@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Visiting from '../../components/Visiting.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import EmbedScript from '../../components/EmbedScript.astro';
+import { rooms, worksOfRoom, themeOf, site } from '../../lib/data';
+
+export const getStaticPaths = () => rooms.map((r) => ({ params: { room: r.room }, props: { room: r } }));
+const { room } = Astro.props;
+const list = worksOfRoom(room.room);
+---
+<Base title={`${room.room} 號房｜艾歐宅亞`} description={`艾歐宅亞 ${room.room} 號房 ${room.player} 的歷期作品。`}>
+  <main>
+    <div class="container page-head">
+      <p class="small"><a href="/rooms">← 全部房間</a></p>
+      <header class="sec-head" style="margin-top:var(--s-4)"><p class="en">ROOM {room.room}</p><h1 class="h2">{room.room} 號房</h1></header>
+      <p class="lead">{room.player}</p>
+      <p class="small muted" style="margin-top:var(--s-2)">{site.server}　{site.address}</p>
+      {room.links?.length ? (
+        <ul class="diamonds small" style="margin-top:var(--s-4)">
+          {room.links.map((l) => <li><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a></li>)}
+        </ul>
+      ) : null}
+    </div>
+    <section class="section alt" style="padding-block:var(--s-8)">
+      <div class="container stack">
+        <Visiting />
+        <div class="notice warn"><p>貼文預覽由 Threads、X 提供，載入時會使用它們的腳本與 cookie。</p></div>
+        {list.length === 0
+          ? <p class="empty">作品將於公開日後陸續上架。</p>
+          : <div class="works">{list.map((w) => <WorkCard work={w} room={room} hideRoomLink themeName={themeOf(w.theme).name} />)}</div>}
+      </div>
+    </section>
+  </main>
+  <EmbedScript />
+</Base>

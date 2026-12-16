@@ -1,0 +1,46 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import Visiting from '../../../components/Visiting.astro';
+import WorkCard from '../../../components/WorkCard.astro';
+import EmbedScript from '../../../components/EmbedScript.astro';
+import { themes, worksOfTheme, roomOf, perPage, statusLabel, fmtDate } from '../../../lib/data';
+
+export const getStaticPaths = (({ paginate }) =>
+  themes.flatMap((t) => paginate(worksOfTheme(t.id), { params: { theme: t.id }, pageSize: perPage, props: { theme: t } }))
+) satisfies GetStaticPaths;
+
+const { page, theme } = Astro.props;
+const [cls, label] = statusLabel[theme.status];
+const base = `/works/${theme.id}`;
+const href = (n: number) => (n === 1 ? base : `${base}/${n}`);
+---
+<Base title={`${theme.name}｜作品｜艾歐宅亞`} description={`艾歐宅亞「${theme.name}」的作品。`}>
+  <main>
+    <div class="container page-head">
+      <p class="small"><a href="/works">← 全部主題</a></p>
+      <header class="sec-head" style="margin-top:var(--s-4)"><p class="en">THEME</p><h1 class="h2">{theme.name}</h1></header>
+      <p class="meta-line small muted"><span class={`badge ${cls}`}>{label}</span><span>公開 {fmtDate(theme.reveal)} 20:00 起，至 {fmtDate(theme.public_end)}</span></p>
+      {theme.description && <p class="lead" style="margin-top:var(--s-4)">{theme.description}</p>}
+    </div>
+    <section class="section alt" style="padding-block:var(--s-8)">
+      <div class="container stack">
+        <Visiting />
+        <div class="notice warn"><p>貼文預覽由 Threads、X 提供，載入時會使用它們的腳本與 cookie。不想載入的話，直接點「前往貼文」即可。</p></div>
+        {page.data.length === 0
+          ? <p class="empty">作品將於公開日後陸續上架。</p>
+          : <div class="works">{page.data.map((w) => <WorkCard work={w} room={roomOf(w.room)} />)}</div>}
+        {page.lastPage > 1 && (
+          <nav aria-label="作品分頁">
+            <ul class="pager">
+              {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) => (
+                <li><a href={href(n)} aria-current={n === page.currentPage ? 'page' : undefined} aria-label={`第 ${n} 頁`}>{n}</a></li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </section>
+  </main>
+  <EmbedScript />
+</Base>

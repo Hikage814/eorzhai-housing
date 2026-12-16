@@ -1,0 +1,38 @@
+---
+import site from '../data/site.json';
+const links = [
+  ['關於', '/#about'],
+  ['參加流程', '/#join'],
+  ['FAQ', '/#faq'],
+  ['現在主題', '/#theme'],
+  ['作品', '/works'],
+  ['參觀與直播', '/visit'],
+  ['規範', '/rules'],
+];
+---
+<header class="site-nav">
+  <nav class="nav" aria-label="主要導覽">
+    <a class="brand" href="/">{site.name}</a>
+    <ul id="nav-list">
+      {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+    <div class="nav-right">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><span class="bullet" aria-hidden="true"></span>選單</button>
+      <a class="btn btn-secondary btn-sm" href="/#join">我要入居</a>
+    </div>
+  </nav>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const list = document.getElementById('nav-list');
+  btn?.addEventListener('click', () => {
+    const open = list!.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  list?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) {
+      list.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

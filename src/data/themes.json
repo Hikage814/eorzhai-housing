@@ -1,0 +1,21 @@
+[
+  {
+    "id": "demo-01",
+    "name": "示範主題一（假資料）",
+    "banner": "demo-01.webp",
+    "description": "用來驗證版面與分頁的假資料，正式資料到位後請刪除。",
+    "make_start": "2026-10-01",
+    "reveal": "2026-11-01T20:00:00+08:00",
+    "public_end": "2027-01-01",
+    "status": "open"
+  },
+  {
+    "id": "demo-02",
+    "name": "示範主題二（假資料）",
+    "banner": "demo-02.webp",
+    "make_start": "2027-01-15",
+    "reveal": "2027-02-14T20:00:00+08:00",
+    "public_end": "2027-04-14",
+    "status": "make"
+  }
+]

@@ -1,0 +1,23 @@
+---
+import type { Work, Room } from '../lib/data';
+interface Props { work: Work; room: Room; hideRoomLink?: boolean; themeName?: string }
+const { work, room, hideRoomLink, themeName } = Astro.props;
+const supported = work.platform !== 'other';
+---
+<article class="work" data-platform={work.platform} data-post={work.post}>
+  <div class="work-head">
+    {hideRoomLink ? <span class="work-room">{room.room}</span> : <a class="work-room" href={`/rooms/${room.room}`} aria-label={`房號 ${room.room}，查看房間頁`}>{room.room}</a>}
+    <span class="work-player">{themeName ?? room.player}</span>
+  </div>
+  <div class="work-embed">
+    {work.title && <p class="small" style="margin-bottom:var(--s-3)">{work.title}</p>}
+    {supported
+      ? <button class="btn btn-secondary btn-sm load-embed" type="button">載入預覽</button>
+      : <p class="small muted">這個平台不提供內嵌預覽，請用下方連結前往貼文。</p>}
+    <p class="embed-fail small muted" hidden>預覽載入失敗，請用下方連結前往貼文。</p>
+  </div>
+  <div class="work-foot">
+    <span class="muted">{work.tags?.join('、')}</span>
+    <a href={work.post} target="_blank" rel="noopener noreferrer">前往貼文</a>
+  </div>
+</article>

@@ -1,0 +1,32 @@
+---
+import '@fontsource-variable/noto-sans-tc';
+import '../styles/tokens.css';
+import '../styles/components.css';
+import '../styles/home.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title?: string; description?: string }
+const {
+  title = '艾歐宅亞｜Eorzhai Housing Project',
+  description = 'FF14 繁體中文服裝潢企劃「艾歐宅亞」。在鳳凰服薰衣草苗圃，愛好者與初心者一起裝潢、互相交流。',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#eaf5f1" />
+  </head>
+  <body>
+    <Nav />
+    <slot />
+    <Footer />
+  </body>
+</html>

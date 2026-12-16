@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const form = site.visitForm;
+---
+<Base title="參觀與直播｜艾歐宅亞" description="參觀艾歐宅亞房間與實況直播的注意事項，並可預約直播，通知會轉發給住戶。">
+  <main>
+    <div class="narrow page-head">
+      <header class="sec-head"><p class="en">VISIT</p><h1 class="h2">參觀與直播</h1></header>
+      <p class="lead">歡迎到房間參觀，也歡迎在 YouTube、Twitch 等平台介紹作品或直播。請先看下面的約定。</p>
+    </div>
+
+    <section class="section alt" style="padding-block:var(--s-8)">
+      <div class="narrow">
+        <h2 class="h3" style="margin-bottom:var(--s-4)">參觀與直播的約定</h2>
+        <ul class="diamonds stack" style="--x:0">
+          <li>直播前最好提早 24 小時告知，下方可直接預約。</li>
+          <li>遵守 FF14 官方規範與著作物利用條件；直播的 BGM 建議只用遊戲音。</li>
+          <li>建議把其他玩家的角色名稱設為不顯示。</li>
+          <li>避免批評或中傷作品與創作者。想分享想法很歡迎，也請尊重不同的詮釋。</li>
+          <li>未經屋主同意，不可以用房內造景錄製無關的創作影片（直播精華與 VOD 可以）。</li>
+        </ul>
+        <div style="margin-top:var(--s-6)">
+          <dl class="address" style="width:auto;justify-items:start;text-align:left">
+            <dt>伺服器</dt><dd>{site.server}</dd>
+            <dt>門牌</dt><dd>{site.address}</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="booking" style="padding-block:var(--s-8)">
+      <div class="narrow">
+        <header class="sec-head"><p class="en">BOOKING</p><h2 class="h2">預約直播</h2></header>
+        <div class="notice" style="margin-bottom:var(--s-5)"><p>填寫的內容會轉發到住戶的 Discord 頻道，只會通知你選的房間。</p></div>
+        <div class="form-frame">
+          {form
+            ? <iframe src={form} title="實況預約表單" loading="lazy">載入中…</iframe>
+            : <div class="form-pending"><p>預約表單準備中，開放後會顯示在這裡。<br />急的話，請直接到 <a href={site.discord} target="_blank" rel="noopener noreferrer">Discord</a> 告訴我們。</p></div>}
+        </div>
+        {form && <p class="small muted" style="margin-top:var(--s-3)">表單沒顯示？<a href={form} target="_blank" rel="noopener noreferrer">開新分頁填寫</a></p>}
+      </div>
+    </section>
+  </main>
+</Base>

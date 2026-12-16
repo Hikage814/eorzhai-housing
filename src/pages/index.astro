@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { themes, statusLabel, fmtDate } from '../lib/data';
+import hero from '../assets/hero-sample.webp';
+
+const theme = themes.find((t) => t.status === 'make') ?? themes.find((t) => t.status === 'open') ?? null;
+const badge = theme ? statusLabel[theme.status] : null;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<Base>
+  <main>
+    <!-- Hero -->
+    <section class="hero" style={`--hero-img:url(${hero.src})`}>
+      <div class="trio" role="img" aria-label="遊戲內裝潢截圖的三個局部（參考用）">
+        <i class="dia a"></i><span class="edge"></span><i class="dia b"></i><i class="dia c"></i>
+      </div>
+      <h1 class="h-display">{site.name}</h1>
+      <p class="en">{site.nameEn}</p>
+      <p class="lead">{site.tagline}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#join">我要入居</a>
+        <a class="btn btn-secondary" href="/works">瀏覽作品</a>
+      </div>
+      <p class="addr">{site.server}<span class="bullet" aria-hidden="true"></span>{site.address}</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="sec-head"><p class="en">ABOUT</p><h2 class="h2">關於艾歐宅亞</h2></header>
+        <div class="cols-3">
+          <div>
+            <h3 class="h3">在同一個公會裡</h3>
+            <p class="small muted">對裝潢有興趣的玩家齊聚在鳳凰服薰衣草苗圃的同一個公會，各自擁有個人房間，在裡面裝潢，也在 Discord 交流。</p>
+          </div>
+          <div>
+            <h3 class="h3">主題自由參加</h3>
+            <p class="small muted">每期會有一個主題，但不強迫配合。愛好者與初心者都歡迎，照自己的步調做就好。</p>
+          </div>
+          <div>
+            <h3 class="h3">延續原企劃的理念</h3>
+            <p class="small muted">本企劃經《ハウジンガーマンション》兩位發起人授權，沿用其企劃理念。感謝他們開創了這樣的玩法。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="section alt" id="why">
+      <div class="container">
+        <header class="sec-head"><p class="en">WHY</p><h2 class="h2">入居與參觀，各有收穫</h2></header>
+        <div class="cols-2">
+          <div class="why-col">
+            <h3 class="h3">入居的人</h3>
+            <ul class="diamonds">
+              <li>和同樣愛裝潢的人互相學習、交換靈感</li>
+              <li>有固定的製作與公開時程，作品做得完、被看見</li>
+              <li>初心者也能在友善的環境裡開始</li>
+            </ul>
+          </div>
+          <div class="why-col">
+            <h3 class="h3">參觀的人</h3>
+            <ul class="diamonds">
+              <li>同一個地點，一次走完所有房間的作品</li>
+              <li>公開日統一公開，不用到處找貼文</li>
+              <li>看到喜歡的作品，可以直接進遊戲實地走訪</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN -->
+    <section class="section" id="join">
+      <div class="container">
+        <header class="sec-head"><p class="en">JOIN</p><h2 class="h2">三步驟入居</h2></header>
+        <ol class="steps">
+          <li class="step">
+            <h3 class="h3">加入 Discord</h3>
+            <p class="small muted">進入企劃的公開伺服器，入居者有專屬頻道。</p>
+          </li>
+          <li class="step">
+            <h3 class="h3">申請公會</h3>
+            <p class="small muted">到{site.address}，點門牌申請加入公會，等待核准。請用要開房間的角色申請。</p>
+          </li>
+          <li class="step">
+            <h3 class="h3">開房間頻道</h3>
+            <p class="small muted">加入公會並創建個人房間後，到 Discord 申請自己房號的文字頻道。</p>
+          </li>
+        </ol>
+        <div class="join-cta">
+          <a class="btn btn-primary" href={site.discord} {...ext}>加入 Discord</a>
+          <a class="link-arrow" href="/rules">先看入居規範與購買條件</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section alt" id="faq">
+      <div class="narrow">
+        <header class="sec-head"><p class="en">FAQ</p><h2 class="h2">常見問題</h2></header>
+        <div class="faq">
+          <details open><summary>入居需要什麼條件？</summary><div class="a">任意職業或特職 50 級以上、軍階少甲士（黑渦團）／少牙士（雙蛇黨）／少鬥士（不滅隊）以上，並備有 30 萬 Gil。土地所有情況不限。</div></details>
+          <details><summary>一定要配合主題嗎？</summary><div class="a">不用。主題自由參加，不強迫配合。</div></details>
+          <details><summary>一定要用新角色嗎？</summary><div class="a">不用。可以用原本在鳳凰服的角色，也可以另創角色。須用要開房間的角色加入公會。</div></details>
+          <details><summary>可以只參觀嗎？</summary><div class="a">公會不開放純參觀用途。想看作品，請到<a href="/works">作品頁</a>，再依地址進遊戲實地走訪。</div></details>
+          <details><summary>作品什麼時候公開？</summary><div class="a">製作期間約 1 個月，公開前一天的台灣時間 20:00 統一公開全貌，之後公開 2 個月（可能延長）。</div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME -->
+    <section class="section" id="theme">
+      <div class="container">
+        <header class="sec-head"><p class="en">THEME</p><h2 class="h2">現在主題</h2></header>
+        {theme && badge ? (
+          <>
+            <p class="h3 theme-name"><a href={`/works/${theme.id}`} style="color:inherit">{theme.name}</a><span class={`badge ${badge[0]}`}>{badge[1]}</span></p>
+            {theme.description && <p class="small muted theme-note">{theme.description}</p>}
+          </>
+        ) : (
+          <>
+            <p class="h3 theme-name">主題籌備中<span class="badge badge-make">製作中</span></p>
+            <p class="small muted theme-note">主題與期間公布後，會更新在這裡。</p>
+          </>
+        )}
+        <div class="timeline">
+          <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">{theme ? `${fmtDate(theme.make_start)} 起，` : ''}約 1 個月，不公開全貌</p></div>
+          <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">{theme ? `${fmtDate(theme.reveal)} 20:00 統一公開，至 ${fmtDate(theme.public_end)}` : '前一天台灣時間 20:00 統一公開，之後公開 2 個月'}</p></div>
+        </div>
+        <p class="small muted" style="margin-top:var(--s-4)">珊瑚橘色條是製作中，以太綠色條是公開中；兩段交界的菱形是公開前一天 20:00。</p>
+      </div>
+    </section>
+
+    <!-- ACCESS -->
+    <section class="section night" id="access">
+      <div class="container access">
+        <header class="sec-head center"><p class="en">ACCESS</p><h2 class="h2">前往企劃地址</h2></header>
+        <dl class="address" style="color:var(--c-ink)">
+          <dt>伺服器</dt><dd>{site.server}</dd>
+          <dt>門牌</dt><dd>{site.address}</dd>
+        </dl>
+        <div class="access-links small">
+          <p>Discord：<a href={site.discord} {...ext}>{site.discord.replace('https://', '')}</a></p>
+          <p>{site.hashtags.join('　')}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

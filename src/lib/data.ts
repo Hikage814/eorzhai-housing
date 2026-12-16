@@ -1,0 +1,60 @@
+import site from '../data/site.json';
+import roomsRaw from '../data/rooms.json';
+import worksRaw from '../data/works.json';
+import themesRaw from '../data/themes.json';
+
+export type Platform = 'threads' | 'x' | 'other';
+export interface Room { room: string; player: string; links?: { label: string; url: string }[] }
+export interface Theme { id: string; name: string; banner: string; description?: string; make_start: string; reveal: string; public_end: string; status: 'past' | 'make' | 'open' }
+export interface Work { theme: string; room: string; post: string; title?: string; tags?: string[]; platform: Platform }
+
+export function platformOf(url: string): Platform {
+  const h = new URL(url).hostname.replace(/^www\./, '');
+  if (h === 'threads.net' || h === 'threads.com') return 'threads';
+  if (h === 'x.com' || h === 'twitter.com') return 'x';
+  return 'other';
+}
+
+function fail(msg: string): never { throw new Error(`[資料錯誤] ${msg}`); }
+
+const perPage = site.worksPerPage;
+if (!Number.isInteger(perPage) || perPage < 10 || perPage > 25) fail('site.worksPerPage 須為 10 至 25 的整數');
+
+const rooms = roomsRaw as Room[];
+const themes = themesRaw as Theme[];
+const roomSet = new Set<string>();
+for (const r of rooms) {
+  if (!/^\d{3}$/.test(r.room)) fail(`房號格式錯誤：${r.room}`);
+  if (roomSet.has(r.room)) fail(`房號重複：${r.room}`);
+  if (!r.player) fail(`房號 ${r.room} 缺少 player`);
+  roomSet.add(r.room);
+}
+const themeSet = new Set<string>();
+for (const t of themes) {
+  if (themeSet.has(t.id)) fail(`主題 id 重複：${t.id}`);
+  if (!['past', 'make', 'open'].includes(t.status)) fail(`主題 ${t.id} 的 status 須為 past／make／open`);
+  themeSet.add(t.id);
+}
+const seen = new Set<string>();
+const works: Work[] = (worksRaw as Omit<Work, 'platform'>[]).map((w) => {
+  if (!themeSet.has(w.theme)) fail(`作品指向不存在的主題：${w.theme}`);
+  if (!roomSet.has(w.room)) fail(`作品指向不存在的房號：${w.room}`);
+  const key = `${w.theme}/${w.room}`;
+  if (seen.has(key)) fail(`同一期同一房號只能有一筆：${key}`);
+  seen.add(key);
+  let platform: Platform;
+  try { platform = platformOf(w.post); } catch { fail(`post 不是有效網址：${w.post}`); }
+  return { ...w, platform };
+}).sort((a, b) => a.room.localeCompare(b.room));
+
+export { site, rooms, themes, works, perPage };
+export const roomOf = (id: string) => rooms.find((r) => r.room === id)!;
+export const themeOf = (id: string) => themes.find((t) => t.id === id)!;
+export const worksOfTheme = (id: string) => works.filter((w) => w.theme === id);
+export const worksOfRoom = (id: string) =>
+  works.filter((w) => w.room === id).sort((a, b) => themes.findIndex((t) => t.id === a.theme) - themes.findIndex((t) => t.id === b.theme));
+export const statusLabel = { make: ['badge-make', '製作中'], open: ['badge-open', '公開中'], past: ['badge-end', '已結束'] } as const;
+export const fmtDate = (s: string) => s.slice(0, 10).replace(/-/g, '/');
+
+const banners = import.meta.glob<{ default: ImageMetadata }>('../assets/banners/*', { eager: true });
+export const bannerOf = (t: Theme) => banners[`../assets/banners/${t.banner}`]?.default ?? fail(`找不到主題 banner：${t.banner}`);

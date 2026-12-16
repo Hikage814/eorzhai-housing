@@ -1,0 +1,11 @@
+---
+import site from '../data/site.json';
+---
+<footer class="footer">
+  <div class="container">
+    <p class="brand">{site.name}</p>
+    <p style="margin-top:8px">Discord：<a href={site.discord} target="_blank" rel="noopener noreferrer">{site.discord.replace('https://', '')}</a>　{site.hashtags.join(' ')}</p>
+    <p>本企劃經《ハウジンガーマンション》兩位發起人授權，沿用其企劃理念。非官方活動。</p>
+    <small>{site.copyright}</small>
+  </div>
+</footer>
