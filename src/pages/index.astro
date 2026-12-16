@@ -10,6 +10,10 @@ const theme = themes.find((t) => t.status === 'recruit' || t.status === 'make') 
 const badge = theme ? statusLabel[theme.status] : null;
 const ThemeCard = theme && isPublic(theme) ? 'a' : 'div';
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
+// ABOUT 三欄上方的公會活動照片：把檔案放進 src/assets/about/，命名 1、2、3（jpg／png／webp），一張都沒有時整排隱藏，只放了部分時其餘顯示佔位框
+const aboutFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/about/*.{jpg,jpeg,png,webp}', { eager: true });
+const aboutPhotos = [1, 2, 3].map((n) => Object.entries(aboutFiles).find(([path]) => new RegExp(`/${n}\\.\\w+$`).test(path))?.[1].default);
+const hasPhotos = aboutPhotos.some(Boolean);
 ---
 <Base>
   <main>
@@ -45,14 +49,23 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
         <header class="sec-head"><p class="en">ABOUT</p><h2 class="h2">關於艾歐宅亞</h2></header>
         <div class="cols-3">
           <div>
+            {aboutPhotos[0]
+              ? <Image class="about-photo" src={aboutPhotos[0]} alt="公會活動照片：在同一個公會裡" widths={[400, 800]} sizes="(max-width:760px) 100vw, 400px" />
+              : hasPhotos && <div class="about-photo placeholder" aria-hidden="true"><span>活動照片</span></div>}
             <h3 class="h3">在同一個公會裡</h3>
             <p class="small muted">對裝潢有興趣的玩家齊聚在鳳凰的同一個公會，各自擁有個人房間，也在 Discord 交流。</p>
           </div>
           <div>
+            {aboutPhotos[1]
+              ? <Image class="about-photo" src={aboutPhotos[1]} alt="公會活動照片：主題自由參加" widths={[400, 800]} sizes="(max-width:760px) 100vw, 400px" />
+              : hasPhotos && <div class="about-photo placeholder" aria-hidden="true"><span>活動照片</span></div>}
             <h3 class="h3">主題自由參加</h3>
             <p class="small muted">每期會有一個主題，但不強迫配合。愛好者與初心者都歡迎，照自己的步調做就好。</p>
           </div>
           <div>
+            {aboutPhotos[2]
+              ? <Image class="about-photo" src={aboutPhotos[2]} alt="公會活動照片：培養裝潢熱誠" widths={[400, 800]} sizes="(max-width:760px) 100vw, 400px" />
+              : hasPhotos && <div class="about-photo placeholder" aria-hidden="true"><span>活動照片</span></div>}
             <h3 class="h3">培養裝潢熱誠</h3>
             <p class="small muted">愛好者與初心者共同票選當期主題，一起挑戰不同風格！</p>
           </div>

@@ -25,6 +25,7 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 ### 更新 `site.json`
 - `joinForm`：入居申請表單網址（目前空白）。
 - `visitForm`：實況預約表單網址。填入後 `/visit` 會自動內嵌表單，並出現「開新分頁填寫」連結。
+- 首頁 ABOUT 的活動照片：檔案放進 `src/assets/about/`，命名 `1`、`2`、`3`（jpg／png／webp），由左到右；建議橫式 16:9，其他比例會置中裁切。一張都沒放時照片區不顯示。
 - `worksPerPage`：主題頁每個房號區間的房間數，只能是 10 至 25（目前 15）。
 - `roomCount`：企劃的房號上限（目前 50）。各期主題頁的房號區間另由 `themes.json` 的 `room_max` 決定。
 

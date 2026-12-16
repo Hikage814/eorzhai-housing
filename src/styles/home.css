@@ -83,6 +83,10 @@ section[id]{scroll-margin-top:64px}
 .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-7)}
 .cols-3>*{border-top:1px solid var(--c-line);padding-top:var(--s-5)}
 .cols-3 .h3{margin-bottom:var(--s-3)}
+/* ABOUT 的公會活動照片 */
+.about-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:var(--s-4)}
+.about-photo.placeholder{display:grid;place-content:center;justify-items:center;gap:var(--s-2);background:var(--c-surface);border:1px solid var(--c-line);font-size:var(--fs-small);color:var(--c-ink-2)}
+.about-photo.placeholder::before{content:"";width:14px;aspect-ratio:1;background:var(--c-aqua);clip-path:var(--diamond)}
 .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8)}
 @media(max-width:760px){.cols-3,.cols-2{grid-template-columns:1fr;gap:var(--s-6)}}
 .why-col .h3{margin-bottom:var(--s-4)}
