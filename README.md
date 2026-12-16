@@ -28,4 +28,4 @@ npm run build    # 建置；資料格式有誤會在這裡失敗
 
 ## 版權
 
-(C) SQUARE ENIX　Published by USERJOY Technology Co, Ltd　Jointly Published by NADAHOLDINGS
+FINAL FANTASY XIV© SQUARE ENIX Published by USERJOY Technology Co., Ltd. Jointly Published by NADA HOLDINGS.

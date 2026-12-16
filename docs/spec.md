@@ -42,7 +42,7 @@
 | 裝潢主題 | 自由參加，不強迫配合 |
 | 房間購買條件 | 任意職業或特職 50 級以上；軍階少甲士（黑渦團）／少牙士（雙蛇黨）／少鬥士（不滅隊）以上；土地所有情況不限；30 萬 Gil |
 | 週期 | 製作期間 1 個月；作品公開期間 2 個月（可能延長）；作品的社群貼文於公開日前一天台灣時間 20:00 發布 |
-| 頁尾版權 | (C) SQUARE ENIX　Published by USERJOY Technology Co, Ltd　Jointly Published by NADAHOLDINGS |
+| 頁尾版權 | FINAL FANTASY XIV© SQUARE ENIX Published by USERJOY Technology Co., Ltd. Jointly Published by NADA HOLDINGS. |
 
 ### 2.1 入居流程
 1. 加入企劃 Discord 伺服器。
