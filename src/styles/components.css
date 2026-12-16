@@ -144,6 +144,9 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .footer a{color:#fff}
 .footer .brand{font-size:var(--fs-small);font-weight:var(--w-black);letter-spacing:.3em;color:#fff}
 .footer small{display:block;margin-top:var(--s-5);color:#9fbdb6}
+/* 社群圖示＋hashtag：成組換行，不拆開 */
+.footer .tags{display:inline-block;white-space:nowrap;margin-right:var(--s-5)}
+.icon,.footer .tags svg{display:inline-block;width:1.1em;height:1.1em;margin-right:.5em;vertical-align:-.2em;fill:currentColor}
 
 .diamond-frame.plain::before{display:none}
 

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import DiscordIcon from '../components/DiscordIcon.astro';
 import site from '../data/site.json';
 import { Image } from 'astro:assets';
 import { themes, bannerOf, statusLabel, themeNoLabel, fmtDate } from '../lib/data';
@@ -98,7 +99,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           </li>
         </ol>
         <div class="join-cta">
-          <a class="btn btn-primary" href={site.discord} {...ext}>加入 Discord</a>
+          <a class="btn btn-primary" href={site.discord} {...ext}>加入 <DiscordIcon />Discord</a>
           <a class="link-arrow" href="/rules">先看入居規範與購買條件</a>
         </div>
       </div>
