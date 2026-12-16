@@ -47,13 +47,13 @@
 .mark *{transform-box:view-box;transform-origin:256px 256px}
 @media(prefers-reduced-motion:no-preference){
   .trio .mark{display:block}
-  .mark .base{animation:intro-base .5s var(--ease) both,intro-gone .5s 2.2s var(--ease) forwards}
-  .mark .wall{animation:intro-wall .6s .45s var(--ease) both,intro-wall-out .7s 2.1s var(--ease) forwards}
-  .mark .win{animation:intro-light .45s .95s ease-out both,intro-gone .35s 2.1s forwards}
-  .mark .fire{animation:intro-fire .5s 1.25s var(--ease) both,intro-fire-out .7s 2.1s var(--ease) forwards}
-  .trio.intro .b,.trio.intro .edge{animation:intro-show .01s 2.1s both}
-  .trio.intro .a{animation:intro-a .9s 2.4s var(--ease) both}
-  .trio.intro .c{animation:intro-c .9s 2.4s var(--ease) both}
+  .mark .base{animation:intro-base .5s var(--ease) both,intro-gone .5s 2.55s var(--ease) forwards}
+  .mark .wall{animation:intro-wall .6s .45s var(--ease) both,intro-wall-out .7s 2.45s var(--ease) forwards}
+  .mark .win{animation:intro-light .55s 1.45s ease-out both,intro-gone .35s 2.45s forwards}
+  .mark .fire{animation:intro-fire .5s .95s var(--ease) both,intro-fire-out .7s 2.45s var(--ease) forwards}
+  .trio.intro .b,.trio.intro .edge{animation:intro-show .01s 2.45s both}
+  .trio.intro .a{animation:intro-a .9s 2.75s var(--ease) both}
+  .trio.intro .c{animation:intro-c .9s 2.75s var(--ease) both}
 }
 @keyframes intro-base{from{opacity:0;transform:scale(.6)}}
 @keyframes intro-wall{from{opacity:0;transform:translate(-110px,-110px)}}
