@@ -130,13 +130,13 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 src/
 ├─ pages/       index、works、rooms、visit、rules
 ├─ layouts/     Base（導覽＋頁尾）
-├─ components/  Nav、Footer、WorkCard、EmbedScript、Visiting、DiscordIcon
+├─ components/  Nav、Footer、BookingForm、WorkCard、EmbedScript、Visiting、ToTop、DiscordIcon
 ├─ lib/data.ts  讀取並驗證 JSON
 ├─ data/        上面四個 JSON
 ├─ assets/      會被處理成 WebP 的圖片
 └─ styles/      tokens.css、components.css（設計規範）、home.css（頁面用）
 public/         直接輸出的檔案（robots.txt、網站圖示）
-icon/           網站圖示原始檔（不屬於網站建置）
+icon/           網站圖示原始檔與社群頭貼（不屬於網站建置）
 design/         設計規範與原型（不屬於網站建置）
 docs/           文件（本手冊、規格）
 scripts/        Discord 通知的 Apps Script（不屬於網站建置）

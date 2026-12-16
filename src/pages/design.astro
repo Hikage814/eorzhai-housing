@@ -7,12 +7,14 @@ import '../styles/components.css';
 import '../styles/home.css';
 import source from '../../design/design-system.html?raw';
 import sample from '../../design/sample.webp';
+import avatar from '../../icon/social-avatar.webp';
 
 const pick = (tag: string) => source.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*)</${tag}>`))![1];
 const style = pick('style');
 const body = pick('body')
   .replaceAll('url(sample.webp)', `url(${sample.src})`)
   .replaceAll('src="sample.webp"', `src="${sample.src}"`)
+  .replaceAll('src="../icon/social-avatar.webp"', `src="${avatar.src}"`)
   .replaceAll('src="../public/', 'src="/');
 ---
 <!doctype html>
