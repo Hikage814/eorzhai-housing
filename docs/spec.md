@@ -268,7 +268,7 @@ eorzhai-housing/
 - **無障礙**：對比度、鍵盤可操作、圖片 `alt`、表單標籤、點擊區域大小；上線前做審查。
 - **瀏覽器**：近兩個主要版本的 Chrome、Edge、Safari、Firefox。
 - **語言**：僅繁體中文（已決定，不做多語系）；企劃名稱附英文。
-- **搜尋收錄**：允許（已決定，目前暫時禁止，見第 7 章）。需設定 `<title>`、meta description、OGP、sitemap。sitemap 由 `@astrojs/sitemap` 在建置時產生（`sitemap-index.xml`、`sitemap-0.xml`），`robots.txt` 指向索引檔；OGP 分享圖【尚未製作】。
+- **搜尋收錄**：允許（已決定，目前暫時禁止，見第 7 章）。需設定 `<title>`、meta description、OGP、sitemap。sitemap 由 `@astrojs/sitemap` 在建置時產生（`sitemap-index.xml`、`sitemap-0.xml`），`robots.txt` 指向索引檔；分享圖為 `public/ogp.jpg`（1200×630，全站共用），原稿 `design/ogp.html`。
 - **可維護**：管理員只改 JSON 與圖片即可更新；欄位錯誤在建置時被攔下；`docs/admin-guide.md` 記錄更新步驟，讓 AI 或人都能照做。
 
 ---

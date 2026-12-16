@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>OGP 分享圖原稿（1200×630）</title>
+<!--
+  輸出成 public/ogp.jpg（先 npm install，在專案根目錄的 PowerShell 執行）：
+  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 --screenshot="$PWD\ogp.png" "$PWD\design\ogp.html"
+  再把 ogp.png 轉成 JPEG（品質 90）存為 public/ogp.jpg。
+-->
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/noto-sans-tc/index.css">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<style>
+  *{margin:0;box-sizing:border-box}
+  body{width:1200px;height:630px;overflow:hidden;position:relative;background:radial-gradient(60% 60% at 50% 34%,#fff 0,var(--c-bg) 100%);color:var(--c-ink);font-family:var(--f-sans)}
+  .dia{position:absolute;aspect-ratio:1;clip-path:var(--diamond);background-size:cover}
+  .a{width:270px;left:128px;top:120px;background-image:url(../src/assets/hero-left.webp);background-position:50% 45%;filter:brightness(1.5)}
+  .edge{width:440px;left:380px;top:8px;background:var(--g-crystal);scale:1.035}
+  .b{width:440px;left:380px;top:8px;background-image:url(../src/assets/hero-center.webp);background-position:64% 50%}
+  .c{width:310px;right:118px;top:54px;background-image:url(../src/assets/hero-right.webp);background-position:50% 50%;filter:brightness(1.4)}
+  h1{position:absolute;left:0;right:0;top:360px;text-align:center;font-size:132px;line-height:1.1;font-weight:900;letter-spacing:.12em;padding-left:.12em;
+     text-shadow:4px 4px 0 var(--c-bg),-4px -4px 0 var(--c-bg),4px -4px 0 var(--c-bg),-4px 4px 0 var(--c-bg)}
+  .en{position:absolute;left:0;right:0;top:512px;text-align:center;font-size:24px;font-weight:100;letter-spacing:.5em;padding-left:.5em}
+  .addr{position:absolute;left:0;right:0;top:562px;display:flex;justify-content:center;align-items:center;gap:18px;font-size:22px;font-weight:500;letter-spacing:.08em}
+  .addr i{width:12px;height:12px;background:var(--c-coral);clip-path:var(--diamond)}
+</style>
+</head>
+<body>
+  <i class="dia a"></i><i class="dia edge"></i><i class="dia b"></i><i class="dia c"></i>
+  <h1>艾歐宅亞</h1>
+  <p class="en">Eorzhai Housing Project</p>
+  <p class="addr">FF14 繁中服裝潢企劃<i></i>鳳凰 薰衣草苗圃 6 區 12 號</p>
+</body>
+</html>
