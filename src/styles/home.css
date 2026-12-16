@@ -145,6 +145,10 @@ a.theme-namecard:hover{color:var(--c-ink);box-shadow:inset 0 0 0 2px var(--c-cor
 .work-embed blockquote{max-width:100%;margin:0}
 .work-embed .btn{cursor:pointer}
 .room-range+.room-range{margin-top:var(--s-7)}
+/* 區間標題是分組的分隔列（菱形＋文字＋細線），字級比房號卡小，避免看起來像另一張卡 */
+.range-title{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-4);font-size:var(--fs-small);font-weight:var(--w-medium);letter-spacing:.2em;color:var(--c-ink-2)}
+.range-title::before{content:"";width:10px;aspect-ratio:1;background:var(--c-coral);clip-path:var(--diamond)}
+.range-title::after{content:"";flex:1;height:1px;background:var(--c-line)}
 .room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s-3);list-style:none;padding:0}
 .room-grid a{display:flex;align-items:baseline;gap:var(--s-3);padding:var(--s-3) var(--s-4);background:var(--c-surface);text-decoration:none;color:var(--c-ink);min-height:44px}
 .room-grid a:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}

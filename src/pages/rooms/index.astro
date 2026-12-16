@@ -13,7 +13,7 @@ import { rooms, roomLabel, roomGroups } from '../../lib/data';
         {rooms.length === 0 && <p class="empty">房間資料整理中。</p>}
         {roomGroups(rooms).map(({ range, list }) => (
           <div class="room-range">
-            <h2 class="h3" style="margin-bottom:var(--s-4)">{range}</h2>
+            <h2 class="range-title">{range}</h2>
             <ul class="room-grid">
               {list.map((r) => <li><a href={`/rooms/${r.room}`}><b>{roomLabel(r.room)}</b></a></li>)}
             </ul>
