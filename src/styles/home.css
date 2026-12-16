@@ -47,18 +47,20 @@
 .mark *{transform-box:view-box;transform-origin:256px 256px}
 @media(prefers-reduced-motion:no-preference){
   .trio .mark{display:block}
-  .mark .base{animation:intro-base .5s var(--ease) both,intro-gone .5s 2.55s var(--ease) forwards}
-  .mark .wall{animation:intro-wall .6s .45s var(--ease) both,intro-wall-out .7s 2.45s var(--ease) forwards}
-  .mark .win{animation:intro-light .55s 1.45s ease-out both,intro-gone .35s 2.45s forwards}
-  .mark .fire{animation:intro-fire .5s .95s var(--ease) both,intro-fire-out .7s 2.45s var(--ease) forwards}
-  .trio.intro .b,.trio.intro .edge{animation:intro-show .01s 2.45s both}
-  .trio.intro .a{animation:intro-a .9s 2.75s var(--ease) both}
-  .trio.intro .c{animation:intro-c .9s 2.75s var(--ease) both}
+  .mark .base{animation:intro-base .5s var(--ease) both,intro-gone .5s 2.8s var(--ease) forwards}
+  .mark .wall{animation:intro-wall .6s .45s var(--ease) both,intro-wall-out .7s 2.7s var(--ease) forwards}
+  .mark .win{animation:intro-light .9s 1.4s ease-out both,intro-gone .35s 2.7s forwards}
+  .mark .ray{animation:intro-ray .9s 1.4s cubic-bezier(.4,0,.3,1) both}
+  .mark .fire{animation:intro-fire .5s .95s var(--ease) both,intro-fire-out .7s 2.7s var(--ease) forwards}
+  .trio.intro .b,.trio.intro .edge{animation:intro-show .01s 2.7s both}
+  .trio.intro .a{animation:intro-a .9s 3s var(--ease) both}
+  .trio.intro .c{animation:intro-c .9s 3s var(--ease) both}
 }
 @keyframes intro-base{from{opacity:0;transform:scale(.6)}}
 @keyframes intro-wall{from{opacity:0;transform:translate(-110px,-110px)}}
-@keyframes intro-light{from{opacity:0}40%{opacity:1;fill:#fff}}
-@keyframes intro-fire{from{opacity:0;transform:translate(90px,90px)}}
+@keyframes intro-light{from{fill:#fff}60%{fill:#fff}}
+@keyframes intro-ray{from{transform:translateX(-270px)}}
+@keyframes intro-fire{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes intro-gone{to{opacity:0}}
 @keyframes intro-wall-out{to{opacity:0;transform:translate(-150px,-60px)}}
 @keyframes intro-fire-out{to{opacity:0;transform:translate(90px,110px)}}
