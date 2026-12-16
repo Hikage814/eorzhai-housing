@@ -1,13 +1,13 @@
 [
   {
     "id": 1,
-    "name": "新年",
+    "name": "票選中",
     "no": 1,
-    "banner": "newyear.webp",
+    "banner": "voting.webp",
     "recruit_start": "2026-12-16",
-    "make_start": "2027-01-15",
-    "public_start": "2027-02-15",
-    "public_end": "2027-04-14",
+    "make_start": "",
+    "public_start": "",
+    "public_end": "",
     "status": "recruit"
   }
 ]

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import DiscordIcon from '../components/DiscordIcon.astro';
 import site from '../data/site.json';
 import { Image } from 'astro:assets';
-import { themes, bannerOf, statusLabel, themeNoLabel, fmtDate } from '../lib/data';
+import { themes, bannerOf, statusLabel, themeNoLabel, fmtDate, fmtRange } from '../lib/data';
 import hero from '../assets/hero-sample.webp';
 
 const theme = themes.find((t) => t.status === 'recruit' || t.status === 'make') ?? themes.find((t) => t.status === 'open') ?? null;
@@ -140,12 +140,12 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
             <p class="small muted theme-note">主題與期間公布後，會更新在這裡。</p>
           </>
         )}
-        <div class={`timeline${theme?.recruit_start ? ' has-recruit' : ''}`}>
-          {theme?.recruit_start && (
-            <div class="tl-seg recruit"><p class="h3">企劃籌備期</p><p class="small muted">{fmtDate(theme.recruit_start)} 起，居民招募</p></div>
+        <div class={`timeline${theme?.recruit_start !== undefined ? ' has-recruit' : ''}`}>
+          {theme?.recruit_start !== undefined && (
+            <div class="tl-seg recruit"><p class="h3">企劃籌備期</p><p class="small muted">{theme.recruit_start ? `${fmtDate(theme.recruit_start)} 起，` : ''}居民招募</p></div>
           )}
-          <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">{theme ? `${fmtDate(theme.make_start)} ～ ${fmtDate(theme.public_start)}` : '約 1 個月'}，不公開全貌</p></div>
-          <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">{theme ? `${fmtDate(theme.public_start)} ～ ${fmtDate(theme.public_end)}` : '製作期間結束後，公開 2 個月'}</p></div>
+          <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">{(theme && fmtRange(theme.make_start, theme.public_start)) || '約 1 個月'}，不公開全貌</p></div>
+          <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">{(theme && fmtRange(theme.public_start, theme.public_end)) || '製作期間結束後，公開 2 個月'}</p></div>
         </div>
       </div>
     </section>

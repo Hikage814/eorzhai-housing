@@ -1,9 +1,8 @@
 <link rel="preconnect" href="https://www.threads.com" />
-<link rel="preconnect" href="https://www.threads.net" />
 <script>
   // 卡片捲到畫面附近時自動載入內嵌預覽；10 秒內沒有出現內嵌框就退回純連結
   const loaded: Record<string, Promise<void>> = {};
-  const src = { x: 'https://platform.twitter.com/widgets.js', threads: 'https://www.threads.net/embed.js' } as Record<string, string>;
+  const src = { x: 'https://platform.twitter.com/widgets.js', threads: 'https://www.threads.com/embed.js' } as Record<string, string>;
   function addScript(p: string) {
     return new Promise<void>((ok, ng) => {
       const s = document.createElement('script');
@@ -11,7 +10,8 @@
       document.head.appendChild(s);
     });
   }
-  // Threads 的腳本只在執行時處理當下已存在的貼文，所以每張卡片都要重新插入一次
+  // Threads 的腳本只在執行時處理當下已存在的貼文，所以要先放好貼文再插入腳本。
+  // 每抓一次腳本都算一次請求，太頻繁會被拒絕（429），因此一批卡片只插入一次（見下方 embedThreads）
   const loadScript = (p: string) => (p === 'threads' ? addScript(p) : (loaded[p] ??= addScript(p)));
 
   function fallback(card: HTMLElement) {
@@ -20,7 +20,7 @@
     card.querySelector('blockquote')?.remove();
   }
 
-  async function embed(card: HTMLElement) {
+  function prepare(card: HTMLElement) {
     const p = card.dataset.platform!, url = card.dataset.post!;
     const box = card.querySelector('.work-embed')!;
     const bq = document.createElement('blockquote');
@@ -37,17 +37,36 @@
       if (!f || f.offsetHeight < 50) { f?.remove(); fallback(card); }
       else card.querySelector('.embed-loading')?.remove();
     }, 10000);
+    return { p, box, fail: () => { clearTimeout(timer); fallback(card); } };
+  }
+
+  const all = () => [...document.querySelectorAll<HTMLElement>('.work')].filter((c) => c.querySelector('.embed-loading'));
+  const started = new WeakSet<Element>();
+
+  // 第一張 Threads 卡片接近畫面時，把目前看得到的 Threads 卡片一起放好，只載一次腳本
+  async function embedThreads() {
+    const batch = all().filter((c) => c.dataset.platform === 'threads' && !started.has(c) && c.offsetParent);
+    if (!batch.length) return;
+    batch.forEach((c) => started.add(c));
+    const jobs = batch.map(prepare);
+    try { await loadScript('threads'); } catch { jobs.forEach((j) => j.fail()); }
+  }
+
+  async function embedX(card: HTMLElement) {
+    const job = prepare(card);
     try {
-      await loadScript(p);
-      if (p === 'x') (window as any).twttr?.widgets?.load(box);
-    } catch { clearTimeout(timer); fallback(card); }
+      await loadScript('x');
+      (window as any).twttr?.widgets?.load(job.box);
+    } catch { job.fail(); }
   }
 
   const observer = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       observer.unobserve(e.target);
-      embed(e.target as HTMLElement);
+      const card = e.target as HTMLElement;
+      if (card.dataset.platform === 'threads') embedThreads();
+      else embedX(card);
     }
   }, { rootMargin: '1800px 0px' }); // 一張卡約 700px，提早兩三張開始載入
 
@@ -77,7 +96,5 @@
   document.querySelectorAll('.work-embed').forEach((box) => sizeObserver.observe(box));
 
   // 只有支援內嵌的卡片才有 .embed-loading
-  document.querySelectorAll<HTMLElement>('.work').forEach((card) => {
-    if (card.querySelector('.embed-loading')) observer.observe(card);
-  });
+  all().forEach((card) => observer.observe(card));
 </script>

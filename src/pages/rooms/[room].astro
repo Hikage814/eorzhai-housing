@@ -18,14 +18,14 @@ const periods = [...themes].reverse().map((t) => ({
 }));
 const current = periods.find((p) => p.work)?.id;
 ---
-<Base title={`${roomLabel(room.room)}｜艾歐宅亞`} description={`艾歐宅亞 ${roomLabel(room.room)} ${room.player} 的歷期作品。`}>
+<Base title={`${roomLabel(room.room)}｜艾歐宅亞`} description={`艾歐宅亞 ${[roomLabel(room.room), room.player].filter(Boolean).join(' ')} 的歷期作品。`}>
   <main>
     <div class={banner && 'banner-head'}>
       {banner && <img class="head-banner" src={banner} alt="" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('no-image');this.remove()" />}
       <div class="container page-head">
         <p class="small"><a href="/rooms">← 全部房間</a></p>
         <header class="sec-head" style="margin-top:var(--s-4)"><p class="en">ROOM</p><h1 class="h2">{roomLabel(room.room)}</h1></header>
-        <p class="lead">{room.player}</p>
+        {room.player && <p class="lead">{room.player}</p>}
         {room.intro && <p class="small muted room-intro">{room.intro}</p>}
         {room.links?.length ? (
           <ul class="diamonds small" style="margin-top:var(--s-4)">

@@ -28,7 +28,8 @@ const roomSet = new Set<number>();
 for (const r of rooms) {
   if (!Number.isInteger(r.room) || r.room < 1 || r.room > site.roomCount) fail(`房號須為 1 至 ${site.roomCount} 的整數：${JSON.stringify(r.room)}`);
   if (roomSet.has(r.room)) fail(`房號重複：${r.room}`);
-  if (!r.player) fail(`房號 ${r.room} 缺少 player`);
+  // 空字串代表尚未填寫玩家名稱；欄位本身仍要有
+  if (typeof r.player !== 'string') fail(`房號 ${r.room} 缺少 player`);
   for (const l of r.links ?? []) if (!isHttps(l.url)) fail(`房號 ${r.room} 的個人連結須為 https 網址：${l.url}`);
   roomSet.add(r.room);
 }
@@ -64,6 +65,8 @@ export const worksOfRoom = (id: number) =>
 export const themeNoLabel = (no: number) => `第${'一二三四五六七八九十'[no - 1] ?? no}期`;
 export const statusLabel = { recruit: ['badge-recruit', '招募中'], make: ['badge-make', '製作中'], open: ['badge-open', '公開中'], past: ['badge-end', '已結束'] } as const;
 export const fmtDate = (s: string) => s.slice(0, 10).replace(/-/g, '/');
+// 日期未定（空字串）時回傳空字串，避免畫面只剩「～」
+export const fmtRange = (a: string, b: string) => (a && b ? `${fmtDate(a)} ～ ${fmtDate(b)}` : '');
 
 const banners = import.meta.glob<{ default: ImageMetadata }>('../assets/banners/*', { eager: true });
 export const bannerOf = (t: Theme) => banners[`../assets/banners/${t.banner}`]?.default ?? fail(`找不到主題 banner：${t.banner}`);
