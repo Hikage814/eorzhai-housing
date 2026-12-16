@@ -8,6 +8,7 @@
     "make_start": "",
     "public_start": "",
     "public_end": "",
-    "status": "recruit"
+    "status": "recruit",
+    "room_max": ""
   }
 ]

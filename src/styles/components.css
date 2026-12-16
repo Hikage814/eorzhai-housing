@@ -159,7 +159,7 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .room-nav a{display:flex;align-items:center;min-height:44px;padding:0 var(--s-3);text-decoration:none;color:var(--c-ink);font-weight:var(--w-medium);white-space:nowrap}
 .room-nav a:hover{box-shadow:inset 0 0 0 1px var(--c-ink)}
 .room-nav [aria-current]{background:var(--c-ink);color:#fff}
-@media(max-width:760px){.room-layout{grid-template-columns:minmax(0,1fr)}.room-nav{position:static}.room-nav ul{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.room-nav a{justify-content:center}}
+@media(max-width:760px){.room-layout{grid-template-columns:minmax(0,1fr)}.room-nav{position:static}.room-nav ul{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.room-nav a,.room-nav .no-work{justify-content:center}}
 
 /* 作品卡標題列：房號、作品名靠左，玩家靠右 */
 .work-title{min-width:0;overflow-wrap:anywhere;font-weight:var(--w-medium)}

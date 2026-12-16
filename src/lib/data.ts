@@ -5,7 +5,7 @@ import themesRaw from '../data/themes.json';
 
 export type Platform = 'threads' | 'x' | 'other';
 export interface Room { room: number; player: string; intro?: string; banner?: string; links?: { label: string; url: string }[] }
-export interface Theme { id: number; name: string; banner: string; description?: string; make_start: string; public_start: string; public_end: string; status: 'past' | 'recruit' | 'make' | 'open'; no?: number; recruit_start?: string }
+export interface Theme { id: number; name: string; banner: string; description?: string; make_start: string; public_start: string; public_end: string; status: 'past' | 'recruit' | 'make' | 'open'; no?: number; recruit_start?: string; room_max?: number | '' }
 export interface Work { theme: number; room: number; post: string; title?: string; platform: Platform }
 
 export function platformOf(url: string): Platform {
@@ -38,6 +38,8 @@ for (const t of themes) {
   if (!Number.isInteger(t.id) || t.id < 1) fail(`主題 id 須為正整數：${JSON.stringify(t.id)}`);
   if (themeSet.has(t.id)) fail(`主題 id 重複：${t.id}`);
   if (!['past', 'recruit', 'make', 'open'].includes(t.status)) fail(`主題 ${t.id} 的 status 須為 past／recruit／make／open`);
+  if (t.room_max !== undefined && t.room_max !== '' && (!Number.isInteger(t.room_max) || t.room_max < 1 || t.room_max > site.roomCount))
+    fail(`主題 ${t.id} 的 room_max 須為 1 至 ${site.roomCount} 的整數，或留空`);
   themeSet.add(t.id);
 }
 const seen = new Set<string>();
@@ -47,6 +49,8 @@ const works: Work[] = (worksRaw as Omit<Work, 'platform'>[]).map((w) => {
   const key = `${w.theme}/${w.room}`;
   if (seen.has(key)) fail(`同一期同一房號只能有一筆：${key}`);
   seen.add(key);
+  const max = themes.find((t) => t.id === w.theme)!.room_max;
+  if (max && w.room > max) fail(`第 ${w.theme} 期的房號上限是 ${max}，作品的房號卻是 ${w.room}`);
   if (!isHttps(w.post)) fail(`post 須為 https 網址：${w.post}`);
   return { ...w, platform: platformOf(w.post) };
 }).sort((a, b) => a.room - b.room);
@@ -58,7 +62,33 @@ for (const r of rooms) {
 }
 export const roomLabel = (id: number) => `${id} 號室`;
 export const roomOf = (id: number) => rooms.find((r) => r.room === id)!;
+
+// 房號依固定區間分組（1–15、16–30…），沒有項目的區間不列出；標題取該組實際的首尾房號
+export const roomGroups = <T extends { room: number }>(items: T[]) => {
+  const buckets = new Map<number, T[]>();
+  for (const r of [...items].sort((a, b) => a.room - b.room)) {
+    const i = Math.floor((r.room - 1) / perPage);
+    buckets.set(i, [...(buckets.get(i) ?? []), r]);
+  }
+  return [...buckets.values()].map((list) => {
+    const from = list[0].room;
+    const to = list[list.length - 1].room;
+    return { list, range: from === to ? `${from} 號室` : `${from}–${to} 號室` };
+  });
+};
 export const themeOf = (id: number) => themes.find((t) => t.id === id)!;
+
+// 主題頁的房號區間：從 1 到該期的房號上限，中間沒有作品的區間照樣列出；
+// 沒填上限時以最後一件作品的房號為準
+export const themeRanges = (theme: Theme) => {
+  const list = works.filter((w) => w.theme === theme.id);
+  const max = theme.room_max || Math.max(0, ...list.map((w) => w.room));
+  return Array.from({ length: Math.ceil(max / perPage) }, (_, i) => {
+    const from = i * perPage + 1;
+    const to = Math.min(from + perPage - 1, max);
+    return { list: list.filter((w) => w.room >= from && w.room <= to), range: from === to ? `${from} 號室` : `${from}–${to} 號室` };
+  });
+};
 export const worksOfTheme = (id: number) => works.filter((w) => w.theme === id);
 export const worksOfRoom = (id: number) =>
   works.filter((w) => w.room === id).sort((a, b) => themes.findIndex((t) => t.id === a.theme) - themes.findIndex((t) => t.id === b.theme));

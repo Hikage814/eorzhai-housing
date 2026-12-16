@@ -5,17 +5,13 @@ import Base from '../../../layouts/Base.astro';
 import Visiting from '../../../components/Visiting.astro';
 import WorkCard from '../../../components/WorkCard.astro';
 import EmbedScript from '../../../components/EmbedScript.astro';
-import { site, themes, worksOfTheme, roomOf, bannerOf, perPage, statusLabel, fmtRange } from '../../../lib/data';
+import { themes, worksOfTheme, roomOf, bannerOf, themeRanges, statusLabel, fmtRange } from '../../../lib/data';
 
-// 依房號區間分頁（1–15、16–30…）：區間固定，當期沒參與的房號不遞補
-const ranges = Array.from({ length: Math.ceil(site.roomCount / perPage) }, (_, i) => {
-  const from = i * perPage + 1;
-  return { from, to: Math.min(from + perPage - 1, site.roomCount) };
-});
-
+// 依該期的房號上限分頁（各期分開算）；沒有任何區間時仍保留主題頁本身
 export const getStaticPaths = (() =>
   themes.flatMap((t) => {
-    return Array.from({ length: Math.ceil(site.roomCount / perPage) }, (_, i) => ({
+    const pages = Math.max(themeRanges(t).length, 1);
+    return Array.from({ length: pages }, (_, i) => ({
       params: { theme: String(t.id), page: i === 0 ? undefined : String(i + 1) },
       props: { theme: t, index: i },
     }));
@@ -23,8 +19,8 @@ export const getStaticPaths = (() =>
 ) satisfies GetStaticPaths;
 
 const { theme, index } = Astro.props;
-const range = ranges[index];
-const list = worksOfTheme(theme.id).filter((w) => w.room >= range.from && w.room <= range.to);
+const groups = themeRanges(theme);
+const list = groups[index]?.list ?? [];
 const [cls, label] = statusLabel[theme.status];
 const base = `/works/${theme.id}`;
 const href = (i: number) => (i === 0 ? base : `${base}/${i + 1}`);
@@ -41,15 +37,17 @@ const href = (i: number) => (i === 0 ? base : `${base}/${i + 1}`);
       </div>
     </div>
     <section class="section alt" style="padding-block:var(--s-8)">
-      <div class="container room-layout">
-        <nav class="room-nav" aria-label="依房號瀏覽">
+      <div class:list={['container', groups.length > 0 && 'room-layout']}>
+        {groups.length > 0 && <nav class="room-nav" aria-label="依房號瀏覽">
           <p class="small muted">房間</p>
           <ul>
-            {ranges.map((r, i) => (
-              <li><a href={href(i)} aria-current={i === index ? 'page' : undefined}>{r.from}–{r.to} 號室</a></li>
+            {groups.map((g, i) => (
+              <li>{g.list.length
+                ? <a href={href(i)} aria-current={i === index ? 'page' : undefined}>{g.range}</a>
+                : <span class="no-work" title="這一區沒有投稿">{g.range}<em class="sr-only">（沒有投稿）</em></span>}</li>
             ))}
           </ul>
-        </nav>
+        </nav>}
         <div class="stack">
           <Visiting />
           {list.length === 0
