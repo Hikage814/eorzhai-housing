@@ -142,7 +142,7 @@
 
 ## 5. 資料規格
 
-資料以 JSON 維護，建置時驗證欄位格式，錯誤時建置失敗。主題、房間、作品與編修紀錄可由管理員在 Google 試算表編輯，經 GitHub Actions 寫回 JSON（見 `scripts/sheet-setup.md`）。
+資料以 JSON 維護，建置時驗證欄位格式，錯誤時建置失敗。主題、房間與作品可由管理員在 Google 試算表編輯，經 GitHub Actions 寫回 JSON（見 `scripts/sheet-setup.md`）。
 
 作品採**外部連結**：玩家須先把作品發布在社群平台，再提交貼文網址；網站不存放作品圖片，以降低內部圖片資源占用。（呈現方式見 4.3。）
 

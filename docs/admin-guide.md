@@ -4,9 +4,9 @@
 
 ## 用試算表更新
 
-`themes.json`、`rooms.json`、`works.json`、`rules-log.json` 可以改在 Google 試算表編輯，按選單發布上線，設定步驟見 [scripts/sheet-setup.md](../scripts/sheet-setup.md)。
+`themes.json`、`rooms.json`、`works.json` 可以改在 Google 試算表編輯，按選單發布上線，設定步驟見 [scripts/sheet-setup.md](../scripts/sheet-setup.md)。
 
-**啟用後不要再手動改這四個檔案**，下次發布會被試算表蓋掉。主題主視覺在試算表可以直接貼 Drive 圖片連結，不必自己放檔案。下面各節的欄位說明在試算表同樣適用。
+**啟用後不要再手動改這三個檔案**，下次發布會被試算表蓋掉。主題主視覺在試算表可以直接貼 Drive 圖片連結，不必自己放檔案。下面各節的欄位說明在試算表同樣適用。
 
 ## 指令
 

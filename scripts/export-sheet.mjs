@@ -11,7 +11,6 @@ const tabs = {
     t.recruit_start, t.make_start, t.public_start, t.public_end, STATUS[t.status], t.room_max]),
   房間: (await read('rooms.json')).map((r) => [r.room, r.banner]),
   作品: (await read('works.json')).map((w) => [w.theme, w.room, w.post, w.title]),
-  編修紀錄: (await read('rules-log.json')).map((r) => [r.date, r.text]),
 };
 
 const dir = new URL('../private/sheet/', import.meta.url);

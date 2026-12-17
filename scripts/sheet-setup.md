@@ -2,7 +2,7 @@
 
 2026-12-17
 
-管理員在試算表編輯主題、房間、作品與編修紀錄，按選單「網站 → 發布到網站」上線。
+管理員在試算表編輯主題、房間與作品，按選單「網站 → 發布到網站」上線。
 
 ## 運作方式
 
@@ -19,7 +19,7 @@
 ### 1. 建立試算表
 1. 建立一個**新的**空白試算表（建議用艾歐宅亞專用帳號），不要和實況預約回覆共用。
 2. 「擴充功能 → Apps Script」，刪掉預設內容，貼上 `sheet-publish.gs` 整份並儲存。
-3. 函式選單選 `setupSheet` 按「執行」並授權，會建立四個分頁。原本的空白分頁可以刪除。
+3. 函式選單選 `setupSheet` 按「執行」並授權，會建立三個分頁。原本的空白分頁可以刪除。
 
 ### 2. 填入現有資料
 在專案資料夾執行：
@@ -28,7 +28,7 @@
 node scripts/export-sheet.mjs
 ```
 
-打開 `private/sheet/` 裡的四個 `.tsv` 檔，全選複製，貼到同名分頁的 A2。沒有資料的檔案（例如目前的作品）略過。
+打開 `private/sheet/` 裡的三個 `.tsv` 檔，全選複製，貼到同名分頁的 A2。沒有資料的檔案（例如目前的作品）略過。
 
 ### 3. 建立 GitHub token
 GitHub「Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token」：
@@ -62,7 +62,6 @@ repo 的「Settings → Secrets and variables → Actions → New repository sec
 | 主題 | 一期一列，新主題加在最下面，不要重新排序（首頁依列的順序挑當前主題）。狀態用下拉選單；日期填 `YYYY-MM-DD` |
 | 房間 | 一房一列。主圖網址選填。房客搬走只清掉主圖，房號保留 |
 | 作品 | 一件一列：主題編號、房號、貼文網址、作品名（選填） |
-| 編修紀錄 | 只有改到實際規則才加一列 |
 
 給管理員看的操作說明是 [docs/sheet-user-guide.md](../docs/sheet-user-guide.md)，欄位的技術限制見 [管理員更新手冊](../docs/admin-guide.md)。欄位名稱（第一列）與分頁名稱不要改。
 

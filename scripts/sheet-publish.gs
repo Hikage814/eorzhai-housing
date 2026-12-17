@@ -17,10 +17,9 @@ const TABS = {
   主題: ['編號', '名稱', '期數', '主視覺檔名', '一句話介紹', '籌備開始', '製作開始', '公開開始', '公開結束', '狀態', '房號上限'],
   房間: ['房號', '房間主圖網址'],
   作品: ['主題編號', '房號', '貼文網址', '作品名'],
-  編修紀錄: ['日期', '內容'],
 };
 const STATUS = { 招募中: 'recruit', 製作中: 'make', 公開中: 'open', 已結束: 'past' };
-const DATE_COLUMNS = ['籌備開始', '製作開始', '公開開始', '公開結束', '日期'];
+const DATE_COLUMNS = ['籌備開始', '製作開始', '公開開始', '公開結束'];
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('網站')
@@ -213,14 +212,8 @@ function collect() {
     return w;
   });
 
-  const rulesLog = readTab('編修紀錄', errors).map(function (r) {
-    check(isDate(r['日期']), r.at, '日期請填 YYYY-MM-DD');
-    check(r['內容'] !== '', r.at, '缺少內容');
-    return { date: r['日期'], text: String(r['內容']) };
-  });
-
   if (!themes.length) errors.push('「主題」分頁沒有資料');
   if (!rooms.length) errors.push('「房間」分頁沒有資料');
 
-  return { errors: errors, data: { themes: themes, rooms: rooms, works: works, rulesLog: rulesLog } };
+  return { errors: errors, data: { themes: themes, rooms: rooms, works: works } };
 }

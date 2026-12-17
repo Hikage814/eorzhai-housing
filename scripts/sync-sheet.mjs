@@ -14,7 +14,7 @@ if (!res.ok) fail(`試算表回應 HTTP ${res.status}`);
 const data = await res.json().catch(() => fail('回應不是 JSON，請確認網頁應用程式的存取權是「所有人」'));
 if (data.error) fail(data.error);
 
-for (const key of ['themes', 'rooms', 'works', 'rulesLog']) {
+for (const key of ['themes', 'rooms', 'works']) {
   if (!Array.isArray(data[key])) fail(`回應缺少 ${key}`);
 }
 // 空的主題或房間多半是讀錯了，不要用它蓋掉現有資料
@@ -55,9 +55,8 @@ const files = {
   'themes.json': block(data.themes),
   'rooms.json': lines(data.rooms),
   'works.json': lines(data.works),
-  'rules-log.json': lines(data.rulesLog),
 };
 for (const [name, text] of Object.entries(files)) {
   await writeFile(new URL(`../src/data/${name}`, import.meta.url), text);
 }
-console.log(`主題 ${data.themes.length}、房間 ${data.rooms.length}、作品 ${data.works.length}、編修紀錄 ${data.rulesLog.length}`);
+console.log(`主題 ${data.themes.length}、房間 ${data.rooms.length}、作品 ${data.works.length}`);
