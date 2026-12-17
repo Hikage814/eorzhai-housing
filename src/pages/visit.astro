@@ -5,7 +5,7 @@ import site from '../data/site.json';
 const form = site.visitForm;
 // 注意事項內文逐字取自 Notion「參觀者注意事項」，修改時請與原文件同步
 ---
-<Base title="參觀與直播｜艾歐宅亞" description="參觀艾歐宅亞房間與實況直播的注意事項，並可預約直播，通知會轉發給住戶。">
+<Base title="參觀與直播｜艾歐宅亞" description="參觀艾歐宅亞房間與實況直播的注意事項，並可預約直播，通知會轉發給厝邊。">
   <main id="main" tabindex="-1">
     <div class="narrow page-head">
       <header class="sec-head"><p class="en">VISIT</p><h1 class="h2">參觀作品・直播注意事項</h1></header>
@@ -16,7 +16,7 @@ const form = site.visitForm;
       <div class="narrow">
         <div class="rule-block">
           <h2 class="h3">歡迎事先告知直播預定</h2>
-          <p>您可以將直播預定分享給《艾歐宅亞》的入厝者，讓大家知道即將進行的參觀直播。<br />(請提早24小時告知。)</p>
+          <p>您可以將直播預定分享給《艾歐宅亞》的厝邊，讓大家知道即將進行的參觀直播。<br />(請提早24小時告知。)</p>
         </div>
         <div class="rule-block">
           <h2 class="h3">請遵守 FF14 官方相關規範</h2>
@@ -50,7 +50,7 @@ const form = site.visitForm;
     <section class="section" id="booking" style="padding-block:var(--s-8)">
       <div class="narrow">
         <header class="sec-head"><p class="en">BOOKING</p><h2 class="h2">預約直播</h2></header>
-        <div class="notice" style="margin-bottom:var(--s-5)"><p>填寫的內容會轉發到住戶的 Discord 頻道，並通知住戶。</p></div>
+        <div class="notice" style="margin-bottom:var(--s-5)"><p>填寫的內容會轉發到厝邊的 Discord 頻道，並通知厝邊。</p></div>
         {form
           ? <BookingForm />
           : <div class="form-frame"><div class="form-pending"><p>預約表單準備中，開放後會顯示在這裡。<br />急的話，請直接到 <a href={site.discord} target="_blank" rel="noopener noreferrer">Discord</a> 告訴我們。</p></div></div>}

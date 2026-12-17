@@ -25,7 +25,7 @@ const ROLE_ID = '';
 
 const FORM_TITLE = '艾歐宅亞 實況參觀預約';
 const FORM_DESCRIPTION =
-  '填寫內容會轉發到艾歐宅亞住戶的 Discord 頻道，供住戶觀賞直播。\n' +
+  '填寫內容會轉發到艾歐宅亞厝邊的 Discord 頻道，供厝邊觀賞直播。\n' +
   '敬請提早 24 小時告知。';
 
 /**

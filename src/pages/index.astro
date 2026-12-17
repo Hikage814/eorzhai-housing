@@ -84,7 +84,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
         <header class="sec-head"><p class="en">ENJOY</p><h2 class="h2">入厝與參觀，各有收穫</h2></header>
         <div class="cols-2">
           <div class="why-col">
-            <h3 class="h3">入厝者</h3>
+            <h3 class="h3">厝邊</h3>
             <ul class="diamonds">
               <li>和同樣愛裝潢的人互相學習、交換靈感</li>
               <li>有固定的製作與公開時程，作品做得完、被看見</li>
@@ -110,15 +110,15 @@ const hasPhotos = aboutPhotos.some(Boolean);
         <ol class="steps">
           <li class="step">
             <h3 class="h3">加入 Discord</h3>
-            <p class="small muted">進入企劃的公開伺服器，入厝者有專屬頻道。</p>
+            <p class="small muted">進入企劃的公開伺服器，詳閱企劃規範。</p>
           </li>
           <li class="step">
             <h3 class="h3">申請公會</h3>
-            <p class="small muted">到{site.world}{site.address}，點門牌申請加入公會，等待核准。</p>
+            <p class="small muted">遊戲內到{site.world}{site.address}，點門牌申請加入公會。</p>
           </li>
           <li class="step">
-            <h3 class="h3">Discord 頻道填寫資料</h3>
-            <p class="small muted">到指定頻道填寫基本資料，及修改伺服器暱稱。</p>
+            <h3 class="h3">Discord 提出申請</h3>
+            <p class="small muted">到#入厝申請填寫資料，及修改伺服器暱稱，等待管委會核對資料核准。</p>
           </li>
         </ol>
         <div class="join-cta">
@@ -134,7 +134,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
         <header class="sec-head"><p class="en">FAQ</p><h2 class="h2">常見問題</h2></header>
         <div class="faq">
           <details open><summary>入厝需要什麼條件？</summary><div class="a">不管你是裝潢愛好者或是裝潢初心者，都歡迎你來參加這個企劃。</div></details>
-          <details><summary>一定要配合主題嗎？</summary><div class="a">裝潢主題採自由參加，不會強迫所有入厝玩家都一定要配合裝潢主題。</div></details>
+          <details><summary>一定要配合主題嗎？</summary><div class="a">裝潢主題採自由參加，不會強迫所有厝邊都一定要配合裝潢主題。</div></details>
           <details><summary>一定要用新角色嗎？</summary><div class="a">不用。可以用原本在{site.world}的角色，也可以在{site.world}另創角色。</div></details>
           <details><summary>只參觀可以加入公會嗎？</summary><div class="a">公會不開放純參觀用途。想看作品，請到<a href="/works">作品頁</a>，再依地址進遊戲實地走訪。</div></details>
           <details><summary>作品什麼時候公開？</summary><div class="a">製作期間約 1 個月，之後公開 2 個月。作品的社群貼文統一在公開日前一天的台灣時間 20:00 發布。</div></details>
@@ -165,7 +165,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
         )}
         <div class={`timeline${theme?.recruit_start !== undefined ? ' has-recruit' : ''}`}>
           {theme?.recruit_start !== undefined && (
-            <div class="tl-seg recruit"><p class="h3">企劃籌備期</p><p class="small muted">{theme.recruit_start ? `${fmtDate(theme.recruit_start)} 起，` : ''}居民招募</p></div>
+            <div class="tl-seg recruit"><p class="h3">企劃籌備期</p><p class="small muted">{theme.recruit_start ? `${fmtDate(theme.recruit_start)} 起，` : ''}厝邊招募</p></div>
           )}
           <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">{(theme && fmtRange(theme.make_start, theme.public_start)) || '約 1 個月'}，不公開全貌</p></div>
           <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">{(theme && fmtRange(theme.public_start, theme.public_end)) || '製作期間結束後，公開 2 個月'}</p></div>
