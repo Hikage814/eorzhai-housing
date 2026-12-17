@@ -45,7 +45,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
         <a class="btn btn-primary" href="#join">我要入厝</a>
         <a class="btn btn-secondary" href="/works">瀏覽作品</a>
       </div>
-      <p class="addr">{site.server}<span class="bullet" aria-hidden="true"></span>{site.address}</p>
+      <p class="addr">{site.server} {site.world}<span class="bullet" aria-hidden="true"></span>{site.address}</p>
     </section>
 
     <!-- ABOUT -->
@@ -58,7 +58,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
               ? <Image class="about-photo" src={aboutPhotos[0]} alt="公會活動照片：在同一個公會裡" widths={[400, 800]} sizes="(max-width:760px) 100vw, 400px" />
               : hasPhotos && <div class="about-photo placeholder" aria-hidden="true"><span>活動照片</span></div>}
             <h3 class="h3">在同一個公會裡</h3>
-            <p class="small muted">對裝潢有興趣的玩家齊聚在鳳凰的同一個公會，各自擁有個人房間，也在 Discord 交流。</p>
+            <p class="small muted">對裝潢有興趣的玩家齊聚在{site.world}的同一個公會，各自擁有個人房間，也在 Discord 交流。</p>
           </div>
           <div>
             {aboutPhotos[1]
@@ -114,7 +114,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
           </li>
           <li class="step">
             <h3 class="h3">申請公會</h3>
-            <p class="small muted">到鳳凰{site.address}，點門牌申請加入公會，等待核准。</p>
+            <p class="small muted">到{site.world}{site.address}，點門牌申請加入公會，等待核准。</p>
           </li>
           <li class="step">
             <h3 class="h3">Discord 頻道填寫資料</h3>
@@ -135,7 +135,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
         <div class="faq">
           <details open><summary>入厝需要什麼條件？</summary><div class="a">不管你是裝潢愛好者或是裝潢初心者，都歡迎你來參加這個企劃。</div></details>
           <details><summary>一定要配合主題嗎？</summary><div class="a">裝潢主題採自由參加，不會強迫所有入厝玩家都一定要配合裝潢主題。</div></details>
-          <details><summary>一定要用新角色嗎？</summary><div class="a">不用。可以用原本在鳳凰的角色，也可以在鳳凰另創角色。</div></details>
+          <details><summary>一定要用新角色嗎？</summary><div class="a">不用。可以用原本在{site.world}的角色，也可以在{site.world}另創角色。</div></details>
           <details><summary>只參觀可以加入公會嗎？</summary><div class="a">公會不開放純參觀用途。想看作品，請到<a href="/works">作品頁</a>，再依地址進遊戲實地走訪。</div></details>
           <details><summary>作品什麼時候公開？</summary><div class="a">製作期間約 1 個月，之後公開 2 個月。作品的社群貼文統一在公開日前一天的台灣時間 20:00 發布。</div></details>
         </div>
@@ -180,7 +180,7 @@ const hasPhotos = aboutPhotos.some(Boolean);
       <div class="container access">
         <header class="sec-head center"><p class="en">ACCESS</p><h2 class="h2">前往企劃地址</h2></header>
         <dl class="address" style="color:var(--c-ink)">
-          <dt>伺服器</dt><dd>{site.server}</dd>
+          <dt>伺服器</dt><dd>{site.server} {site.world}</dd>
           <dt>門牌</dt><dd>{site.address}</dd>
         </dl>
       </div>
