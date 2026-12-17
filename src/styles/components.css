@@ -85,6 +85,8 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .step::before{content:counter(s);position:absolute;top:0;left:0;box-sizing:border-box;width:53px;height:53px;display:grid;place-items:center;background:var(--c-ink);color:#fff;font-weight:var(--w-bold);
  clip-path:var(--diamond);padding-bottom:2px}
 .step .h3{margin-bottom:var(--s-2)}
+/* Discord 頻道名稱標籤：只是標示，不是連結 */
+.channel{display:inline-block;margin:0 var(--s-1);padding:0 var(--s-2);background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius-field);color:var(--c-ink);line-height:1.6;white-space:nowrap}
 @media(max-width:760px){.steps{grid-template-columns:1fr}.steps::before{left:26px;right:auto;top:0;bottom:0;width:1px;height:auto}.step{padding:0 0 var(--s-6) var(--s-9)}.step::before{top:0}}
 
 /* ---- FAQ ---- */
