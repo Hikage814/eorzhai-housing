@@ -1,7 +1,8 @@
 // 把試算表發布出來的資料寫進 src/data/。由 .github/workflows/publish.yml 執行。
 // 環境變數 SHEET_API_URL：Apps Script 網頁應用程式網址（見 scripts/sheet-setup.md）
 // 欄位內容的檢查交給 src/lib/data.ts（npm run build）。
-import { readdir, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
 
 const fail = (msg) => { console.error(`[同步失敗] ${msg}`); process.exit(1); };
 
@@ -26,11 +27,20 @@ const banners = new URL('../src/assets/banners/', import.meta.url);
 const imageType = (b) => (b.subarray(0, 4).toString('hex') === '89504e47' ? 'png'
   : b.subarray(0, 3).toString('hex') === 'ffd8ff' ? 'jpg'
     : b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP' ? 'webp' : '');
+// 記下各期連結的雜湊值（反推不出檔案 ID），連結沒變就沿用已下載的圖
+const sourcesFile = new URL('../src/data/banner-sources.json', import.meta.url);
+const previous = await readFile(sourcesFile, 'utf8').then(JSON.parse).catch(() => ({}));
+const sources = {};
 for (const t of data.themes) {
   if (!String(t.banner).startsWith('https://')) continue;
   const label = `第 ${Number(t.id)} 期主視覺`;
   const id = t.banner.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/)?.[1];
   if (!id) fail(`${label}不是 Drive 的檔案連結`);
+  const hash = createHash('sha256').update(id).digest('hex');
+  sources[t.id] = hash;
+  const saved = previous[t.id] === hash
+    && (await readdir(banners)).find((f) => f.startsWith(`theme-${Number(t.id)}.`));
+  if (saved) { t.banner = saved; continue; }
   const file = await fetch(`https://drive.google.com/uc?export=download&id=${id}`)
     .then(async (r) => (r.ok ? Buffer.from(await r.arrayBuffer()) : null))
     .catch(() => null);
@@ -45,6 +55,7 @@ for (const t of data.themes) {
   await writeFile(new URL(name, banners), file);
   t.banner = name;
 }
+await writeFile(sourcesFile, JSON.stringify(sources, null, 2) + '\n');
 
 const block = (list) => JSON.stringify(list, null, 2) + '\n';
 const lines = (list) => (list.length
