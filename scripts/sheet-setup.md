@@ -64,9 +64,13 @@ repo 的「Settings → Secrets and variables → Actions → New repository sec
 | 作品 | 一件一列：主題編號、房號、貼文網址、作品名（選填） |
 | 編修紀錄 | 只有改到實際規則才加一列 |
 
-欄位意義與限制見 [管理員更新手冊](../docs/admin-guide.md)。欄位名稱（第一列）與分頁名稱不要改。
+給管理員看的操作說明是 [docs/sheet-user-guide.md](../docs/sheet-user-guide.md)，欄位的技術限制見 [管理員更新手冊](../docs/admin-guide.md)。欄位名稱（第一列）與分頁名稱不要改。
 
-新主題的主視覺仍要先放進 `src/assets/banners/` 並 push，試算表只填檔名。
+### 主題主視覺
+
+「主視覺檔名」欄可以填 `src/assets/banners/` 裡現有的檔名，或 Drive 圖片檔的分享連結。填連結的話，發布時會下載存成 `theme-<編號>.<副檔名>`（下載寫在 `sync-sheet.mjs`）。
+
+放圖片的 Drive 資料夾要讓「知道連結的人」能檢視。**這個資料夾要和試算表分開放**，否則試算表會繼承它的開放權限。連結不要寫進 repo。
 
 ## 維護
 

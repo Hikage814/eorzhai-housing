@@ -30,7 +30,7 @@ jobs:
         run: npm run build
       - name: 寫回資料
         run: |
-          git add src/data
+          git add src/data src/assets/banners
           if git diff --cached --quiet; then
             echo "資料沒有變動"
             exit 0

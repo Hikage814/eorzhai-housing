@@ -167,7 +167,9 @@ function collect() {
     check(!(id in themeMax), r.at, '編號重複');
     themeMax[id] = r['房號上限'];
     check(r['名稱'] !== '', r.at, '缺少名稱');
-    check(/\.(webp|png|jpe?g)$/i.test(r['主視覺檔名']), r.at, '缺少主視覺檔名（如 theme2.webp）');
+    const banner = String(r['主視覺檔名']);
+    check(/^[\w-]+\.(webp|png|jpe?g)$/i.test(banner) || /^https:\/\/drive\.google\.com\/(file\/d\/|open\?id=)[\w-]{20,}/.test(banner),
+      r.at, '主視覺請貼 Drive 圖片檔的連結（不是資料夾連結），或填現有檔名');
     check(r['期數'] === '' || isInt(r['期數']), r.at, '期數須為正整數或留空');
     check(r['房號上限'] === '' || isInt(r['房號上限'], ROOM_COUNT), r.at, '房號上限須為 1 至 ' + ROOM_COUNT + ' 或留空');
     check(r['狀態'] in STATUS, r.at, '請選擇狀態');
