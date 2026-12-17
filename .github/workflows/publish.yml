@@ -1,0 +1,42 @@
+name: 發布試算表資料
+
+# 由試算表選單「發布到網站」觸發，也可以在 GitHub 的 Actions 頁手動執行
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-data
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: 取得試算表資料
+        env:
+          SHEET_API_URL: ${{ secrets.SHEET_API_URL }}
+        run: node scripts/sync-sheet.mjs
+      - run: npm ci
+      - name: 檢查資料（建置失敗就不寫入）
+        run: npm run build
+      - name: 寫回資料
+        run: |
+          git add src/data
+          if git diff --cached --quiet; then
+            echo "資料沒有變動"
+            exit 0
+          fi
+          # 掛在 repo 擁有者名下，避免 Vercel Hobby 方案不部署其他作者的 commit
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git commit -m "資料更新：由試算表發布"
+          git push

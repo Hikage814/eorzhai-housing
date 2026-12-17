@@ -142,7 +142,7 @@
 
 ## 5. 資料規格
 
-資料以 JSON 維護，建置時驗證欄位格式，錯誤時建置失敗。
+資料以 JSON 維護，建置時驗證欄位格式，錯誤時建置失敗。主題、房間、作品與編修紀錄可由管理員在 Google 試算表編輯，經 GitHub Actions 寫回 JSON（見 `scripts/sheet-setup.md`）。
 
 作品採**外部連結**：玩家須先把作品發布在社群平台，再提交貼文網址；網站不存放作品圖片，以降低內部圖片資源占用。（呈現方式見 4.3。）
 
@@ -214,7 +214,7 @@
 | 互動 | 少量原生 JavaScript | 導覽選單、視差、期數切換、貼文自動載入、回到頁首 |
 | 資料 | JSON（`src/data/`，`src/lib/data.ts` 驗證） | 見第 5 章 |
 | 託管 | **Vercel（Hobby）** | 推送自動建置部署 |
-| 版本管理 | Git＋**私人 GitHub repo**（個人帳號） | 連接 Vercel |
+| 版本管理 | Git＋**公開 GitHub repo**（個人帳號） | 連接 Vercel |
 | 表單 | 站內表單＋Google 表單收件 | 實況預約（入厝申請在 Discord 填資料，不用表單） |
 | 通知 | Google 試算表 → Apps Script → Discord Webhook | 見 6.2 |
 | 本機環境 | Node（fnm；v26.14.0 / npm 11.21.3） | 專案內 `npm install`；開發伺服器 `astro dev` |
@@ -227,10 +227,10 @@ eorzhai-housing/
 │  ├─ layouts/      共用外殼（導覽、頁尾）
 │  ├─ components/
 │  ├─ lib/          data.ts（讀取與驗證）
-│  ├─ data/         site、themes、rooms、works（JSON）
+│  ├─ data/         site、themes、rooms、works、rules-log（JSON）
 │  ├─ assets/       需處理的圖片
 │  └─ styles/
-├─ scripts/         Discord 通知的 Apps Script 與部署說明（不屬於網站建置）
+├─ scripts/         Discord 通知與試算表發布的腳本、部署說明（不屬於網站建置）
 ├─ public/          robots.txt、網站圖示（favicon.svg／.ico、apple-touch-icon.png）、示範圖（demo/）
 ├─ icon/            網站圖示原始檔、社群頭貼與設計理念
 ├─ design/          設計規範與原型
@@ -252,7 +252,7 @@ eorzhai-housing/
 ## 7. 隱私與資安
 
 - **網址不得含個人 ID**：正式網址 `eorzhai.vercel.app`；Vercel 帳號 slug 與團隊名稱為 `eorzhai-studio`；預覽網址以 Vercel Authentication 保護。
-- GitHub 帳號與 commit 資訊可含個人資料（已確認不在意），repo 設為私人。
+- GitHub 帳號與 commit 資訊可含個人資料（已確認不在意），repo 為公開（2026-12-17 決定）。
 - 網站只記錄房號與玩家自願公開的作品貼文網址，不記錄玩家 ID，不收集本人資料。
 - Webhook 網址不得進 repo 或前端。
 - 帳號開啟 2FA。
@@ -270,7 +270,7 @@ eorzhai-housing/
 - **瀏覽器**：近兩個主要版本的 Chrome、Edge、Safari、Firefox。
 - **語言**：僅繁體中文（已決定，不做多語系）；企劃名稱附英文。
 - **搜尋收錄**：允許（已決定，見第 7 章）。需設定 `<title>`、meta description、OGP、sitemap。sitemap 由 `@astrojs/sitemap` 在建置時產生（`sitemap-index.xml`、`sitemap-0.xml`），`robots.txt` 指向索引檔；分享圖為 `public/ogp.jpg`（1200×630，全站共用），原稿 `design/ogp.html`。
-- **可維護**：管理員只改 JSON 與圖片即可更新；欄位錯誤在建置時被攔下；`docs/admin-guide.md` 記錄更新步驟，讓 AI 或人都能照做。
+- **可維護**：管理員只改資料（試算表或 JSON）與圖片即可更新；欄位錯誤在建置時被攔下；`docs/admin-guide.md` 記錄更新步驟，讓 AI 或人都能照做。
 
 ---
 
@@ -296,10 +296,10 @@ eorzhai-housing/
 
 ## 10. 部署與維運
 
-1. 私人 GitHub repo：`eorzhai-housing`（已建立）。
+1. 公開 GitHub repo：`eorzhai-housing`（已建立）。
 2. Vercel 專案 `eorzhai`，網址 `eorzhai.vercel.app`，帳號 slug `eorzhai-studio`，預覽保護已開啟（已完成）。
 3. 每次 push 到主分支自動建置並部署。
-4. 更新流程：新增圖片與 JSON → 本機預覽 → push → 自動上線。
+4. 更新流程：資料在試算表按「發布到網站」上線（`scripts/sheet-setup.md`）；圖片與程式由本機 push。
 5. 本機預覽使用 `astro dev`，建置檢查使用 `astro build`。
 
 ---

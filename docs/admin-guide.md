@@ -1,6 +1,12 @@
 # 管理員更新手冊
 
-管理員只需要改 JSON 與圖片，不必碰前端程式。專案簡介見根目錄 [README](../README.md)；實況預約的 Discord 通知程式與部署說明見 [scripts/setup.md](../scripts/setup.md)。
+管理員只需要改資料與圖片，不必碰前端程式。專案簡介見根目錄 [README](../README.md)；實況預約的 Discord 通知程式與部署說明見 [scripts/setup.md](../scripts/setup.md)。
+
+## 用試算表更新
+
+`themes.json`、`rooms.json`、`works.json`、`rules-log.json` 可以改在 Google 試算表編輯，按選單發布上線，設定步驟見 [scripts/sheet-setup.md](../scripts/sheet-setup.md)。
+
+**啟用後不要再手動改這四個檔案**，下次發布會被試算表蓋掉。下面各節的欄位說明在試算表同樣適用。
 
 ## 指令
 
@@ -81,7 +87,7 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 1. 每期在 Discord 發布當期的作品投稿表單（Google 表單）。建議題目：房號（必填）、作品貼文網址（必填）、作品名（選填）。不收集玩家 ID 與 Email，也不要開啟需要登入的設定。
 2. 收件截止後，把回覆試算表匯出成 CSV（或直接複製內容），交給 AI 整理。
-3. 可以直接這樣交代 AI：
+3. 已啟用試算表時，直接把房號、貼文網址、作品名貼進「作品」分頁（`主題編號` 填本期 id），同一房號只留最後一次送出的，再發布。還沒啟用時，可以直接這樣交代 AI：
 
    > 依 `docs/admin-guide.md` 把這些投稿整理進 `src/data/works.json`，`theme` 填本期 id。同一房號有多筆時取最後一次送出的；房號不在 `rooms.json` 的一併新增；網址格式不對、重複或無法判斷的列給我確認，不要自己猜。改完執行 `npm run build`，給我看清單，確認後再 push。
 
@@ -149,7 +155,7 @@ public/         直接輸出的檔案（robots.txt、網站圖示）
 icon/           網站圖示原始檔與社群頭貼（不屬於網站建置）
 design/         設計規範與原型（不屬於網站建置）
 docs/           文件（本手冊、規格）
-scripts/        Discord 通知的 Apps Script（不屬於網站建置）
+scripts/        Discord 通知與試算表發布的腳本（不屬於網站建置）
 ```
 
 設計規範見 [design-system.html](../design/design-system.html)。
