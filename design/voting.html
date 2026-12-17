@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>「主題票選中」主視覺原稿（1920×960）</title>
+<!--
+  輸出成 src/assets/banners/voting.webp（先 npm install，在專案根目錄的 PowerShell 執行）：
+  & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=1 --window-size=1920,960 --virtual-time-budget=5000 --screenshot="$PWD\voting.png" "$PWD\design\voting.html"
+  再把 voting.png 轉成 WebP（品質 88）覆蓋原檔。
+-->
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/noto-sans-tc/index.css">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<style>
+  *{margin:0}
+  body{width:1920px;height:960px;overflow:hidden;position:relative;background:url(voting-bg.webp) center 55%/cover}
+  /* 單色濛版：原本薄荷白底色的加深版 */
+  body::before{content:"";position:absolute;inset:0;background:#a6cbc1;opacity:.82}
+  svg{position:relative;display:block;font-family:var(--f-sans);text-anchor:middle}
+  .gem{stroke:#fff;stroke-width:13}
+  .q{font-weight:500}
+  .title{font-size:62px;font-weight:700;letter-spacing:.56em;fill:var(--c-ink)}
+</style>
+</head>
+<body>
+<svg width="1920" height="960" viewBox="0 0 1920 960">
+  <path d="M960 248l14 14-14 14-14-14z" fill="var(--c-coral)"/>
+  <path class="gem" d="M720 323.5L826.5 430 720 536.5 613.5 430z" fill="var(--c-aqua)"/>
+  <path class="gem" d="M1200 323.5L1306.5 430 1200 536.5 1093.5 430z" fill="#17766a"/>
+  <path class="gem" d="M960 283.5L1106.5 430 960 576.5 813.5 430z" fill="var(--c-ink)"/>
+  <text class="q" x="720" y="462" font-size="90" fill="var(--c-ink)">?</text>
+  <text class="q" x="960" y="476" font-size="130" fill="var(--c-bg)">?</text>
+  <text class="q" x="1200" y="462" font-size="90" fill="#fff">?</text>
+  <text class="title" x="977" y="674">主題票選中</text>
+</svg>
+</body>
+</html>
