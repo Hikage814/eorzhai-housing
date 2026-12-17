@@ -10,11 +10,12 @@
 const REPO = 'Hikage814/eorzhai-housing';
 const WORKFLOW = 'publish.yml';
 const API = 'https://api.github.com/repos/' + REPO + '/actions/workflows/' + WORKFLOW;
+const DEFAULT_BANNER = 'voting.webp'; // src/assets/banners/ 裡的檔案
 const ROOM_COUNT = 50; // 要和 src/data/site.json 的 roomCount 一致
 
 // 分頁與欄位。欄位順序要和 scripts/export-sheet.mjs 一致
 const TABS = {
-  主題: ['編號', '名稱', '期數', '主視覺檔名', '一句話介紹', '籌備開始', '製作開始', '公開開始', '公開結束', '狀態', '房號上限'],
+  主題: ['編號', '名稱', '期數', '主視覺網址', '一句話介紹', '籌備開始', '製作開始', '公開開始', '公開結束', '狀態', '房號上限'],
   房間: ['房號', '房間主圖網址'],
   作品: ['主題編號', '房號', '貼文網址', '作品名'],
 };
@@ -166,7 +167,7 @@ function collect() {
     check(!(id in themeMax), r.at, '編號重複');
     themeMax[id] = r['房號上限'];
     check(r['名稱'] !== '', r.at, '缺少名稱');
-    const banner = String(r['主視覺檔名']);
+    const banner = String(r['主視覺網址']) || DEFAULT_BANNER; // 沒填就用預設圖
     check(/^[\w-]+\.(webp|png|jpe?g)$/i.test(banner) || /^https:\/\/drive\.google\.com\/(file\/d\/|open\?id=)[\w-]{20,}/.test(banner),
       r.at, '主視覺請貼 Drive 圖片檔的連結（不是資料夾連結），或填現有檔名');
     check(r['期數'] === '' || isInt(r['期數']), r.at, '期數須為正整數或留空');
@@ -175,7 +176,7 @@ function collect() {
     ['籌備開始', '製作開始', '公開開始', '公開結束'].forEach(function (h) { dateOrEmpty(r, h); });
     const t = { id: id, name: String(r['名稱']) };
     if (r['期數'] !== '') t.no = r['期數'];
-    t.banner = r['主視覺檔名'];
+    t.banner = banner;
     if (r['一句話介紹'] !== '') t.description = String(r['一句話介紹']);
     if (r['籌備開始'] !== '') t.recruit_start = r['籌備開始'];
     t.make_start = r['製作開始'];

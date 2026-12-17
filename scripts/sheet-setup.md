@@ -67,7 +67,7 @@ repo 的「Settings → Secrets and variables → Actions → New repository sec
 
 ### 主題主視覺
 
-「主視覺檔名」欄可以填 `src/assets/banners/` 裡現有的檔名，或 Drive 圖片檔的分享連結。填連結的話，發布時會下載存成 `theme-<編號>.<副檔名>`（下載寫在 `sync-sheet.mjs`）。
+「主視覺網址」欄填 Drive 圖片檔的分享連結，或 `src/assets/banners/` 裡現有的檔名；留空則用 `voting.webp`。填連結的話，發布時會下載存成 `theme-<編號>.<副檔名>`（下載寫在 `sync-sheet.mjs`）。
 
 放圖片的 Drive 資料夾要讓「知道連結的人」能檢視。**這個資料夾要和試算表分開放**，否則試算表會繼承它的開放權限。連結不要寫進 repo。
 
