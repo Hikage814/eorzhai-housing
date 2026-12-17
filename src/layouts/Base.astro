@@ -46,5 +46,7 @@ const ogImage = new URL('/ogp.jpg', Astro.site).href;
     <slot />
     <Footer />
     <ToTop />
+    <!-- 流量統計（GoatCounter，不使用 cookie）；本機預覽不會計入 -->
+    <script is:inline data-goatcounter="https://eorzhai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>
 </html>
