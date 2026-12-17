@@ -1,13 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import rulesLog from '../data/rules-log.json';
+import { fmtDate } from '../lib/data';
+
+// 編修紀錄：在 rules-log.json 新增，頁面依日期由新到舊排列
+const log = (rulesLog as { date: string; text: string }[]).toSorted((a, b) => b.date.localeCompare(a.date));
 
 // 內文逐字取自 Notion「入居者注意事項」，修改時請與原文件同步
 ---
 <Base title="厝邊注意事項｜艾歐宅亞" description="艾歐宅亞的厝邊注意事項、房間購買條件，以及製作與公開期間的安排。">
   <main id="main" tabindex="-1">
     <div class="narrow page-head">
-      <header class="sec-head"><p class="en">RULES</p><h1 class="h2">厝邊注意事項</h1></header>
-      <p class="lead">※ 本頁將不定期更新企劃相關的營運規則及注意事項，更新時會在DC群通知。</p>
+      <header class:list={['sec-head', { 'has-rev': log.length }]}>
+        <p class="en">RULES</p><h1 class="h2">厝邊注意事項</h1>
+        {log.length > 0 && <p class="rev"><a href="#log">最後修訂　<time datetime={log[0].date}>{fmtDate(log[0].date)}</time></a></p>}
+        {log.length > 1 && (
+          <div class="notice warn recent" id="recent" data-date={log[0].date} hidden>
+            <p>近期修訂　<time datetime={log[0].date}>{fmtDate(log[0].date)}</time>：{log[0].text}　<a href="#log">查看編修紀錄</a></p>
+          </div>
+        )}
+      </header>
     </div>
 
     <section class="section alt" style="padding-block:var(--s-8)">
@@ -94,7 +106,29 @@ import Base from '../layouts/Base.astro';
           <a class="btn btn-primary" href="/#join">我要入厝</a>
           <a class="link-arrow" href="/visit">只想參觀或直播？看參觀規範</a>
         </div>
+        <details class="rules-log" id="log">
+          <summary>編修紀錄</summary>
+          {log.length ? (
+            <ul>{log.map((e) => (<li><time datetime={e.date}>{fmtDate(e.date)}</time>　{e.text}</li>))}</ul>
+          ) : (<p>目前沒有編修紀錄。</p>)}
+        </details>
       </div>
     </section>
   </main>
+  <script>
+    // 點「最後修訂」或直接開 /rules#log 時，展開編修紀錄
+    const log = document.querySelector<HTMLDetailsElement>('#log');
+    const open = () => { if (log) log.open = true; };
+    document.querySelectorAll('a[href="#log"]').forEach((a) => a.addEventListener('click', open));
+    if (location.hash === '#log') open();
+
+    // 第二筆紀錄起，修訂後 14 天內改用提示框顯示「近期修訂」（網站是靜態的，所以用訪客開頁當下的日期判斷）
+    const recent = document.querySelector<HTMLElement>('#recent');
+    if (recent) {
+      const days = (Date.now() - Date.parse(`${recent.dataset.date}T00:00:00+08:00`)) / 86_400_000;
+      recent.hidden = !(days >= 0 && days < 15);
+      const rev = document.querySelector<HTMLElement>('.rev');
+      if (rev) rev.hidden = !recent.hidden;
+    }
+  </script>
 </Base>

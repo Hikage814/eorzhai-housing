@@ -37,6 +37,14 @@ main:focus{outline:none}
 .sec-head{display:grid;gap:var(--s-2);margin-bottom:var(--s-7)}
 .sec-head .en{margin:0}
 .sec-head::after{content:"";width:14px;height:14px;background:var(--c-coral);clip-path:var(--diamond);margin-top:var(--s-3)}
+/* 有修訂日期時，菱形移到日期前面，排在同一行 */
+.sec-head.has-rev::after{display:none}
+.rev{display:flex;align-items:center;gap:var(--s-3);margin:var(--s-3) 0 0;font-size:var(--fs-small)}
+.rev::before{content:"";width:14px;height:14px;background:var(--c-coral);clip-path:var(--diamond)}
+.rev a{color:var(--c-ink-2);text-decoration:none}
+.rev a:hover{color:var(--c-ink);text-decoration:underline}
+.notice.recent{margin-top:var(--s-3)}
+.notice[hidden],.rev[hidden]{display:none}
 .sec-head.center{justify-items:center;text-align:center}
 
 /* ---- 菱形語彙 ---- */
@@ -255,3 +263,8 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 .banner-head .muted,.banner-head .sec-head .en{color:#cfe3de}
 .banner-head .badge-recruit{background:none;box-shadow:inset 0 0 0 1px #cfe3de;color:#fff}
 .banner-head .badge-end{box-shadow:inset 0 0 0 1px #cfe3de;color:#cfe3de}
+/* 規範頁的編修紀錄：只留軌跡，小字、預設收合 */
+.rules-log{margin-top:var(--s-7);font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--c-ink-2)}
+.rules-log summary{cursor:pointer;width:fit-content;padding:var(--s-2) 0}
+.rules-log ul{list-style:none;margin:0;padding:0}
+.rules-log p{margin:0}
