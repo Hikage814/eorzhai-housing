@@ -8,18 +8,7 @@
     "make_start": "",
     "public_start": "",
     "public_end": "",
-    "status": "past",
-    "room_max": 2
-  },
-  {
-    "id": 2,
-    "name": "票選中",
-    "no": 2,
-    "banner": "voting.webp",
-    "make_start": "2026-12-16",
-    "public_start": "",
-    "public_end": "",
-    "status": "make",
+    "status": "recruit",
     "room_max": ""
   }
 ]
