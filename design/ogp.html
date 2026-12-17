@@ -14,18 +14,23 @@
   *{margin:0;box-sizing:border-box}
   body{width:1200px;height:630px;overflow:hidden;position:relative;background:radial-gradient(60% 60% at 50% 34%,#fff 0,var(--c-bg) 100%);color:var(--c-ink);font-family:var(--f-sans)}
   .dia{position:absolute;aspect-ratio:1;clip-path:var(--diamond);background-size:cover}
-  .a{width:270px;left:128px;top:120px;background-image:url(../src/assets/hero-left.webp);background-position:50% 45%;filter:brightness(1.5)}
+  .a{width:270px;left:128px;top:120px;background-image:url(../src/assets/hero-left.webp);background-position:50% 45%}
   .edge{width:440px;left:380px;top:8px;background:var(--g-crystal);scale:1.035}
   .b{width:440px;left:380px;top:8px;background-image:url(../src/assets/hero-center.webp);background-position:64% 50%}
-  .c{width:310px;right:118px;top:54px;background-image:url(../src/assets/hero-right.webp);background-position:50% 50%;filter:brightness(1.4)}
+  .c{width:310px;right:118px;top:54px;background-image:url(../src/assets/hero-right.webp);background-position:50% 50%}
   h1{position:absolute;left:0;right:0;top:360px;text-align:center;font-size:132px;line-height:1.1;font-weight:900;letter-spacing:.12em;padding-left:.12em;
      text-shadow:4px 4px 0 var(--c-bg),-4px -4px 0 var(--c-bg),4px -4px 0 var(--c-bg),-4px 4px 0 var(--c-bg)}
   .en{position:absolute;left:0;right:0;top:512px;text-align:center;font-size:24px;font-weight:100;letter-spacing:.5em;padding-left:.5em}
   .addr{position:absolute;left:0;right:0;top:562px;display:flex;justify-content:center;align-items:center;gap:18px;font-size:22px;font-weight:500;letter-spacing:.08em}
   .addr i{width:12px;height:12px;background:var(--c-coral);clip-path:var(--diamond)}
+  /* 兩側裝飾：取網站 .deco（src/styles/home.css）停住時的位置與大小 */
+  .deco i{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;rotate:45deg;border:1.5px solid var(--c-aqua);opacity:var(--o,.5)}
+  .deco i:nth-child(n+5){left:auto;right:var(--x)}
+  .deco i.fill{background:var(--c-aqua)}
 </style>
 </head>
 <body>
+  <div class="deco"><i style="--x:6%;--y:20%;--w:3.4vw"></i><i class="fill" style="--x:11%;--y:36%;--w:1vw;--o:.45"></i><i style="--x:3.5%;--y:62%;--w:1.8vw;--o:.55"></i><i class="fill" style="--x:12%;--y:77%;--w:2.6vw;--o:.18"></i><i style="--x:10%;--y:14%;--w:1.6vw;--o:.55"></i><i class="fill" style="--x:4%;--y:32%;--w:2.8vw;--o:.18"></i><i style="--x:7%;--y:68%;--w:3.8vw;--o:.45"></i><i class="fill" style="--x:13%;--y:84%;--w:.9vw;--o:.5"></i></div>
   <i class="dia a"></i><i class="dia edge"></i><i class="dia b"></i><i class="dia c"></i>
   <h1>艾歐宅亞</h1>
   <p class="en">Eorzhai Housing Project</p>

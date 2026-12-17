@@ -26,9 +26,9 @@
 .hero{--trio-h:max(clamp(250px,42vw,470px),min(calc(100svh - 560px),40vw,760px))}
 .trio{position:relative;width:min(calc(var(--trio-h)*2.34),100%);height:var(--trio-h)}
 .trio .dia{position:absolute;display:block;aspect-ratio:1;clip-path:var(--diamond);background:var(--hero-img) var(--p)/var(--z);animation:pop var(--t-slow) var(--ease) both;animation-delay:var(--d)}
-.trio .a{background-image:var(--hero-left);--p:50% 45%;--z:cover;--d:.25s;height:62%;left:2%;top:26%;filter:brightness(1.5)}
+.trio .a{background-image:var(--hero-left);--p:50% 45%;--z:cover;--d:.25s;height:62%;left:2%;top:26%}
 .trio .b{background-image:var(--hero-center);--p:64% 50%;--z:cover;--d:0s;height:100%;left:50%;translate:-50% 0;z-index:2}
-.trio .c{background-image:var(--hero-right);--p:50% 50%;--z:cover;--d:.4s;height:70%;right:2%;top:12%;filter:brightness(1.4)}
+.trio .c{background-image:var(--hero-right);--p:50% 50%;--z:cover;--d:.4s;height:70%;right:2%;top:12%}
 .trio .edge{position:absolute;height:100%;aspect-ratio:1;left:50%;translate:-50% 0;z-index:var(--z-edge);clip-path:var(--diamond);background:var(--g-crystal);scale:1.035;animation:pop var(--t-slow) var(--ease) both}
 @keyframes pop{from{opacity:0;scale:.4}}
 .hero h1{font-size:max(var(--fs-display),calc(var(--trio-h)*.34));position:relative;z-index:var(--z-title);margin-top:-.6em;padding-left:.12em;text-align:center;
