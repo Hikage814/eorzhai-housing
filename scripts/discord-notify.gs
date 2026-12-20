@@ -2,8 +2,10 @@
  * 實況主預約參觀 → Discord 通知
  * 放在「表單回覆試算表」的 Apps Script（擴充功能 → Apps Script）
  *
- * Webhook 網址不要寫在程式裡：
- * 專案設定（齒輪）→ 指令碼屬性 → 新增 DISCORD_WEBHOOK = 你的 Webhook 網址
+ * Webhook 網址與身分組 ID 不要寫在程式裡：
+ * 專案設定（齒輪）→ 指令碼屬性 → 新增下列兩項
+ *   DISCORD_WEBHOOK = 你的 Webhook 網址
+ *   DISCORD_ROLE_ID = 要 @ 的身分組 ID（Discord 開啟開發者模式後，右鍵身分組 →「複製身分組 ID」）
  */
 
 // ===== 設定區 =====
@@ -18,8 +20,8 @@ const Q = {
   note:    '備註',
 };
 
-// 每次預約都會 @ 這個身分組：Discord 開啟開發者模式後，右鍵身分組 →「複製身分組 ID」
-const ROLE_ID = '';
+// 每次預約都會 @ 這個身分組，ID 從指令碼屬性讀取（見檔案開頭說明）
+const ROLE_ID = (PropertiesService.getScriptProperties().getProperty('DISCORD_ROLE_ID') || '').trim();
 
 // ===== 一次性建置：建立表單 =====
 
@@ -43,7 +45,7 @@ function setupForm() {
       '\n要重建的話，先刪除指令碼屬性 FORM_ID 並解除舊表單的試算表連結');
   }
 
-  if (!ROLE_ID) throw new Error('請先填寫 ROLE_ID（住戶身分組 ID）');
+  if (!ROLE_ID) throw new Error('請先設定指令碼屬性 DISCORD_ROLE_ID（住戶身分組 ID）');
   ss.setSpreadsheetLocale('zh_TW');
   ss.setSpreadsheetTimeZone('Asia/Taipei');
 
