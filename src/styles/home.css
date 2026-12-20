@@ -4,19 +4,18 @@
 .site-nav .btn-sm{white-space:nowrap}
 @media(min-width:761px){.site-nav .nav ul a{display:inline-block;padding-block:2px}}
 .menu-btn{display:none;font:inherit;font-size:var(--fs-small);font-weight:var(--w-medium);letter-spacing:.12em;background:none;border:0;color:var(--c-ink);min-height:44px;padding:0 var(--s-3);white-space:nowrap;cursor:pointer}
-.menu-btn .bullet{margin-right:.5em}
-/* 窄手機：收緊字距與留白，導覽列維持一行 */
-@media(max-width:420px){
-  .site-nav .brand{gap:var(--s-2);letter-spacing:.15em}
-  .site-nav .nav{gap:var(--s-2)}
-  .site-nav .menu-btn{margin-right:calc(var(--s-2) * -1);padding-inline:var(--s-2);letter-spacing:0}
-  .site-nav .btn-sm{padding-inline:var(--s-3);letter-spacing:.08em}
-}
+.menu-icon{display:inline-block;vertical-align:-.1em;margin-right:.5em}
+.menu-cta{display:none}
+/* 手機：導覽列只留名稱與選單，「我要入厝」收進選單最下方 */
 @media(max-width:760px){
-  .menu-btn{display:inline-block;margin-left:auto;margin-right:calc(var(--s-3) - var(--s-5))}
+  .menu-btn{display:inline-block;margin-left:auto;margin-right:calc(var(--s-3) * -1);letter-spacing:0}
+  .site-nav .btn-sm{display:none}
   .nav ul{display:none}
   .nav ul.open{display:grid;position:absolute;left:0;right:0;top:100%;gap:0;background:var(--c-bg);padding:var(--s-3) var(--gutter) var(--s-5);border-bottom:1px solid var(--c-line)}
   .nav ul.open a{display:block;padding:var(--s-3) 0;min-height:44px}
+  .menu-cta{display:block;margin-top:var(--s-4)}
+  .nav ul.open .menu-cta a{text-align:center}
+  .nav ul.open .menu-cta a:hover{color:#fff;box-shadow:none}
 }
 
 /* Hero */
