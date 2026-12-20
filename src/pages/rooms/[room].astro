@@ -46,7 +46,7 @@ const current = periods.find((p) => p.work)?.id;
           </ul>
         </nav>
         <div class="stack">
-          {!room.vacant && <Visiting />}
+          {!room.vacant && current && <Visiting />}
           {room.vacant && !current
             ? <p class="empty">這間房還沒有作品。</p>
             : preparing

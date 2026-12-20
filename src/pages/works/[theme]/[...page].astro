@@ -49,7 +49,7 @@ const href = (i: number) => (i === 0 ? base : `${base}/${i + 1}`);
           </ul>
         </nav>}
         <div class="stack">
-          <Visiting />
+          {list.length > 0 && <Visiting />}
           {list.length === 0
             ? <p class="empty">{worksOfTheme(theme.id).length === 0 ? '作品將於公開日後陸續上架。' : '這個房號區間目前沒有作品。'}</p>
             : <div class="works">{list.map((w) => <WorkCard work={w} room={roomOf(w.room)} />)}</div>}

@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Visiting from '../../components/Visiting.astro';
 import { themes, bannerOf, statusLabel, themeNoLabel, fmtRange, worksOfTheme, isPublic } from '../../lib/data';
 const list = [...themes].reverse();
 ---
@@ -30,7 +29,6 @@ const list = [...themes].reverse();
             );
           })}
         </div>
-        <Visiting />
       </div>
     </section>
   </main>
