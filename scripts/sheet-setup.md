@@ -65,6 +65,13 @@ repo 的「Settings → Secrets and variables → Actions → New repository sec
 
 給管理員看的操作說明是 [docs/sheet-user-guide.md](../docs/sheet-user-guide.md)，欄位的技術限制見 [管理員更新手冊](../docs/admin-guide.md)。欄位名稱（第一列）與分頁名稱不要改。
 
+### 編輯時間自動更新
+
+三個資料分頁最後面的「編輯時間」欄只給管理員看，不會發布到網站。要讓它在資料修改時自動填成當天日期：在 Apps Script 左側「檔案」按 ＋ → 指令碼，命名 `sheet-edit-time`，貼上 [`sheet-edit-time.gs`](sheet-edit-time.gs) 整份並儲存。存檔即生效，不用執行、授權或重新部署。
+
+- 手動打字、貼上、下拉選單都會更新該列的日期；整列清空時日期一起清掉。
+- 只改「編輯時間」那一欄不會被覆蓋，可以手動指定日期（`Ctrl + ;` 是今天）。
+
 ### 主題主視覺
 
 「主視覺網址」欄填 Drive 圖片檔的分享連結，或 `src/assets/banners/` 裡現有的檔名；留空則用 `voting.webp`。填連結的話，發布時會下載存成 `theme-<編號>.<副檔名>`（下載寫在 `sync-sheet.mjs`）。連結沒變就不重新下載，判斷依據是 `src/data/banner-sources.json`（自動產生，不要手動改；刪掉會讓下次發布全部重抓）。
