@@ -12,17 +12,20 @@
 <link rel="stylesheet" href="../src/styles/tokens.css">
 <style>
   *{margin:0}
-  body{width:1920px;height:960px;overflow:hidden;position:relative;background:url(voting-bg.webp) center 55%/cover}
+  body{width:1920px;height:960px;overflow:hidden;position:relative;background:#a6cbc1}
+  /* 房間截圖微模糊，只當質感，不和寶石搶細節（inset 負值避免模糊後邊緣透光） */
+  body::before{content:"";position:absolute;inset:-20px;background:url(voting-bg.webp) center 55%/cover;filter:blur(3px)}
   /* 單色濛版：原本薄荷白底色的加深版 */
-  body::before{content:"";position:absolute;inset:0;background:#a6cbc1;opacity:.82}
-  svg{position:relative;display:block;font-family:var(--f-sans);text-anchor:middle}
+  body::after{content:"";position:absolute;inset:0;background:#a6cbc1;opacity:.82}
+  svg{position:relative;z-index:1;display:block;font-family:var(--f-sans);text-anchor:middle}
   .gem{stroke:#fff;stroke-width:13}
   .q{font-weight:500}
-  .title{font-size:62px;font-weight:700;letter-spacing:.56em;fill:var(--c-ink)}
 </style>
 </head>
 <body>
 <svg width="1920" height="960" viewBox="0 0 1920 960">
+  <!-- 不放文字（自動翻譯翻不到圖裡的字），主題名稱由頁面上的 HTML 顯示；整組下移到畫面垂直置中 -->
+  <g transform="translate(0 68)">
   <path d="M960 248l14 14-14 14-14-14z" fill="var(--c-coral)"/>
   <path class="gem" d="M720 323.5L826.5 430 720 536.5 613.5 430z" fill="var(--c-aqua)"/>
   <path class="gem" d="M1200 323.5L1306.5 430 1200 536.5 1093.5 430z" fill="#17766a"/>
@@ -30,7 +33,7 @@
   <text class="q" x="720" y="462" font-size="90" fill="var(--c-ink)">?</text>
   <text class="q" x="960" y="476" font-size="130" fill="var(--c-bg)">?</text>
   <text class="q" x="1200" y="462" font-size="90" fill="#fff">?</text>
-  <text class="title" x="977" y="674">主題票選中</text>
+  </g>
 </svg>
 </body>
 </html>
