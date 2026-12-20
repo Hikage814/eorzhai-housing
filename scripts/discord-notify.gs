@@ -84,23 +84,33 @@ function onFormSubmit(e) {
   // 填表內容一律跳脫，避免用 [文字](網址) 偽裝連結
   // 格式正確的網址保留原樣才能點擊；含空白或括號等字元的一律當一般文字
   const isUrl = /^https?:\/\/[^\s\[\]()<>]+$/i.test(channel);
+  const name = clip(esc(get(Q.name)) || '（未填名稱）', 200);
+  const date = fmtDate(get(Q.date));
+  const time = esc(get(Q.time)) || '—';
+  const rooms = esc(get(Q.rooms));
+  const note = get(Q.note);
+
+  // 主要資訊集中在內文，一眼看完「誰、哪天、幾點」
+  const lines = [
+    `## 🗓️ ${clip(date, 100)}`, // 不用 📅：Discord 的圖案上印著「JUL 17」，容易和預約日期混淆
+    `## 🕘 ${clip(time, 100)}`,
+    rooms ? `🏠 **參觀房間**　${clip(rooms, 500)}` : '',
+    isUrl ? `📺 **直播頻道**　[前往觀看](${channel})` : (channel ? `📺 **直播頻道**　${clip(esc(channel), 500)}` : ''),
+  ].filter(Boolean);
+  if (note) lines.push('', '>>> ' + clip(esc(note), 1000));
+
   const embed = {
-    title: `🎥 ${clip(esc(get(Q.name)) || '（未填名稱）', 200)} 預約參觀`,
-    color: 0x5865f2,
-    fields: [
-      { name: '📅 日期', value: clip(esc(get(Q.date)) || '—', 1000), inline: true },
-      { name: '🕗 時段', value: clip(esc(get(Q.time)) || '—', 1000), inline: true },
-      { name: '🏠 房間', value: clip(esc(get(Q.rooms)) || '—', 1000) },
-      { name: '📺 頻道', value: clip((isUrl ? channel : esc(channel)) || '—', 1000) },
-    ],
+    author: { name: '實況參觀預約' },
+    title: `🎥 ${name}`,
+    description: lines.join('\n'),
+    color: 0x4fc2b0, // 網站主色：以太綠
+    footer: { text: '艾歐宅亞 Eorzhai Housing Project' },
     timestamp: new Date().toISOString(),
   };
   if (isUrl) embed.url = channel; // 網址格式不對會讓 Discord 拒收，所以先檢查
-  const note = get(Q.note);
-  if (note) embed.fields.push({ name: '📝 備註', value: clip(esc(note), 1000) });
 
   const payload = {
-    content: ['📢 有實況主預約參觀！', ROLE_ID ? `<@&${ROLE_ID}>` : ''].join(' ').trim(),
+    content: ['📢 有實況主預約參觀，歡迎來看直播！', ROLE_ID ? `<@&${ROLE_ID}>` : ''].join(' ').trim(),
     embeds: [embed],
     // 只允許 @ 住戶身分組；填表者在欄位裡寫 @everyone 也不會真的通知所有人
     allowed_mentions: { parse: [], roles: ROLE_ID ? [ROLE_ID] : [] },
@@ -124,6 +134,14 @@ function onFormSubmit(e) {
 // 跳脫方括號（與反斜線），[文字](網址) 就不會變成偽裝連結；其他字元不動，避免弄壞內文裡的網址
 function esc(s) {
   return s.replace(/[\\\[\]]/g, '\\$&');
+}
+
+// 「2026/12/20」→「2026/12/20（日）」；格式不符就原樣顯示
+function fmtDate(s) {
+  const m = s.match(/^(\d{4})[\/\-年](\d{1,2})[\/\-月](\d{1,2})/);
+  if (!m) return esc(s) || '—';
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return `${m[1]}/${+m[2]}/${+m[3]}（${'日一二三四五六'[d.getDay()]}）`;
 }
 
 function clip(s, n) {
