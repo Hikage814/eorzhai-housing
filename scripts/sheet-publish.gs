@@ -11,12 +11,13 @@ const REPO = 'Hikage814/eorzhai-housing';
 const WORKFLOW = 'publish.yml';
 const API = 'https://api.github.com/repos/' + REPO + '/actions/workflows/' + WORKFLOW;
 const DEFAULT_BANNER = 'voting.webp'; // src/assets/banners/ 裡的檔案
-const ROOM_COUNT = 50; // 要和 src/data/site.json 的 roomCount 一致
+const ROOM_COUNT = 512; // 要和 src/data/site.json 的 roomCount 一致
+const DRIVE_FILE = /^https:\/\/drive\.google\.com\/(file\/d\/|open\?id=)[\w-]{20,}/; // Drive 圖片檔的分享連結
 
 // 分頁與欄位。欄位順序要和 scripts/export-sheet.mjs 一致
 const TABS = {
   主題: ['編號', '名稱', '期數', '主視覺網址', '一句話介紹', '籌備開始', '製作開始', '公開開始', '公開結束', '狀態', '房號上限'],
-  房間: ['房號', '房間主圖網址'],
+  房間: ['房號', '房間主圖網址', '目前房主'], // 目前房主留空＝空房；名字不會發布
   作品: ['主題編號', '房號', '貼文網址', '作品名'],
 };
 const STATUS = { 招募中: 'recruit', 製作中: 'make', 公開中: 'open', 已結束: 'past' };
@@ -60,7 +61,7 @@ function publish() {
       return ui.alert('資料有問題，沒有發布', result.errors.slice(0, 15).join('\n'), ui.ButtonSet.OK);
     }
     const d = result.data;
-    const summary = '主題 ' + d.themes.length + '、房間 ' + d.rooms.length + '、作品 ' + d.works.length;
+    const summary = '主題 ' + d.themes.length + '、房間 ' + d.rooms.length + '（空房 ' + d.rooms.filter(function (r) { return r.vacant; }).length + '）、作品 ' + d.works.length;
     if (ui.alert('發布到網站？', summary, ui.ButtonSet.OK_CANCEL) !== ui.Button.OK) return;
 
     saveSnapshot(JSON.stringify(d));
@@ -168,7 +169,7 @@ function collect() {
     themeMax[id] = r['房號上限'];
     check(r['名稱'] !== '', r.at, '缺少名稱');
     const banner = String(r['主視覺網址']) || DEFAULT_BANNER; // 沒填就用預設圖
-    check(/^[\w-]+\.(webp|png|jpe?g)$/i.test(banner) || /^https:\/\/drive\.google\.com\/(file\/d\/|open\?id=)[\w-]{20,}/.test(banner),
+    check(/^[\w-]+\.(webp|png|jpe?g)$/i.test(banner) || DRIVE_FILE.test(banner),
       r.at, '主視覺請貼 Drive 圖片檔的連結（不是資料夾連結），或填現有檔名');
     check(r['期數'] === '' || isInt(r['期數']), r.at, '期數須為正整數或留空');
     check(r['房號上限'] === '' || isInt(r['房號上限'], ROOM_COUNT), r.at, '房號上限須為 1 至 ' + ROOM_COUNT + ' 或留空');
@@ -193,8 +194,12 @@ function collect() {
     check(isInt(room, ROOM_COUNT), r.at, '房號須為 1 至 ' + ROOM_COUNT + ' 的整數');
     check(!roomSet[room], r.at, '房號重複');
     roomSet[room] = true;
-    const banner = r['房間主圖網址'];
-    check(banner === '' || isHttps(banner), r.at, '房間主圖須為 https:// 網址');
+    const banner = String(r['房間主圖網址']);
+    const isDrive = /^https:\/\/(drive|docs)\.google\.com\//.test(banner);
+    check(banner === '' || (isDrive ? DRIVE_FILE.test(banner) : isHttps(banner)),
+      r.at, '房間主圖請貼 Drive 圖片檔的連結（不是資料夾連結），或 https:// 圖片網址');
+    // 只送出是不是空房，不送房主名字；空房不送主圖
+    if (r['目前房主'] === '') return { room: room, vacant: true };
     return banner === '' ? { room: room } : { room: room, banner: banner };
   });
 

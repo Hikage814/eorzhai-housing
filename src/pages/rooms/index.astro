@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { rooms, roomLabel, roomGroups } from '../../lib/data';
+import { roomLabel, roomSlots } from '../../lib/data';
+const groups = roomSlots();
+const has = (state: string) => groups.some((g) => g.list.some((r) => r.state === state));
 ---
 <Base title="房間｜艾歐宅亞" description="艾歐宅亞的房號列表。">
   <main id="main" tabindex="-1">
@@ -10,12 +12,25 @@ import { rooms, roomLabel, roomGroups } from '../../lib/data';
     </div>
     <section class="section alt" style="padding-block:var(--s-8)">
       <div class="container">
-        {rooms.length === 0 && <p class="empty">房間資料整理中。</p>}
-        {roomGroups(rooms).map(({ range, list }) => (
+        {groups.length === 0 && <p class="empty">房間資料整理中。</p>}
+        {(has('past') || has('empty')) && (
+          <ul class="room-legend" aria-label="圖例">
+            {has('lived') && <li><i class="room-cell" aria-hidden="true"></i>入住中</li>}
+            {has('past') && <li><i class="room-cell is-past" aria-hidden="true"></i>空房，有歷期作品</li>}
+            {has('empty') && <li><i class="room-cell is-empty" aria-hidden="true"></i>空房</li>}
+          </ul>
+        )}
+        {groups.map(({ range, list }) => (
           <div class="room-range">
             <h2 class="range-title">{range}</h2>
             <ul class="room-grid">
-              {list.map((r) => <li><a href={`/rooms/${r.room}`}><b>{roomLabel(r.room)}</b></a></li>)}
+              {list.map(({ room, state }) => (
+                <li>
+                  {state === 'empty'
+                    ? <span class="room-cell is-empty">{room}<em class="sr-only"> 號室，空房</em></span>
+                    : <a class:list={['room-cell', state === 'past' && 'is-past']} href={`/rooms/${room}`} aria-label={`${roomLabel(room)}${state === 'past' ? '，空房，有歷期作品' : ''}`}>{room}</a>}
+                </li>
+              ))}
             </ul>
           </div>
         ))}

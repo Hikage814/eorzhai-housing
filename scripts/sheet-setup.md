@@ -60,7 +60,7 @@ repo 的「Settings → Secrets and variables → Actions → New repository sec
 | 分頁 | 填法 |
 |---|---|
 | 主題 | 一期一列，新主題加在最下面，不要重新排序（首頁依列的順序挑當前主題）。狀態用下拉選單；日期填 `YYYY-MM-DD` |
-| 房間 | 一房一列。主圖網址選填。房客搬走只清掉主圖，房號保留 |
+| 房間 | 一房一列。主圖網址選填。「目前房主」留空代表空房，名字不會發布；有作品的房號要保留 |
 | 作品 | 一件一列：主題編號、房號、貼文網址、作品名（選填） |
 
 給管理員看的操作說明是 [docs/sheet-user-guide.md](../docs/sheet-user-guide.md)，欄位的技術限制見 [管理員更新手冊](../docs/admin-guide.md)。欄位名稱（第一列）與分頁名稱不要改。
@@ -76,7 +76,9 @@ repo 的「Settings → Secrets and variables → Actions → New repository sec
 
 「主視覺網址」欄填 Drive 圖片檔的分享連結，或 `src/assets/banners/` 裡現有的檔名；留空則用 `voting.webp`。填連結的話，發布時會下載存成 `theme-<編號>.<副檔名>`（下載寫在 `sync-sheet.mjs`）。連結沒變就不重新下載，判斷依據是 `src/data/banner-sources.json`（自動產生，不要手動改；刪掉會讓下次發布全部重抓）。
 
-放圖片的 Drive 資料夾要讓「知道連結的人」能檢視。**這個資料夾要和試算表分開放**，否則試算表會繼承它的開放權限。連結不要寫進 repo。
+「房間主圖網址」欄也可以填 Drive 連結，但不會下載，網頁直接讀取 Drive 上的圖片；連結會寫進公開的 `rooms.json`。
+
+放圖片的 Drive 資料夾要讓「知道連結的人」能檢視。**這個資料夾要和試算表分開放**，否則試算表會繼承它的開放權限。資料夾和主視覺的連結不要寫進 repo。
 
 ## 維護
 
@@ -86,7 +88,7 @@ repo 的「Settings → Secrets and variables → Actions → New repository sec
 | token 到期或管理員退出 | 在 GitHub 撤銷舊 token、建新的，更新指令碼屬性 |
 | 新增管理員 | 在試算表「共用」加為編輯者。編輯者看得到 token，只加信任的人，不要開「知道連結的人可編輯」 |
 | 調整房號上限 `roomCount` | `site.json` 與 `sheet-publish.gs` 的 `ROOM_COUNT` 一起改 |
-| 試算表遺失 | 先從 Drive 垃圾桶還原；無法還原就照第一次設定重做，第 2 步會用 git 裡的資料重建 |
+| 試算表遺失 | 先從 Drive 垃圾桶還原；無法還原就照第一次設定重做，第 2 步會用 git 裡的資料重建。房主名字不在 git 裡，匯出時會填「待補」，要自己改回來 |
 
 ## 疑難排解
 

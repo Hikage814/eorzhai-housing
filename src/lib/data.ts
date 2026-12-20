@@ -4,7 +4,7 @@ import worksRaw from '../data/works.json';
 import themesRaw from '../data/themes.json';
 
 export type Platform = 'threads' | 'x' | 'other';
-export interface Room { room: number; banner?: string }
+export interface Room { room: number; banner?: string; vacant?: boolean }
 export interface Theme { id: number; name: string; banner: string; description?: string; make_start: string; public_start: string; public_end: string; status: 'past' | 'recruit' | 'make' | 'open'; no?: number; recruit_start?: string; room_max?: number | '' }
 export interface Work { theme: number; room: number; post: string; title?: string; platform: Platform }
 
@@ -28,6 +28,7 @@ const roomSet = new Set<number>();
 for (const r of rooms) {
   if (!Number.isInteger(r.room) || r.room < 1 || r.room > site.roomCount) fail(`房號須為 1 至 ${site.roomCount} 的整數：${JSON.stringify(r.room)}`);
   if (roomSet.has(r.room)) fail(`房號重複：${r.room}`);
+  if (r.vacant !== undefined && typeof r.vacant !== 'boolean') fail(`房號 ${r.room} 的 vacant 須為 true／false`);
   roomSet.add(r.room);
 }
 const themeSet = new Set<number>();
@@ -53,24 +54,34 @@ const works: Work[] = (worksRaw as Omit<Work, 'platform'>[]).map((w) => {
 }).sort((a, b) => a.room - b.room);
 
 export { site, rooms, themes, works, perPage };
-// 房間主圖（選填）：外部圖床網址；開頭為 / 的站內路徑僅供示範資料使用
+// 房間主圖（選填）：Drive 圖片的分享連結或外部圖床網址，不存進專案；開頭為 / 的站內路徑僅供示範資料使用
 for (const r of rooms) {
   if (r.banner && !/^(https:\/\/|\/(?!\/))/.test(r.banner)) fail(`房號 ${r.room} 的 banner 須為 https 網址：${r.banner}`);
 }
+// Drive 分享連結打開的是預覽網頁，換成 Google 直接供圖的網址（寬 1920、壓縮成 JPG）。
+// 空房不顯示主圖，避免留著前任房主的圖
+export const roomBannerOf = (r: Room) => {
+  if (r.vacant || !r.banner) return undefined;
+  const id = r.banner.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{20,})/)?.[1];
+  return id ? `https://lh3.googleusercontent.com/d/${id}=w1920-rj-l80` : r.banner;
+};
 export const roomLabel = (id: number) => `${id} 號室`;
 export const roomOf = (id: number) => rooms.find((r) => r.room === id)!;
 
-// 房號依固定區間分組（1–15、16–30…），沒有項目的區間不列出；標題取該組實際的首尾房號
-export const roomGroups = <T extends { room: number }>(items: T[]) => {
-  const buckets = new Map<number, T[]>();
-  for (const r of [...items].sort((a, b) => a.room - b.room)) {
-    const i = Math.floor((r.room - 1) / perPage);
-    buckets.set(i, [...(buckets.get(i) ?? []), r]);
-  }
-  return [...buckets.values()].map((list) => {
-    const from = list[0].room;
-    const to = list[list.length - 1].room;
-    return { list, range: from === to ? `${from} 號室` : `${from}–${to} 號室` };
+// 房間列表：固定每 15 間一組，對應遊戲內的一頁，不足的房號也補滿（不超過 roomCount）。
+// 只列到最後一間「有人入住或有公開作品」的房間所在的那組
+// lived：入住中；past：空房，有公開過的作品；empty：空房，沒有作品或從未入住
+export const roomSlots = () => {
+  const stateOf = (n: number) => {
+    const r = rooms.find((x) => x.room === n);
+    if (r && !r.vacant) return 'lived' as const;
+    return worksOfRoom(n).some((w) => isPublic(themeOf(w.theme))) ? 'past' as const : 'empty' as const;
+  };
+  const last = Math.max(0, ...rooms.filter((r) => stateOf(r.room) !== 'empty').map((r) => r.room));
+  return Array.from({ length: Math.ceil(last / perPage) }, (_, i) => {
+    const from = i * perPage + 1;
+    const to = Math.min(from + perPage - 1, site.roomCount);
+    return { range: `${from}–${to} 號室`, list: Array.from({ length: to - from + 1 }, (_, k) => ({ room: from + k, state: stateOf(from + k) })) };
   });
 };
 export const themeOf = (id: number) => themes.find((t) => t.id === id)!;

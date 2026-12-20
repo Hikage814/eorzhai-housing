@@ -3,12 +3,12 @@ import Base from '../../layouts/Base.astro';
 import Visiting from '../../components/Visiting.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import EmbedScript from '../../components/EmbedScript.astro';
-import { rooms, worksOfRoom, themes, roomLabel, isPublic } from '../../lib/data';
+import { rooms, worksOfRoom, themes, roomLabel, roomBannerOf, isPublic } from '../../lib/data';
 
 export const getStaticPaths = () => rooms.map((r) => ({ params: { room: String(r.room) }, props: { room: r } }));
 const { room } = Astro.props;
 const mine = worksOfRoom(room.room);
-const banner = room.banner;
+const banner = roomBannerOf(room);
 // 期數選單：新的在上面；預設選這間房有投稿的最新一期。未公開的期數不帶出作品
 const periods = [...themes].reverse().map((t) => ({
   id: t.id,
@@ -28,6 +28,7 @@ const current = periods.find((p) => p.work)?.id;
       <div class="container page-head">
         <p class="small"><a class="tap" href="/rooms">← 全部房間</a></p>
         <header class="sec-head" style="margin-top:var(--s-4)"><p class="en">ROOM</p><h1 class="h2">{roomLabel(room.room)}</h1></header>
+        {room.vacant && <p><span class="badge badge-end">目前空房</span></p>}
       </div>
     </div>
     <section class="section alt" style="padding-block:var(--s-8)">
@@ -45,10 +46,13 @@ const current = periods.find((p) => p.work)?.id;
           </ul>
         </nav>
         <div class="stack">
-          <Visiting />
-          {preparing
+          {!room.vacant && <Visiting />}
+          {room.vacant && !current
+            ? <p class="empty">這間房還沒有作品。</p>
+            : preparing
             ? <div class="preparing"><p class="h3">準備中</p><p class="small muted">作品將於公開日後陸續上架。</p></div>
             : !current && <p class="empty">作品將於公開日後陸續上架。</p>}
+          {current && <p class="small muted">歷期作品可能來自不同房主。</p>}
           <div class="works">
             {periods.map((p) => p.work && (
               <div data-panel={p.id} hidden={p.id !== current}>

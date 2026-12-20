@@ -169,10 +169,18 @@ a.theme-namecard:hover{color:var(--c-ink);box-shadow:inset 0 0 0 2px var(--c-cor
 .range-title{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-4);font-size:var(--fs-small);font-weight:var(--w-medium);letter-spacing:.2em;color:var(--c-ink-2)}
 .range-title::before{content:"";width:10px;aspect-ratio:1;background:var(--c-coral);clip-path:var(--diamond)}
 .range-title::after{content:"";flex:1;height:1px;background:var(--c-line)}
-.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s-3);list-style:none;padding:0}
-.room-grid a{display:flex;align-items:baseline;gap:var(--s-3);padding:var(--s-3) var(--s-4);background:var(--c-surface);text-decoration:none;color:var(--c-ink);min-height:44px}
-.room-grid a:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
-.room-grid b{font-size:20px;font-weight:var(--w-black);letter-spacing:.06em}
+/* 15 間一組，對應遊戲內的一頁；欄數用 15 的因數，每組都能排滿 */
+.room-grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:var(--s-2);list-style:none;padding:0}
+/* 入住中：深青實心；空房有作品：白底深青框；空房：淡框細字，不可點 */
+.room-cell{display:grid;place-items:center;min-height:48px;background:var(--c-ink);text-decoration:none;color:#fff;font-size:18px;font-weight:var(--w-black);font-variant-numeric:tabular-nums}
+.room-cell.is-past{background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-ink);color:var(--c-ink)}
+.room-cell.is-empty{background:none;box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-ink-2);font-weight:var(--w-light)}
+.room-grid a:hover{box-shadow:inset 0 0 0 3px var(--c-coral);color:#fff}
+.room-grid a.is-past:hover{color:var(--c-ink)}
+.room-legend{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin-bottom:var(--s-6);padding:0;list-style:none;font-size:var(--fs-small);color:var(--c-ink-2)}
+.room-legend li{display:flex;align-items:center;gap:var(--s-2)}
+.room-legend .room-cell{width:24px;min-height:20px}
+@media(max-width:900px){.room-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .meta-line{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5);align-items:center}
 .empty{padding:var(--s-8) 0;text-align:center;color:var(--c-ink-2)}
 .preparing{display:grid;place-content:center;justify-items:center;gap:var(--s-3);min-height:360px;padding:var(--s-6);background:var(--c-surface);border:1px solid var(--c-line);text-align:center}

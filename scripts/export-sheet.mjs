@@ -9,7 +9,8 @@ const STATUS = { recruit: '招募中', make: '製作中', open: '公開中', pas
 const tabs = {
   主題: (await read('themes.json')).map((t) => [t.id, t.name, t.no, t.banner, t.description,
     t.recruit_start, t.make_start, t.public_start, t.public_end, STATUS[t.status], t.room_max]),
-  房間: (await read('rooms.json')).map((r) => [r.room, r.banner]),
+  // 網站資料沒有房主名字：入住中的填「待補」（留空會被當成空房），貼進試算表後再改成實際名字
+  房間: (await read('rooms.json')).map((r) => [r.room, r.banner, r.vacant ? '' : '待補']),
   作品: (await read('works.json')).map((w) => [w.theme, w.room, w.post, w.title]),
 };
 
