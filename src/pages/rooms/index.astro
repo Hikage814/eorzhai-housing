@@ -4,10 +4,10 @@ import { roomLabel, roomSlots } from '../../lib/data';
 const groups = roomSlots();
 const has = (state: string) => groups.some((g) => g.list.some((r) => r.state === state));
 ---
-<Base title="房間｜艾歐宅亞" description="艾歐宅亞的房號列表。">
+<Base title="房間列表｜艾歐宅亞" description="艾歐宅亞的房號列表。">
   <main id="main" tabindex="-1">
     <div class="container page-head">
-      <header class="sec-head"><p class="en">ROOMS</p><h1 class="h2">房間</h1></header>
+      <header class="sec-head"><p class="en">ROOMS</p><h1 class="h2">房間列表</h1></header>
       <p class="lead">依房號找房間，看歷期的作品。</p>
     </div>
     <section class="section alt" style="padding-block:var(--s-8)">

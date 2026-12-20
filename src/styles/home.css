@@ -2,17 +2,19 @@
 .site-nav{position:sticky;top:0;z-index:var(--z-nav);background:#eaf5f1e8;backdrop-filter:blur(6px)}
 .site-nav .brand{display:flex;align-items:center;gap:var(--s-3);font-weight:var(--w-black);letter-spacing:.3em;color:var(--c-ink);text-decoration:none;white-space:nowrap}
 .site-nav .btn-sm{white-space:nowrap}
-@media(min-width:761px){.site-nav .nav ul a{display:inline-block;padding-block:2px}}
+@media(min-width:1001px){.site-nav .nav ul a{display:inline-block;padding-block:2px}}
 .menu-btn{display:none;font:inherit;font-size:var(--fs-small);font-weight:var(--w-medium);letter-spacing:.12em;background:none;border:0;color:var(--c-ink);min-height:44px;padding:0 var(--s-3);white-space:nowrap;cursor:pointer}
 .menu-icon{display:inline-block;vertical-align:-.1em;margin-right:.5em}
 .menu-cta{display:none}
-/* 手機：導覽列只留名稱與選單，「我要入厝」收進選單最下方 */
-@media(max-width:760px){
+/* 手機與平板（八個項目排不進一行的寬度）：導覽列只留名稱與選單，「我要入厝」收進選單最下方 */
+@media(max-width:1000px){
   .menu-btn{display:inline-block;margin-left:auto;margin-right:calc(var(--s-3) * -1);letter-spacing:0}
   .site-nav .btn-sm{display:none}
   .nav ul{display:none}
   .nav ul.open{display:grid;position:absolute;left:0;right:0;top:100%;gap:0;background:var(--c-bg);padding:var(--s-3) var(--gutter) var(--s-5);border-bottom:1px solid var(--c-line)}
   .nav ul.open a{display:block;padding:var(--s-3) 0;min-height:44px}
+  /* 「參加流程」與選單裡的「我要入厝」連到同一處，收合時只留按鈕 */
+  .nav .wide-only{display:none}
   .menu-cta{display:block;margin-top:var(--s-4)}
   .nav ul.open .menu-cta a{text-align:center}
   .nav ul.open .menu-cta a:hover{color:#fff;box-shadow:none}

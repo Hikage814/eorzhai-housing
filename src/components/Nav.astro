@@ -5,7 +5,8 @@ const links = [
   ['參加流程', '/#join'],
   ['FAQ', '/#faq'],
   ['當前主題', '/#theme'],
-  ['作品', '/works'],
+  ['歷期作品', '/works'],
+  ['房間列表', '/rooms'],
   ['參觀與直播', '/visit'],
   ['規範', '/rules'],
 ];
@@ -19,7 +20,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(`${h
     <!-- 按鈕排在清單前面，展開選單後按 Tab 才會走進項目 -->
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list"><svg class="menu-icon" viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2" /></svg>選單</button>
     <ul id="nav-list">
-      {links.map(([label, href]) => <li><a href={href} aria-current={current(href)}>{label}</a></li>)}
+      {links.map(([label, href]) => <li class={href === '/#join' ? 'wide-only' : undefined}><a href={href} aria-current={current(href)}>{label}</a></li>)}
       <li class="menu-cta"><a class="btn btn-primary" href="/#join">我要入厝</a></li>
     </ul>
     <!-- 電腦版固定在右側；手機版改用選單裡的那一顆 -->
