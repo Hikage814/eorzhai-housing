@@ -7,6 +7,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import ToTop from '../components/ToTop.astro';
 import site from '../data/site.json';
+import { demo } from '../lib/data';
 
 interface Props { title?: string; description?: string }
 const {
@@ -39,6 +40,8 @@ const ogImage = new URL('/ogp.jpg', Astro.site).href;
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {demo && <meta name="robots" content="noindex" />}
+    {demo && <style is:inline>.demo-flag{position:fixed;left:12px;bottom:12px;z-index:9999;padding:4px 10px;background:#c0392b;color:#fff;font-size:13px;font-weight:700;border-radius:4px;pointer-events:none}</style>}
   </head>
   <body>
     <a class="skip" href="#main">跳到主要內容</a>
@@ -46,7 +49,8 @@ const ogImage = new URL('/ogp.jpg', Astro.site).href;
     <slot />
     <Footer />
     <ToTop />
-    <!-- 流量統計（GoatCounter，不使用 cookie）；本機預覽不會計入 -->
-    <script is:inline data-goatcounter="https://eorzhai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    {demo && <div class="demo-flag" role="status">示範資料</div>}
+    <!-- 流量統計（GoatCounter，不使用 cookie）；本機預覽與示範資料不會計入 -->
+    {!demo && <script is:inline data-goatcounter="https://eorzhai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>}
   </body>
 </html>

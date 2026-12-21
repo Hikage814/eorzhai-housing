@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "示範主題・製作中",
+    "no": 3,
+    "banner": "voting.webp",
+    "make_start": "2027-05-01",
+    "public_start": "2027-06-01",
+    "public_end": "2027-07-31",
+    "status": "make",
+    "room_max": ""
+  },
+  {
+    "id": 2,
+    "name": "示範主題・公開中",
+    "no": 2,
+    "banner": "voting.webp",
+    "description": "示範資料，不是正式主題。",
+    "make_start": "2027-03-01",
+    "public_start": "2027-04-01",
+    "public_end": "2027-05-31",
+    "status": "open",
+    "room_max": 20
+  },
+  {
+    "id": 3,
+    "name": "示範主題・已結束",
+    "no": 1,
+    "banner": "voting.webp",
+    "recruit_start": "2026-12-16",
+    "make_start": "2027-01-15",
+    "public_start": "2027-02-15",
+    "public_end": "2027-03-31",
+    "status": "past",
+    "room_max": 30
+  }
+]

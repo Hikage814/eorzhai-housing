@@ -21,13 +21,29 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 ## 資料放哪裡（`src/data/`）
 
-| 檔案 | 內容 |
-|---|---|
-| `site.json` | 地址、Discord、表單網址、版權字串、房號區間大小與房號總數 |
-| `themes.json` | 各期主題 |
-| `rooms.json` | 房號、房間主圖與是否為空房 |
-| `works.json` | 作品：某房間在某一期的貼文網址 |
-| `rules-log.json` | 規範的編修紀錄 |
+| 檔案 | 內容 | 怎麼改 |
+|---|---|---|
+| `site.json` | 地址、Discord、表單網址、版權字串、房號區間大小與房號總數 | 手動 |
+| `themes.json` | 各期主題 | **只從試算表發布** |
+| `rooms.json` | 房號、房間主圖與是否為空房 | **只從試算表發布** |
+| `works.json` | 作品：某房間在某一期的貼文網址 | **只從試算表發布** |
+| `banner-sources.json` | 主題主視覺連結的雜湊值，用來判斷要不要重新下載 | 發布時自動產生，不要改 |
+| `rules-log.json` | 規範的編修紀錄 | 手動 |
+| `demo/` | 示範用的假資料（見下方「示範資料」） | 手動 |
+
+標「只從試算表發布」的檔案，每次發布都會整份覆寫，手動改的內容會消失，`src/assets/banners/` 裡的主題主視覺也一樣。要改請改試算表再發布。下面各節的 JSON 範例是讓你看懂欄位，不是要你直接編輯檔案。
+
+### 示範資料
+想看有作品、有多期主題時的畫面（例如給企劃人員預覽），不要把假資料寫進正式的 JSON，改用 `src/data/demo/`：
+
+```powershell
+$env:DEMO = '1'; npm run dev      # 這個終端機視窗之後都用示範資料；關掉視窗或執行 Remove-Item Env:DEMO 就恢復
+```
+
+- 開啟後，`themes`、`rooms`、`works` 會整組換成 `demo/` 裡的三個檔案，不和正式資料混在一起。檢查規則和正式資料一樣，假資料有錯也會建置失敗。
+- 畫面左下角會出現紅色「示範資料」標籤，頁面也會加上 noindex，而且不計入流量統計。
+- 要給別人看，可以在 Vercel 專案的 Environment Variables 把 `DEMO=1` 只設給 **Preview** 環境，再推一個分支上去。正式環境（Production）開了 `DEMO` 會直接建置失敗，不會讓假資料上線。
+- 作品網址用的是 `https://example.com/…`，所以只會顯示連結。想看內嵌效果，可以暫時換成真的貼文網址，但不要 commit 別人的貼文。
 
 ### 更新 `site.json`
 - `visitForm`：實況預約表單網址。貼上表單的填寫網址（`…/viewform`），`/visit` 會顯示網站自己的預約表單，送出的內容寫進這份 Google 表單。
@@ -127,7 +143,7 @@ npm run build      # 建置並檢查資料；資料有誤會在這裡失敗
 
 ## 更新流程
 
-1. 改 JSON 或放入圖片。
+1. 主題、房間、作品改試算表再發布；其他 JSON 或圖片直接改。
 2. `npm run dev` 預覽，確認畫面。
 3. `npm run build` 確認沒有錯誤。
 4. push 到主分支，Vercel 會自動部署。
@@ -148,7 +164,7 @@ src/
 ├─ layouts/     Base（導覽＋頁尾）
 ├─ components/  Nav、Footer、BookingForm、WorkCard、EmbedScript、Visiting、ToTop、DiscordIcon
 ├─ lib/data.ts  讀取並驗證 JSON
-├─ data/        上面四個 JSON
+├─ data/        上面的 JSON，demo/ 是示範資料
 ├─ assets/      會被處理成 WebP 的圖片
 └─ styles/      tokens.css、components.css（設計規範）、home.css（頁面用）
 public/         直接輸出的檔案（robots.txt、網站圖示）

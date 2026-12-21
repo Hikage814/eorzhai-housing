@@ -1,7 +1,18 @@
 import site from '../data/site.json';
-import roomsRaw from '../data/rooms.json';
-import worksRaw from '../data/works.json';
-import themesRaw from '../data/themes.json';
+import realRooms from '../data/rooms.json';
+import realWorks from '../data/works.json';
+import realThemes from '../data/themes.json';
+import demoRooms from '../data/demo/rooms.json';
+import demoWorks from '../data/demo/works.json';
+import demoThemes from '../data/demo/themes.json';
+
+// 示範資料：設定環境變數 DEMO=1 時，整組換成 src/data/demo/ 的假資料（不和正式資料混在一起）。
+// 正式資料檔永遠不放假資料；正式站（Vercel production）開了 DEMO 會直接建置失敗。
+export const demo = process.env.DEMO === '1';
+if (demo && process.env.VERCEL_ENV === 'production') throw new Error('[資料錯誤] 正式站不可以開啟 DEMO');
+const roomsRaw = demo ? demoRooms : realRooms;
+const worksRaw = demo ? demoWorks : realWorks;
+const themesRaw = demo ? demoThemes : realThemes;
 
 export type Platform = 'threads' | 'x' | 'other';
 export interface Room { room: number; banner?: string; vacant?: boolean }
