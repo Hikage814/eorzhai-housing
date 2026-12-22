@@ -1,13 +1,13 @@
 [
   {
     "id": 1,
-    "name": "票選中",
+    "name": "自由發揮",
     "no": 1,
     "banner": "voting.webp",
     "recruit_start": "2026-12-16",
-    "make_start": "",
-    "public_start": "",
-    "public_end": "",
+    "make_start": "2027-01-01",
+    "public_start": "2027-02-01",
+    "public_end": "2027-03-31",
     "status": "recruit",
     "room_max": ""
   }
