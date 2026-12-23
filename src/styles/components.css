@@ -107,7 +107,7 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .faq .a{padding:0 var(--s-8) var(--s-5) 0;max-width:var(--measure);color:var(--c-ink-2)}
 
 /* ---- 時程條（製作 → 公開前一日 20:00 → 公開兩個月） ---- */
-.timeline{display:grid;grid-template-columns:1fr 1.6fr;gap:0;position:relative;margin-top:var(--s-8)}
+.timeline{display:grid;grid-template-columns:var(--cols,1fr 1.6fr);gap:0;position:relative;margin-top:var(--s-8)}
 .tl-seg{position:relative;padding:var(--s-5) var(--s-4) 0 0;border-top:6px solid var(--c-line)}
 .tl-seg.make{border-color:var(--c-coral)}
 .tl-seg.open{border-color:var(--c-aqua)}
@@ -115,8 +115,9 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .tl-seg .h3{margin-bottom:0}
 .tl-pin{position:absolute;top:-13px;width:20px;height:20px;background:var(--c-ink);clip-path:var(--diamond)}
 .tl-pin.reveal{left:calc(100%/2.6*1 - 10px);background:var(--c-ink)}
-.tl-now{outline:0;position:absolute;top:-30px;font-size:var(--fs-caption);font-weight:var(--w-bold);letter-spacing:.1em}
-@media(max-width:760px){.timeline{grid-template-columns:1fr;gap:var(--s-5)}.tl-pin{display:none}}
+/* 今天的位置：只有分線，不放文字 */
+.tl-now{position:absolute;top:-14px;width:3px;height:22px;margin-left:-1.5px;background:var(--c-ink);box-shadow:0 0 0 2px var(--c-bg)}
+@media(max-width:760px){.timeline{grid-template-columns:1fr;gap:var(--s-7)}.tl-pin{display:none}}
 
 /* ---- 主題 banner 卡（作品總覽） ---- */
 .theme-card{display:grid;grid-template-columns:1.4fr 1fr;background:var(--c-surface);text-decoration:none;color:var(--c-ink);transition:box-shadow var(--t)}

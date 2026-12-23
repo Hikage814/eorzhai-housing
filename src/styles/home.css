@@ -21,10 +21,14 @@
 }
 
 /* Hero */
-.hero{position:relative;min-height:calc(100svh - 64px);padding:var(--s-7) var(--gutter) var(--s-8);display:grid;justify-items:center;align-content:center;background:var(--g-glow)}
+.hero{position:relative;min-height:calc(100svh - 80px - var(--now-h));padding:var(--s-6) var(--gutter);display:grid;justify-items:center;align-content:center;background:var(--g-glow)}
 /* 大螢幕：視窗夠高時，菱形與標題一起放大（上限 760px）；一般筆電與手機維持原尺寸。
-   560px 是導覽列、標題以下文字與上下留白所需的高度。 */
-.hero{--trio-h:max(clamp(250px,42vw,470px),min(calc(100svh - 560px),40vw,760px))}
+   575px 是導覽列、標題以下文字、上下留白與當期資訊列所需的高度。 */
+main{--now-h:70px}
+@media(max-width:1000px){main{--now-h:97px}}
+.hero{--trio-h:max(clamp(250px,42vw,470px),min(calc(100svh - 575px),40vw,760px))}
+/* 桌機視窗較矮時縮小主視覺，讓當期資訊列留在首屏 */
+@media(min-width:1001px){.hero{--trio-h:clamp(300px,100svh - 488px,min(40vw,760px))}}
 .trio{position:relative;width:min(calc(var(--trio-h)*2.34),100%);height:var(--trio-h)}
 .trio .dia{position:absolute;display:block;aspect-ratio:1;clip-path:var(--diamond);background:var(--hero-img) var(--p)/var(--z);animation:pop var(--t-slow) var(--ease) both;animation-delay:var(--d)}
 .trio .a{background-image:var(--hero-left);--p:50% 45%;--z:cover;--d:.25s;height:62%;left:2%;top:26%}
@@ -38,9 +42,7 @@
 .hero .lead{max-width:28em;text-align:center;margin-bottom:var(--s-5)}
 /* 每句是一個區塊：優先在句號處換行；句子本身放不下時平均分行 */
 .hero .lead span{display:inline-block;text-wrap:balance}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:var(--s-5)}
-.hero .addr{font-size:var(--fs-small);font-weight:var(--w-medium);text-align:center}
-.hero .addr .bullet{margin:0 .8em}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 @media(max-width:760px){.trio{height:56vw}.hero h1{font-size:var(--fs-display);margin-top:-.4em}}
 
 /* Hero 開場：圖示組合 → 散開露出中央照片 → 兩側照片展開。要求減少動態時不顯示圖示。
@@ -98,6 +100,16 @@
 @media(min-width:1400px){.deco{display:block}}
 @media(prefers-reduced-motion:no-preference){.deco{animation:intro-show var(--t-slow) 3s both}}
 
+/* 當期資訊列：緊接在 Hero 下方 */
+.now-bar{position:relative;z-index:1;background:var(--c-surface);border-block:1px solid var(--c-line)}
+.now-bar .container{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-6);min-height:68px;padding-block:var(--s-3)}
+.now-theme{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-3)}
+.now-theme a{font-size:var(--fs-h3);font-weight:var(--w-bold);letter-spacing:var(--ls-h3);color:var(--c-ink);text-decoration:none}
+.now-theme a:hover{text-decoration:underline}
+.now-bar .addr{font-size:var(--fs-small);font-weight:var(--w-medium)}
+.now-bar .bullet{margin:0 .8em}
+@media(max-width:1000px){.now-bar .container{flex-direction:column;align-items:flex-start;gap:0}}
+
 /* 區塊通用 */
 section[id]{scroll-margin-top:64px}
 .sec-head h2{margin:0}
@@ -123,12 +135,15 @@ a.theme-namecard:hover{color:var(--c-ink);box-shadow:inset 0 0 0 2px var(--c-cor
 .theme-namecard .no{font-size:var(--fs-small);color:var(--c-ink-2);letter-spacing:.2em}
 .theme-namecard .name{font-size:clamp(22px,2.4vw,28px);font-weight:var(--w-black);letter-spacing:var(--ls-h2);line-height:var(--lh-h2)}
 @media(max-width:760px){.theme-namecard{grid-template-columns:1fr;gap:var(--s-4)}}
-.timeline.has-recruit{grid-template-columns:1fr 1fr 1.6fr}
+.timeline.has-recruit{grid-template-columns:var(--cols,1fr 1fr 1.6fr)}
 .tl-seg.recruit{border-color:var(--c-ink)}
 @media(max-width:760px){.timeline.has-recruit{grid-template-columns:1fr}}
 
 /* ACCESS */
 .access{display:grid;justify-items:center;gap:var(--s-6);text-align:center}
+/* 伺服器與門牌同樣大小，比內文大、比標題小 */
+.access .address{padding-inline:clamp(20px,5vw,64px)}
+.access .address dd{font-size:clamp(20px,2.4vw,26px);font-weight:var(--w-bold);line-height:var(--lh-h3)}
 
 /* ACCESS 模糊背景：圖片層 → 深青遮罩 → 內容。上下多留 90px 給視差與模糊邊緣。 */
 .section.has-bg{position:relative;overflow:hidden;isolation:isolate;--ay:0}

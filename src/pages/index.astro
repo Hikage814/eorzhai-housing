@@ -12,6 +12,16 @@ import heroRight from '../assets/hero-right.webp';
 const theme = themes.find((t) => t.status === 'recruit' || t.status === 'make') ?? themes.find((t) => t.status === 'open') ?? null;
 const badge = theme ? statusLabel[theme.status] : null;
 const ThemeCard = theme && isPublic(theme) ? 'a' : 'div';
+// 時程條：日期齊全時，各段長度依實際天數分配（製作期間到公開日為止，公開期間含最後一天）
+const day = (s: string) => Date.parse(`${s.slice(0, 10)}T00:00:00Z`) / 864e5;
+const segs = theme && theme.make_start && theme.public_start && theme.public_end && theme.recruit_start !== ''
+  ? [
+      ...(theme.recruit_start ? [[day(theme.recruit_start), day(theme.make_start)]] : []),
+      [day(theme.make_start), day(theme.public_start)],
+      [day(theme.public_start), day(theme.public_end) + 1],
+    ]
+  : null;
+const cols = segs?.map(([a, b]) => `minmax(130px,${b - a}fr)`).join(' ');
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 // ABOUT 三欄上方的公會活動照片：把檔案放進 src/assets/about/，命名 1、2、3（jpg／png／webp），一張都沒有時整排隱藏，只放了部分時其餘顯示佔位框
 const aboutFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/about/*.{jpg,jpeg,png,webp}', { eager: true });
@@ -45,7 +55,17 @@ const hasPhotos = aboutPhotos.some(Boolean);
         <a class="btn btn-primary" href="#join">我要入厝</a>
         <a class="btn btn-secondary" href="/works">瀏覽作品</a>
       </div>
-      <p class="addr">{site.server} {site.world}<span class="bullet" aria-hidden="true"></span>{site.address}</p>
+    </section>
+
+    <!-- 當期資訊列 -->
+    <section class="now-bar" aria-label="當期資訊">
+      <div class="container">
+        <div class="now-theme">
+          {theme && badge && <span class={`badge ${badge[0]}`}>{badge[1]}</span>}
+          <a class="tap" href="#theme">{theme ? `${theme.no ? `${themeNoLabel(theme.no)}　` : ''}${theme.name}` : '主題籌備中'}</a>
+        </div>
+        <p class="addr">{site.server} {site.world}<span class="bullet" aria-hidden="true"></span>{site.address}</p>
+      </div>
     </section>
 
     <!-- ABOUT -->
@@ -163,9 +183,9 @@ const hasPhotos = aboutPhotos.some(Boolean);
             <p class="small muted theme-note">主題與期間公布後，會更新在這裡。</p>
           </>
         )}
-        <div class={`timeline${theme?.recruit_start !== undefined ? ' has-recruit' : ''}`}>
+        <div class={`timeline${theme?.recruit_start !== undefined ? ' has-recruit' : ''}`} style={cols && `--cols:${cols}`} data-segs={segs && JSON.stringify(segs)}>
           {theme?.recruit_start !== undefined && (
-            <div class="tl-seg recruit"><p class="h3">企劃籌備期</p><p class="small muted">{theme.recruit_start ? `${fmtDate(theme.recruit_start)} 起，` : ''}厝邊招募</p></div>
+            <div class="tl-seg recruit"><p class="h3">企劃籌備期</p><p class="small muted">{theme.recruit_start ? `${fmtDate(theme.recruit_start)} 起，` : ''}<span style="display:inline-block">厝邊招募</span></p></div>
           )}
           <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">{(theme && fmtRange(theme.make_start, theme.public_start)) || '約 1 個月'}，不公開全貌</p></div>
           <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">{(theme && fmtRange(theme.public_start, theme.public_end)) || '製作期間結束後，公開 2 個月'}</p></div>
@@ -189,6 +209,22 @@ const hasPhotos = aboutPhotos.some(Boolean);
 </Base>
 
 <script>
+  // 時程條標出今天（台灣日期）。網站是靜態的，所以在瀏覽器計算；不在期程內就不顯示。
+  const timeline = document.querySelector<HTMLElement>('.timeline[data-segs]');
+  if (timeline) {
+    const today = Math.floor((Date.now() + 8 * 36e5) / 864e5);
+    const segs: number[][] = JSON.parse(timeline.dataset.segs!);
+    const i = segs.findIndex(([a, b]) => today >= a && today < b);
+    if (i >= 0) {
+      const now = document.createElement('span');
+      now.className = 'tl-now';
+      now.setAttribute('role', 'img');
+      now.setAttribute('aria-label', '今天');
+      now.style.left = `${((today - segs[i][0] + 0.5) / (segs[i][1] - segs[i][0])) * 100}%`;
+      timeline.querySelectorAll('.tl-seg')[i].prepend(now);
+    }
+  }
+
   // ACCESS 背景視差：背景比內容捲得慢一點。要求減少動態時不移動。
   const access = document.querySelector<HTMLElement>('#access');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
