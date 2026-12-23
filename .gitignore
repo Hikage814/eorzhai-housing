@@ -6,3 +6,4 @@ handoff/
 .vercel
 .env*
 private/
+promo/
