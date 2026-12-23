@@ -74,7 +74,7 @@ repo 的「Settings → Secrets and variables → Actions → New repository sec
 
 ### 主題主視覺
 
-「主視覺網址」欄填 Drive 圖片檔的分享連結，或 `src/assets/banners/` 裡現有的檔名；留空則用 `voting.webp`。填連結的話，發布時會下載存成 `theme-<編號>.<副檔名>`（下載寫在 `sync-sheet.mjs`）。連結沒變就不重新下載，判斷依據是 `src/data/banner-sources.json`（自動產生，不要手動改；刪掉會讓下次發布全部重抓）。
+「主視覺網址」欄填 Drive 圖片檔的分享連結，或 `src/assets/banners/` 裡現有的檔名；留空則用 `voting.webp`。填連結的話，發布時會下載、置中裁切成 1920×960，存成 `theme-<編號>.webp`（寫在 `sync-sheet.mjs`）；圖片小於 1920×960，或要裁掉超過四分之一時，發布會失敗。連結沒變就不重新下載，判斷依據是 `src/data/banner-sources.json`（自動產生，不要手動改；刪掉會讓下次發布全部重抓）。
 
 「房間主圖網址」欄也可以填 Drive 連結，但不會下載，網頁直接讀取 Drive 上的圖片；連結會寫進公開的 `rooms.json`。
 

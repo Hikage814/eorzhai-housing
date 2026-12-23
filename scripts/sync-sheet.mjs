@@ -2,7 +2,9 @@
 // 環境變數 SHEET_API_URL：Apps Script 網頁應用程式網址（見 scripts/sheet-setup.md）
 // 欄位內容的檢查交給 src/lib/data.ts（npm run build）。
 import { createHash } from 'node:crypto';
-import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const fail = (msg) => { console.error(`[同步失敗] ${msg}`); process.exit(1); };
 
@@ -21,12 +23,12 @@ for (const key of ['themes', 'rooms', 'works']) {
 // 空的主題或房間多半是讀錯了，不要用它蓋掉現有資料
 if (!data.themes.length || !data.rooms.length) fail('主題或房間是空的');
 
-// 主視覺填 Drive 連結的話，下載進專案並改成站內檔名。
+// 主視覺填 Drive 連結的話，下載後置中裁切成 1920×960 的 WebP 存進專案，並改成站內檔名。
 // repo 和 Actions 紀錄是公開的：連結與檔案 ID 不可以寫進檔案或訊息。
 const banners = new URL('../src/assets/banners/', import.meta.url);
-const imageType = (b) => (b.subarray(0, 4).toString('hex') === '89504e47' ? 'png'
-  : b.subarray(0, 3).toString('hex') === 'ffd8ff' ? 'jpg'
-    : b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP' ? 'webp' : '');
+const WIDTH = 1920;
+const HEIGHT = 960;
+const MAX_CROP = 0.25; // 最多裁掉四分之一（16:9、16:10 可以，4:3 不行），再多就請人自己裁
 // 記下各期連結的雜湊值（反推不出檔案 ID），連結沒變就沿用已下載的圖
 const sourcesFile = new URL('../src/data/banner-sources.json', import.meta.url);
 const previous = await readFile(sourcesFile, 'utf8').then(JSON.parse).catch(() => ({}));
@@ -38,22 +40,21 @@ for (const t of data.themes) {
   if (!id) fail(`${label}不是 Drive 的檔案連結`);
   const hash = createHash('sha256').update(id).digest('hex');
   sources[t.id] = hash;
-  const saved = previous[t.id] === hash
-    && (await readdir(banners)).find((f) => f.startsWith(`theme-${Number(t.id)}.`));
-  if (saved) { t.banner = saved; continue; }
+  t.banner = `theme-${Number(t.id)}.webp`;
+  if (previous[t.id] === hash && (await readdir(banners)).includes(t.banner)) continue;
   const file = await fetch(`https://drive.google.com/uc?export=download&id=${id}`)
     .then(async (r) => (r.ok ? Buffer.from(await r.arrayBuffer()) : null))
     .catch(() => null);
-  const ext = file && imageType(file);
-  if (!ext) fail(`${label}下載不到圖片，請確認是 JPG、PNG 或 WebP，且知道連結的人可以檢視`);
-  if (file.length > 10 * 1024 * 1024) fail(`${label}超過 10MB`);
-  const name = `theme-${Number(t.id)}.${ext}`;
-  // 換了格式時移除舊檔
-  for (const old of await readdir(banners)) {
-    if (old.startsWith(`theme-${Number(t.id)}.`) && old !== name) await rm(new URL(old, banners));
-  }
-  await writeFile(new URL(name, banners), file);
-  t.banner = name;
+  if (file?.length > 10 * 1024 * 1024) fail(`${label}超過 10MB`);
+  const meta = file && await sharp(file).metadata().catch(() => null);
+  if (!['jpeg', 'png', 'webp'].includes(meta?.format)) fail(`${label}下載不到圖片，請確認是 JPG、PNG 或 WebP，且知道連結的人可以檢視`);
+  // autoOrient：手機照片的方向記在檔案資訊裡，以轉正後的尺寸為準
+  const { width, height } = meta.autoOrient;
+  if (width < WIDTH || height < HEIGHT) fail(`${label}太小（${width}×${height}），至少要 ${WIDTH}×${HEIGHT}`);
+  const ratio = (width / height) / (WIDTH / HEIGHT);
+  if (1 - Math.min(ratio, 1 / ratio) > MAX_CROP) fail(`${label}的比例（${width}×${height}）和 2:1 差太多，請先自行裁切`);
+  await sharp(file).autoOrient().resize(WIDTH, HEIGHT, { fit: 'cover' }).webp({ quality: 90 })
+    .toFile(fileURLToPath(new URL(t.banner, banners)));
 }
 await writeFile(sourcesFile, JSON.stringify(sources, null, 2) + '\n');
 

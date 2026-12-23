@@ -21,11 +21,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: 取得試算表資料
+      - run: npm ci
+      - name: 取得試算表資料（主視覺會裁成 1920×960）
         env:
           SHEET_API_URL: ${{ secrets.SHEET_API_URL }}
         run: node scripts/sync-sheet.mjs
-      - run: npm ci
       - name: 檢查資料（建置失敗就不寫入）
         run: npm run build
       - name: 寫回資料
