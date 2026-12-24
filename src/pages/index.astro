@@ -244,6 +244,13 @@ const hasPhotos = aboutPhotos.some(Boolean);
     update();
   }
 
+  // 點頁內連結（導覽列、「我要入厝」等）時平滑捲動。點擊時才開啟，
+  // 從其他頁帶 #join 進來就會直接停在該段落；「跳到主要內容」與減少動態時維持直接跳轉。
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest('a[href*="#"]');
+    if (link) document.documentElement.style.scrollBehavior = link.matches('.skip') || calm.matches ? '' : 'smooth';
+  });
+
   // 兩側裝飾：隨捲動慢慢上移（減少動態時不移動），接近 FAQ 時淡出。
   const deco = document.querySelector<HTMLElement>('.deco');
   const faq = document.querySelector<HTMLElement>('#faq');
