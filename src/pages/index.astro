@@ -78,10 +78,11 @@ const gift = Date.now() < giftEnd;
           <button type="button" class="gift-min" aria-label="縮小公告" title="縮小"></button>
           <p><b>第一期入厝禮</b></p>
           <p class="gift-amt">500 萬 Gil</p>
-          <p class="small">加入公會，並在 2027/1/31（含）前完成第一期企劃投稿，每位都能獲得。發放方式於 Discord 公告。</p>
+          <p class="gift-text">加入公會，並在 2027/1/31（含）前完成第一期企劃投稿，每位都能獲得。發放方式於 Discord 公告。</p>
           <a href="#join">看入厝步驟</a>
         </div>
       </aside>
+      <div class="gift-dim"></div>
       <!-- 網站是靜態的，到期後由瀏覽器在畫面顯示前移除 -->
       <script is:inline define:vars={{ giftEnd }}>
         if (Date.now() >= giftEnd) document.querySelector('.gift-float').remove();
@@ -245,7 +246,7 @@ const gift = Date.now() < giftEnd;
     }
   }
 
-  // 入厝禮菱形：一進站就顯示，停在頁首時往上讓出當期資訊列，看得到頁尾時隱藏。點菱形展開成卡片，按縮小或 Esc 收回。
+  // 入厝禮菱形：一進站就顯示，停在頁首時往上讓出當期資訊列，看得到頁尾時隱藏。點菱形移到畫面中央展開成卡片；按縮小、Esc、點卡片外面，或用 Tab 離開卡片時收回。
   const giftFloat = document.querySelector<HTMLElement>('.gift-float');
   if (giftFloat) {
     const tag = giftFloat.querySelector<HTMLButtonElement>('.gift-tag')!;
@@ -256,11 +257,17 @@ const gift = Date.now() < giftEnd;
       tag.setAttribute('aria-expanded', String(open));
       tag.inert = open;
       card.inert = !open;
+      update();
     };
     tag.addEventListener('click', () => { toggle(true); min.focus({ preventScroll: true }); });
     const close = () => { toggle(false); tag.focus({ preventScroll: true }); };
     min.addEventListener('click', close);
-    card.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    document.querySelector('.gift-dim')!.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && giftFloat.classList.contains('open')) close(); });
+    document.addEventListener('focusin', (e) => {
+      const to = e.target as Node; // 點卡片文字時焦點會落到外層 main，不算離開
+      if (giftFloat.classList.contains('open') && !giftFloat.contains(to) && !to.contains(giftFloat)) toggle(false);
+    });
     card.querySelector('a')!.addEventListener('click', () => toggle(false));
 
     const bar = document.querySelector('.now-bar')!;
@@ -268,7 +275,7 @@ const gift = Date.now() < giftEnd;
     const update = () => {
       const covered = window.innerHeight - bar.getBoundingClientRect().top - window.scrollY; // 停在頁首時，資訊列露出的高度
       giftFloat.style.setProperty('--lift', `${window.scrollY < 40 ? Math.max(0, covered) : 0}px`);
-      giftFloat.classList.toggle('show', footer.getBoundingClientRect().top >= window.innerHeight);
+      giftFloat.classList.toggle('show', giftFloat.classList.contains('open') || footer.getBoundingClientRect().top >= window.innerHeight);
     };
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });

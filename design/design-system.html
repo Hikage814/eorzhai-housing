@@ -43,7 +43,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 .safe::before{content:"";position:absolute;inset:25%;border:2px dashed var(--c-aqua)}
 .safe span{position:absolute;left:var(--s-3);top:var(--s-2);color:#cfe3de}
 /* 臨時公告範例：把懸浮改成固定在範例框內 */
-.gift-demo{position:relative;height:320px}
+.gift-demo{position:relative;height:400px}
 .gift-demo .gift-float{position:absolute;animation:none}
 @media(max-width:700px){.dd{grid-template-columns:1fr}}
 </style>
@@ -237,7 +237,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 <!-- ========== 臨時公告 ========== -->
 <section class="spec" id="notice"><div class="container">
   <h2>臨時公告</h2>
-  <p class="why">有期限、需要玩家採取行動的消息，用左下角的懸浮菱形。平常只佔一角，點開才看完整內容，到期自動消失。</p>
+  <p class="why">有期限、需要玩家採取行動的消息，用左下角的懸浮菱形。平常只佔一角，點開後移到畫面正中央顯示完整內容，到期自動消失。</p>
 
   <p class="sub">兩種狀態（可以點擊試動畫）</p>
   <div class="cols">
@@ -245,12 +245,12 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
       <button type="button" class="gift-tag" aria-expanded="false">500萬入厝禮<br>限時發放中</button>
       <div class="gift-card" inert><button type="button" class="gift-min" aria-label="縮小公告" title="縮小"></button>
         <p><b>第一期入厝禮</b></p><p class="gift-amt">500 萬 Gil</p>
-        <p class="small">加入公會，並在 2027/1/31（含）前完成第一期企劃投稿，每位都能獲得。發放方式於 Discord 公告。</p><a href="#notice">看入厝步驟</a></div></aside></div><p class="small muted" style="margin-top:var(--s-3)">縮小：預設狀態，只放重點。</p></div>
+        <p class="gift-text">加入公會，並在 2027/1/31（含）前完成第一期企劃投稿，每位都能獲得。發放方式於 Discord 公告。</p><a href="#notice">看入厝步驟</a></div></aside></div><p class="small muted" style="margin-top:var(--s-3)">縮小：預設狀態，只放重點。</p></div>
     <div><div class="stage bg gift-demo"><aside class="gift-float show open" aria-label="臨時公告範例">
       <button type="button" class="gift-tag" aria-expanded="true" inert>500萬入厝禮<br>限時發放中</button>
       <div class="gift-card"><button type="button" class="gift-min" aria-label="縮小公告" title="縮小"></button>
         <p><b>第一期入厝禮</b></p><p class="gift-amt">500 萬 Gil</p>
-        <p class="small">加入公會，並在 2027/1/31（含）前完成第一期企劃投稿，每位都能獲得。發放方式於 Discord 公告。</p><a href="#notice">看入厝步驟</a></div></aside></div><p class="small muted" style="margin-top:var(--s-3)">展開：菱形整個變形成卡片，不另外留下菱形。</p></div></div>
+        <p class="gift-text">加入公會，並在 2027/1/31（含）前完成第一期企劃投稿，每位都能獲得。發放方式於 Discord 公告。</p><a href="#notice">看入厝步驟</a></div></aside></div><p class="small muted" style="margin-top:var(--s-3)">展開：菱形移到正中央並變形成卡片，不另外留下菱形。範例只在這一格裡移動，省略壓暗背景。</p></div></div>
 
   <p class="sub">使用時機</p>
   <div class="dd"><div class="y"><b>適合</b>限時獎勵、招募或投稿截止、臨時異動。要有明確的結束日，而且看完有事可做。</div>
@@ -270,9 +270,10 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
     <tr><th>項目</th><th>桌機</th><th>手機（600px 以下）</th></tr>
     <tr><td>菱形（含外框）</td><td>168px</td><td>140px</td></tr>
     <tr><td>菱形文字</td><td>17px、700</td><td>14px、700</td></tr>
-    <tr><td>卡片寬度</td><td>360px</td><td>視窗寬扣掉 88px，不碰到右下角的回到頁首按鈕</td></tr>
-    <tr><td>卡片重點</td><td>40px、900</td><td>32px、900</td></tr>
-    <tr><td>離視窗邊緣</td><td colspan="2">左、下各 16px（s-4）</td></tr>
+    <tr><td>卡片寬度</td><td>480px</td><td>視窗寬扣掉左右各 16px</td></tr>
+    <tr><td>卡片重點</td><td>56px、900</td><td>44px、900</td></tr>
+    <tr><td>位置</td><td colspan="2">菱形離視窗左、下各 16px（s-4）；卡片在視窗正中央</td></tr>
+    <tr><td>展開時的背景</td><td colspan="2">整頁壓上 60% 深青，讓視線集中在卡片</td></tr>
     <tr><td>外框</td><td colspan="2">由外到內：1.5px 珊瑚橘線、4px 白色間隔、珊瑚橘底。白色間隔必須是實色，捲到內文上方時才分得開</td></tr>
     <tr><td>文字顏色</td><td colspan="2">深青（對珊瑚橘 4.9:1），不可用白字（2.5:1）。滑鼠移上或鍵盤對焦時，菱形改為深青底白字，外框不變</td></tr></table>
 
@@ -281,9 +282,9 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
     <tr><th>時機</th><th>行為</th></tr>
     <tr><td>進站</td><td>等 Hero 開場動畫，3 秒後以 0.9 秒淡入。停在頁首時位於當期資訊列上方，不蓋住它</td></tr>
     <tr><td>開始捲動</td><td>0.5 秒滑到左下角，之後固定不動，經過各區塊都不隱藏</td></tr>
-    <tr><td>看得到頁尾</td><td>淡出，避免蓋住版權文字；往回捲時再出現</td></tr>
-    <tr><td>展開</td><td>0.5 秒，菱形的四個尖角各自移到卡片的四個角，外框同步變形；卡片文字稍晚淡入</td></tr>
-    <tr><td>縮小</td><td>按右上角「－」、Esc 或點卡片裡的連結，以同樣動畫收回菱形</td></tr>
+    <tr><td>看得到頁尾</td><td>菱形淡出，避免蓋住版權文字；往回捲時再出現。展開中的卡片不受影響</td></tr>
+    <tr><td>展開</td><td>0.5 秒，菱形從左下角移到畫面正中央，四個尖角同時變成卡片的四個角，外框同步變形，背景一起壓暗；卡片文字稍晚淡入</td></tr>
+    <tr><td>縮小</td><td>按右上角「－」、Esc、點卡片外面或卡片裡的連結，以同樣動畫收回左下角</td></tr>
     <tr><td>不做</td><td>閃爍、跳動、跑馬燈、自動展開、音效</td></tr>
     <tr><td>減少動態</td><td>不播淡入與變形，直接切換狀態</td></tr></table>
 
@@ -291,12 +292,12 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <table>
     <tr><th>項目</th><th>規則</th></tr>
     <tr><td>按鈕</td><td>菱形與縮小都用 <span class="token">button</span>；菱形以 <span class="token">aria-expanded</span> 標示狀態，縮小按鈕至少 44 × 44px，名稱為「縮小公告」</td></tr>
-    <tr><td>焦點</td><td>展開後移到縮小按鈕，縮小後回到菱形；看不見的那一面加 <span class="token">inert</span>，Tab 不會停進去</td></tr>
+    <tr><td>焦點</td><td>展開後移到縮小按鈕，縮小後回到菱形；看不見的那一面加 <span class="token">inert</span>，Tab 不會停進去。用 Tab 離開卡片時自動收回，焦點不會停在壓暗的頁面裡</td></tr>
     <tr><td>對焦樣式</td><td>一般對焦框會被菱形裁掉，所以菱形改用反色表示</td></tr></table>
 
   <p class="sub">版面原則</p>
   <div class="dd"><div class="y"><b>要這樣</b>只放首頁，同時只有一則。公告點了會展開並引導玩家行動，屬於行動元件，所以用珊瑚橘；每個畫面最多一個主要按鈕加一則公告。</div>
-    <div class="n"><b>不要這樣</b>進站彈窗（擋住開場與內容）、把公告塞進當期資訊列或另加橫幅（和主要按鈕搶注意，也混淆當期資訊）、整張卡片一直開著。</div></div>
+    <div class="n"><b>不要這樣</b>進站自動彈窗（擋住開場與內容；置中卡片只在玩家點擊後出現）、把公告塞進當期資訊列或另加橫幅（和主要按鈕搶注意，也混淆當期資訊）、整張卡片一直開著。</div></div>
 
   <p class="sub">上架與下架</p>
   <table>
