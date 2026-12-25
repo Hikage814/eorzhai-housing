@@ -42,13 +42,16 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 .safe{position:relative;aspect-ratio:2/1;background:var(--c-night);color:#fff;display:grid;place-items:center;max-width:640px;font-size:var(--fs-small);text-align:center}
 .safe::before{content:"";position:absolute;inset:25%;border:2px dashed var(--c-aqua)}
 .safe span{position:absolute;left:var(--s-3);top:var(--s-2);color:#cfe3de}
+/* 臨時公告範例：把懸浮改成固定在範例框內 */
+.gift-demo{position:relative;height:320px}
+.gift-demo .gift-float{position:absolute;animation:none}
 @media(max-width:700px){.dd{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <nav class="guide-nav" aria-label="規範目錄"><ul>
 <li><a href="#principles">原則</a></li><li><a href="#color">色彩</a></li><li><a href="#type">字體</a></li><li><a href="#space">間距與形狀</a></li><li><a href="#motif">菱形語彙</a></li><li><a href="#icon">網站圖示</a></li>
-<li><a href="#buttons">按鈕與導覽</a></li><li><a href="#home">首頁元件</a></li><li><a href="#works">作品元件</a></li><li><a href="#artwork">作圖規範</a></li><li><a href="#info">資訊元件</a></li><li><a href="#rules">響應式、動態、無障礙</a></li></ul></nav>
+<li><a href="#buttons">按鈕與導覽</a></li><li><a href="#home">首頁元件</a></li><li><a href="#notice">臨時公告</a></li><li><a href="#works">作品元件</a></li><li><a href="#artwork">作圖規範</a></li><li><a href="#info">資訊元件</a></li><li><a href="#rules">響應式、動態、無障礙</a></li></ul></nav>
 
 <header class="container spec-title">
   <p class="en">Design System</p>
@@ -62,8 +65,8 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <p class="why">這個網站的任務是讓看到貼文的玩家走進遊戲。畫面要安靜、明亮，讓各種風格的作品都不被搶走。</p>
   <div class="cols">
     <div class="stage"><p class="h3">一個形狀：菱形</p><p class="small muted" style="margin-top:8px">水晶窗口、項目符號、狀態徽章、流程標記、展開箭頭全部用菱形。除此之外頁面保持直角方格，菱形才會被記住。</p></div>
-    <div class="stage"><p class="h3">一個行動色：珊瑚橘</p><p class="small muted" style="margin-top:8px">珊瑚橘只用在「我要入厝」等要玩家行動的地方和深色底的焦點框（淺色底的焦點框用深青）。以太綠與深青負責其餘一切，頁面上的珊瑚橘越少越有效。</p></div>
-    <div class="stage"><p class="h3">克制的動態</p><p class="small muted" style="margin-top:8px">首頁 Hero 的開場動畫與視差、首頁兩側裝飾菱形的視差與淡出、ACCESS 背景的輕微視差、貼文載入中的菱形。其餘只回應操作（懸停、展開、對焦），不做捲動進場。</p></div>
+    <div class="stage"><p class="h3">一個行動色：珊瑚橘</p><p class="small muted" style="margin-top:8px">珊瑚橘只用在要玩家行動的地方（「我要入厝」等主要按鈕、<a href="#notice">臨時公告</a>）和深色底的焦點框（淺色底的焦點框用深青）。以太綠與深青負責其餘一切，頁面上的珊瑚橘越少越有效：每個畫面最多一個主要按鈕，加上一則臨時公告。</p></div>
+    <div class="stage"><p class="h3">克制的動態</p><p class="small muted" style="margin-top:8px">首頁 Hero 的開場動畫與視差、首頁兩側裝飾菱形的視差與淡出、ACCESS 背景的輕微視差、貼文載入中的菱形、臨時公告進站時的淡入。其餘只回應操作（懸停、展開、對焦），不做捲動進場。</p></div>
   </div>
 </div></section>
 
@@ -80,7 +83,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
     <div class="sw"><i style="background:#c5dfd7"></i><div><b>淡青線 line</b><span class="token">#c5dfd7</span><br>分隔線、邊框（非文字）</div></div>
     <div class="sw"><i style="background:#4fc2b0"></i><div><b>以太綠 aqua</b><span class="token">#4fc2b0</span><br>裝飾、徽章底<br><span class="ok">深青字 5.6:1</span></div></div>
     <div class="sw"><i style="background:#17766a"></i><div><b>以太綠（文字版）</b><span class="token">#17766a</span><br>連結文字<br><span class="ok">對 bg 4.9:1</span></div></div>
-    <div class="sw"><i style="background:#ff7f61"></i><div><b>珊瑚橘 coral</b><span class="token">#ff7f61</span><br>主要 CTA、深色底焦點框<br><span class="ok">深青字 4.9:1</span></div></div>
+    <div class="sw"><i style="background:#ff7f61"></i><div><b>珊瑚橘 coral</b><span class="token">#ff7f61</span><br>主要 CTA、臨時公告、深色底焦點框<br><span class="ok">深青字 4.9:1</span></div></div>
     <div class="sw"><i style="background:#b83a20"></i><div><b>珊瑚橘（文字版）</b><span class="token">#b83a20</span><br>錯誤文字、規範重要警告<br><span class="ok">對白 5.7:1</span></div></div>
     <div class="sw"><i style="background:#0f2f2e"></i><div><b>夜青 night</b><span class="token">#0f2f2e</span><br>頁尾、深色帶</div></div>
   </div>
@@ -229,6 +232,96 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
       <div class="tl-seg make"><p class="h3">製作期間</p><p class="small muted">起日～公開日，不公開全貌</p></div>
       <div class="tl-seg open"><span class="tl-pin reveal" style="left:-10px"></span><p class="h3">公開期間</p><p class="small muted">起日～迄日</p></div></div></div>
   <p class="small muted" style="margin-top:var(--s-3)">名片卡：左圖右文，圖片保持原比例，文字不疊在圖上。色條：深青＝籌備期（僅第一期）、珊瑚橘＝製作中、以太綠＝公開中。</p>
+</div></section>
+
+<!-- ========== 臨時公告 ========== -->
+<section class="spec" id="notice"><div class="container">
+  <h2>臨時公告</h2>
+  <p class="why">有期限、需要玩家採取行動的消息，用左下角的懸浮菱形。平常只佔一角，點開才看完整內容，到期自動消失。</p>
+
+  <p class="sub">兩種狀態（可以點擊試動畫）</p>
+  <div class="cols">
+    <div><div class="stage bg gift-demo"><aside class="gift-float show" aria-label="臨時公告範例">
+      <button type="button" class="gift-tag" aria-expanded="false">500萬入厝禮<br>限時發放中</button>
+      <div class="gift-card" inert><button type="button" class="gift-min" aria-label="縮小公告" title="縮小"></button>
+        <p><b>第一期入厝禮</b></p><p class="gift-amt">500 萬 Gil</p>
+        <p class="small">加入公會，並在 2027/1/31（含）前完成第一期企劃投稿，每位都能獲得。發放方式於 Discord 公告。</p><a href="#notice">看入厝步驟</a></div></aside></div><p class="small muted" style="margin-top:var(--s-3)">縮小：預設狀態，只放重點。</p></div>
+    <div><div class="stage bg gift-demo"><aside class="gift-float show open" aria-label="臨時公告範例">
+      <button type="button" class="gift-tag" aria-expanded="true" inert>500萬入厝禮<br>限時發放中</button>
+      <div class="gift-card"><button type="button" class="gift-min" aria-label="縮小公告" title="縮小"></button>
+        <p><b>第一期入厝禮</b></p><p class="gift-amt">500 萬 Gil</p>
+        <p class="small">加入公會，並在 2027/1/31（含）前完成第一期企劃投稿，每位都能獲得。發放方式於 Discord 公告。</p><a href="#notice">看入厝步驟</a></div></aside></div><p class="small muted" style="margin-top:var(--s-3)">展開：菱形整個變形成卡片，不另外留下菱形。</p></div></div>
+
+  <p class="sub">使用時機</p>
+  <div class="dd"><div class="y"><b>適合</b>限時獎勵、招募或投稿截止、臨時異動。要有明確的結束日，而且看完有事可做。</div>
+    <div class="n"><b>不適合</b>長期規則（寫進規範頁）、當期主題與時程（已有當期資訊列與時程條）、沒有期限的宣傳。</div></div>
+
+  <p class="sub">內容與文案</p>
+  <table>
+    <tr><th>位置</th><th>規則</th><th>範例</th></tr>
+    <tr><td>菱形</td><td>固定兩行，每行最多約 6 個中文字寬（數字約算半個字）。第一行寫「是什麼」，第二行寫「現在的狀態」</td><td>500萬入厝禮／限時發放中</td></tr>
+    <tr><td>卡片標題</td><td>公告名稱，一行</td><td>第一期入厝禮</td></tr>
+    <tr><td>卡片重點</td><td>最想讓人記住的一個數字或日期，全卡只放大這一項</td><td>500 萬 Gil</td></tr>
+    <tr><td>卡片說明</td><td>寫齊條件、期限、對象、領取方式，不必跳頁就能看懂。日期寫完整年月日，並註明「（含）」</td><td>加入公會，並在 2027/1/31（含）前……</td></tr>
+    <tr><td>連結</td><td>最多一個，寫清楚會看到什麼；連過去的段落必須真的有相關內容</td><td>看入厝步驟</td></tr></table>
+
+  <p class="sub">外觀</p>
+  <table>
+    <tr><th>項目</th><th>桌機</th><th>手機（600px 以下）</th></tr>
+    <tr><td>菱形（含外框）</td><td>168px</td><td>140px</td></tr>
+    <tr><td>菱形文字</td><td>17px、700</td><td>14px、700</td></tr>
+    <tr><td>卡片寬度</td><td>360px</td><td>視窗寬扣掉 88px，不碰到右下角的回到頁首按鈕</td></tr>
+    <tr><td>卡片重點</td><td>40px、900</td><td>32px、900</td></tr>
+    <tr><td>離視窗邊緣</td><td colspan="2">左、下各 16px（s-4）</td></tr>
+    <tr><td>外框</td><td colspan="2">由外到內：1.5px 珊瑚橘線、4px 白色間隔、珊瑚橘底。白色間隔必須是實色，捲到內文上方時才分得開</td></tr>
+    <tr><td>文字顏色</td><td colspan="2">深青（對珊瑚橘 4.9:1），不可用白字（2.5:1）。滑鼠移上或鍵盤對焦時，菱形改為深青底白字，外框不變</td></tr></table>
+
+  <p class="sub">顯示與動態</p>
+  <table>
+    <tr><th>時機</th><th>行為</th></tr>
+    <tr><td>進站</td><td>等 Hero 開場動畫，3 秒後以 0.9 秒淡入。停在頁首時位於當期資訊列上方，不蓋住它</td></tr>
+    <tr><td>開始捲動</td><td>0.5 秒滑到左下角，之後固定不動，經過各區塊都不隱藏</td></tr>
+    <tr><td>看得到頁尾</td><td>淡出，避免蓋住版權文字；往回捲時再出現</td></tr>
+    <tr><td>展開</td><td>0.5 秒，菱形的四個尖角各自移到卡片的四個角，外框同步變形；卡片文字稍晚淡入</td></tr>
+    <tr><td>縮小</td><td>按右上角「－」、Esc 或點卡片裡的連結，以同樣動畫收回菱形</td></tr>
+    <tr><td>不做</td><td>閃爍、跳動、跑馬燈、自動展開、音效</td></tr>
+    <tr><td>減少動態</td><td>不播淡入與變形，直接切換狀態</td></tr></table>
+
+  <p class="sub">無障礙</p>
+  <table>
+    <tr><th>項目</th><th>規則</th></tr>
+    <tr><td>按鈕</td><td>菱形與縮小都用 <span class="token">button</span>；菱形以 <span class="token">aria-expanded</span> 標示狀態，縮小按鈕至少 44 × 44px，名稱為「縮小公告」</td></tr>
+    <tr><td>焦點</td><td>展開後移到縮小按鈕，縮小後回到菱形；看不見的那一面加 <span class="token">inert</span>，Tab 不會停進去</td></tr>
+    <tr><td>對焦樣式</td><td>一般對焦框會被菱形裁掉，所以菱形改用反色表示</td></tr></table>
+
+  <p class="sub">版面原則</p>
+  <div class="dd"><div class="y"><b>要這樣</b>只放首頁，同時只有一則。公告點了會展開並引導玩家行動，屬於行動元件，所以用珊瑚橘；每個畫面最多一個主要按鈕加一則公告。</div>
+    <div class="n"><b>不要這樣</b>進站彈窗（擋住開場與內容）、把公告塞進當期資訊列或另加橫幅（和主要按鈕搶注意，也混淆當期資訊）、整張卡片一直開著。</div></div>
+
+  <p class="sub">上架與下架</p>
+  <table>
+    <tr><th>步驟</th><th>做法</th></tr>
+    <tr><td>換公告</td><td>改 <span class="token">src/pages/index.astro</span> 裡 <span class="token">gift-float</span> 的文字與 <span class="token">aria-label</span></td></tr>
+    <tr><td>設定期限</td><td>改同一檔案的 <span class="token">giftEnd</span>，填結束日「隔天」的台灣時間 00:00（例：到 1/31 為止就填 2/1）</td></tr>
+    <tr><td>上架前檢查</td><td>看 375 × 667、375 × 812 與桌機首屏：菱形不碰到按鈕與當期資訊列，兩行字沒有被裁到</td></tr>
+    <tr><td>下架</td><td>到期自動隱藏，版面恢復原樣。樣式在 <span class="token">home.css</span>，請保留給下次公告與本頁範例使用</td></tr></table>
+  <script>
+    // 範例用：點菱形展開、按「－」縮小
+    document.querySelectorAll('.gift-demo .gift-float').forEach((el) => {
+      const tag = el.querySelector('.gift-tag'), card = el.querySelector('.gift-card'), min = el.querySelector('.gift-min');
+      const toggle = (open) => {
+        el.classList.toggle('open', open);
+        tag.setAttribute('aria-expanded', open);
+        tag.inert = open;
+        card.inert = !open;
+        (open ? min : tag).focus({ preventScroll: true });
+      };
+      tag.addEventListener('click', () => toggle(true));
+      min.addEventListener('click', () => toggle(false));
+      card.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+      card.querySelector('a').addEventListener('click', (e) => { e.preventDefault(); toggle(false); });
+    });
+  </script>
 </div></section>
 
 <!-- ========== 作品元件 ========== -->

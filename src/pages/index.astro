@@ -27,6 +27,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 const aboutFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/about/*.{jpg,jpeg,png,webp}', { eager: true });
 const aboutPhotos = [1, 2, 3].map((n) => Object.entries(aboutFiles).find(([path]) => new RegExp(`/${n}\\.\\w+$`).test(path))?.[1].default);
 const hasPhotos = aboutPhotos.some(Boolean);
+// 臨時公告「第一期入厝禮」：到期（台灣時間 2027/1/31 結束）後自動隱藏。
+// 換公告時改 giftEnd 與下方 gift-float 的文字；規則見 design/design-system.html 的「臨時公告」，home.css 的樣式請保留（規範頁也在用）。
+const giftEnd = Date.parse('2027-02-01T00:00:00+08:00');
+const gift = Date.now() < giftEnd;
 ---
 <Base>
   <main id="main" tabindex="-1">
@@ -67,6 +71,22 @@ const hasPhotos = aboutPhotos.some(Boolean);
         <p class="addr">{site.server} {site.world}<span class="bullet" aria-hidden="true"></span>{site.address}</p>
       </div>
     </section>
+    {gift && (
+      <aside class="gift-float" aria-label="第一期入厝禮">
+        <button type="button" class="gift-tag" aria-expanded="false" aria-controls="gift-card">500萬入厝禮<br />限時發放中</button>
+        <div class="gift-card" id="gift-card" inert>
+          <button type="button" class="gift-min" aria-label="縮小公告" title="縮小"></button>
+          <p><b>第一期入厝禮</b></p>
+          <p class="gift-amt">500 萬 Gil</p>
+          <p class="small">加入公會，並在 2027/1/31（含）前完成第一期企劃投稿，每位都能獲得。發放方式於 Discord 公告。</p>
+          <a href="#join">看入厝步驟</a>
+        </div>
+      </aside>
+      <!-- 網站是靜態的，到期後由瀏覽器在畫面顯示前移除 -->
+      <script is:inline define:vars={{ giftEnd }}>
+        if (Date.now() >= giftEnd) document.querySelector('.gift-float').remove();
+      </script>
+    )}
 
     <!-- ABOUT -->
     <section class="section" id="about">
@@ -223,6 +243,36 @@ const hasPhotos = aboutPhotos.some(Boolean);
       now.style.left = `${((today - segs[i][0] + 0.5) / (segs[i][1] - segs[i][0])) * 100}%`;
       timeline.querySelectorAll('.tl-seg')[i].prepend(now);
     }
+  }
+
+  // 入厝禮菱形：一進站就顯示，停在頁首時往上讓出當期資訊列，看得到頁尾時隱藏。點菱形展開成卡片，按縮小或 Esc 收回。
+  const giftFloat = document.querySelector<HTMLElement>('.gift-float');
+  if (giftFloat) {
+    const tag = giftFloat.querySelector<HTMLButtonElement>('.gift-tag')!;
+    const card = giftFloat.querySelector<HTMLElement>('.gift-card')!;
+    const min = card.querySelector<HTMLButtonElement>('.gift-min')!;
+    const toggle = (open: boolean) => {
+      giftFloat.classList.toggle('open', open);
+      tag.setAttribute('aria-expanded', String(open));
+      tag.inert = open;
+      card.inert = !open;
+    };
+    tag.addEventListener('click', () => { toggle(true); min.focus({ preventScroll: true }); });
+    const close = () => { toggle(false); tag.focus({ preventScroll: true }); };
+    min.addEventListener('click', close);
+    card.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    card.querySelector('a')!.addEventListener('click', () => toggle(false));
+
+    const bar = document.querySelector('.now-bar')!;
+    const footer = document.querySelector('.footer')!;
+    const update = () => {
+      const covered = window.innerHeight - bar.getBoundingClientRect().top - window.scrollY; // 停在頁首時，資訊列露出的高度
+      giftFloat.style.setProperty('--lift', `${window.scrollY < 40 ? Math.max(0, covered) : 0}px`);
+      giftFloat.classList.toggle('show', footer.getBoundingClientRect().top >= window.innerHeight);
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
   }
 
   // ACCESS 背景視差：背景比內容捲得慢一點。要求減少動態時不移動。

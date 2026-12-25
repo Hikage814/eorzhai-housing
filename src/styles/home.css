@@ -110,6 +110,38 @@ main{--now-h:70px}
 .now-bar .bullet{margin:0 .8em}
 @media(max-width:1000px){.now-bar .container{flex-direction:column;align-items:flex-start;gap:0}}
 
+/* 臨時公告「第一期入厝禮」：左下角懸浮（寬度扣掉 56px，避免碰到右下角的回到頁首按鈕）：同一個元素用 clip-path 從菱形變形成卡片，四個頂點依序對應四個角 */
+.gift-float{--d:168px;position:fixed;left:var(--s-4);bottom:var(--s-4);z-index:20;width:min(360px,calc(100vw - var(--s-4)*2 - 56px));background:var(--c-coral);color:var(--c-ink);
+ translate:0 calc(var(--lift,0px)*-1); /* 停在頁首時由 script 設定，不蓋住當期資訊列 */
+ opacity:0;visibility:hidden;transition:var(--morph),translate calc(var(--t)*2) var(--ease),opacity var(--t),visibility var(--t)}
+/* 三層同形狀疊出外框：本體是珊瑚橘外線，::before 是白色間隔，::after 是珊瑚橘底。--i 是往內縮的距離，菱形的尖角要乘 √2，線條粗細才一致 */
+.gift-float,.gift-float::before,.gift-float::after{--i:0px;--k:calc(var(--i)*1.414);--morph:clip-path calc(var(--t)*2) var(--ease);
+ clip-path:polygon(calc(var(--d)/2) calc(100% - var(--d) + var(--k)),calc(var(--d) - var(--k)) calc(100% - var(--d)/2),calc(var(--d)/2) calc(100% - var(--k)),var(--k) calc(100% - var(--d)/2))}
+.gift-float::before,.gift-float::after{content:"";position:absolute;inset:0;transition:var(--morph),background var(--t)}
+.gift-float::before{--i:1.5px;background:#fff}
+.gift-float::after{--i:5.5px;background:var(--c-coral)}
+.gift-float.show{opacity:1;visibility:visible}
+.gift-float.open,.gift-float.open::before,.gift-float.open::after{clip-path:polygon(var(--i) var(--i),calc(100% - var(--i)) var(--i),calc(100% - var(--i)) calc(100% - var(--i)),var(--i) calc(100% - var(--i)))}
+.gift-tag{position:absolute;z-index:1;left:0;bottom:0;width:var(--d);height:var(--d);padding:0;border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:var(--w-bold);line-height:1.4;white-space:nowrap;cursor:pointer;transition:opacity var(--t),color var(--t)}
+.gift-tag:hover,.gift-tag:focus-visible{color:#fff;outline:none}
+.gift-float:not(.open):has(.gift-tag:hover,.gift-tag:focus-visible)::after{background:var(--c-ink)} /* 外框會被菱形裁掉，焦點改用反色表示 */
+.gift-float.open .gift-tag{opacity:0}
+.gift-card{position:relative;z-index:1;padding:var(--s-4) var(--s-5) var(--s-5);opacity:0;transition:opacity var(--t)}
+.gift-float.open .gift-card{opacity:1;transition-delay:calc(var(--t)*.6)}
+.gift-card p{margin:0}
+.gift-amt{font-size:40px;font-weight:var(--w-black);line-height:1.3;white-space:nowrap}
+.gift-card .small{margin-block:var(--s-2) var(--s-3)}
+.gift-card a{color:inherit;font-weight:var(--w-bold);text-underline-offset:4px}
+.gift-min{position:absolute;right:var(--s-2);top:var(--s-2);width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.gift-min::before{content:"";width:16px;height:2px;background:currentColor}
+.gift-min:hover{background:var(--c-ink);color:#fff}
+.gift-min:focus-visible{outline-offset:-5px}
+@media(max-width:600px){
+  .gift-float{--d:140px}.gift-tag{font-size:14px}.gift-amt{font-size:32px}
+  main:has(.gift-float) .hero{padding-block:var(--s-4) 164px} /* 首屏留位置給菱形，不碰到按鈕 */
+}
+@media(prefers-reduced-motion:no-preference){.gift-float{animation:intro-show var(--t-slow) 3s backwards}} /* 等開場動畫結束再出現 */
+
 /* 區塊通用 */
 section[id]{scroll-margin-top:64px}
 .sec-head h2{margin:0}
