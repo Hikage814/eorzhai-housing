@@ -1,17 +1,17 @@
 /* 首頁專用樣式 — 只用 tokens.css 的變數 */
 .site-nav{position:sticky;top:0;z-index:var(--z-nav);background:#eaf5f1e8;backdrop-filter:blur(6px)}
-.site-nav .brand{display:flex;align-items:center;gap:var(--s-3);font-weight:var(--w-black);letter-spacing:.3em;color:var(--c-ink);text-decoration:none;white-space:nowrap}
+.site-nav .brand{display:flex;align-items:center;gap:var(--s-3);font-size:min(1rem,6vw);font-weight:var(--w-black);letter-spacing:.3em;color:var(--c-ink);text-decoration:none;white-space:nowrap} /* vw 上限：字級放大時仍排得進窄螢幕 */
 .site-nav .btn-sm{white-space:nowrap}
-@media(min-width:1001px){.site-nav .nav ul a{display:inline-block;padding-block:2px}}
-.menu-btn{display:none;font:inherit;font-size:var(--fs-small);font-weight:var(--w-medium);letter-spacing:.12em;background:none;border:0;color:var(--c-ink);min-height:44px;padding:0 var(--s-3);white-space:nowrap;cursor:pointer}
+@media(min-width:62.5625em){.site-nav .nav ul a{display:inline-block;padding-block:2px}}
+.menu-btn{display:none;font:inherit;font-size:min(var(--fs-small),5.5vw);font-weight:var(--w-medium);letter-spacing:.12em;background:none;border:0;color:var(--c-ink);min-height:44px;padding:0 var(--s-3);white-space:nowrap;cursor:pointer}
 .menu-icon{display:inline-block;vertical-align:-.1em;margin-right:.5em}
 .menu-cta{display:none}
 /* 手機與平板（八個項目排不進一行的寬度）：導覽列只留名稱與選單，「我要入厝」收進選單最下方 */
-@media(max-width:1000px){
+@media(max-width:62.5em){
   .menu-btn{display:inline-block;margin-left:auto;margin-right:calc(var(--s-3) * -1);letter-spacing:0}
   .site-nav .btn-sm{display:none}
   .nav ul{display:none}
-  .nav ul.open{display:grid;position:absolute;left:0;right:0;top:100%;gap:0;background:var(--c-bg);padding:var(--s-3) var(--gutter) var(--s-5);border-bottom:1px solid var(--c-line)}
+  .nav ul.open{display:grid;position:absolute;left:0;right:0;top:100%;gap:0;background:var(--c-bg);padding:var(--s-3) var(--gutter) var(--s-5);border-bottom:1px solid var(--c-line);max-height:calc(100dvh - 100%);overflow-y:auto} /* 比螢幕高時可在選單內捲動 */
   .nav ul.open a{display:block;padding:var(--s-3) 0;min-height:44px}
   /* 「參加流程」與選單裡的「我要入厝」連到同一處，收合時只留按鈕 */
   .nav .wide-only{display:none}
@@ -21,14 +21,14 @@
 }
 
 /* Hero */
-.hero{position:relative;min-height:calc(100svh - 80px - var(--now-h));padding:var(--s-6) var(--gutter);display:grid;justify-items:center;align-content:center;background:var(--g-glow)}
+.hero{position:relative;min-height:calc(100svh - 4.8rem - var(--now-h));padding:var(--s-6) var(--gutter);display:grid;justify-items:center;align-content:center;background:var(--g-glow)}
 /* 大螢幕：視窗夠高時，菱形與標題一起放大（上限 760px）；一般筆電與手機維持原尺寸。
-   575px 是導覽列、標題以下文字、上下留白與當期資訊列所需的高度。 */
-main{--now-h:70px}
-@media(max-width:1000px){main{--now-h:97px}}
-.hero{--trio-h:max(clamp(250px,42vw,470px),min(calc(100svh - 575px),40vw,760px))}
+   35.9rem（575px）是導覽列、標題以下文字、上下留白與當期資訊列所需的高度。 */
+main{--now-h:4.375rem}
+@media(max-width:62.5em){main{--now-h:6.0625rem}}
+.hero{--trio-h:max(clamp(250px,42vw,470px),min(calc(100svh - 35.9375rem),40vw,760px))}
 /* 桌機視窗較矮時縮小主視覺，讓當期資訊列留在首屏 */
-@media(min-width:1001px){.hero{--trio-h:clamp(300px,100svh - 488px,min(40vw,760px))}}
+@media(min-width:62.5625em){.hero{--trio-h:clamp(300px,100svh - 30.5rem,min(40vw,760px))}}
 .trio{position:relative;width:min(calc(var(--trio-h)*2.34),100%);height:var(--trio-h)}
 .trio .dia{position:absolute;display:block;aspect-ratio:1;clip-path:var(--diamond);background:var(--hero-img) var(--p)/var(--z);animation:pop var(--t-slow) var(--ease) both;animation-delay:var(--d)}
 .trio .a{background-image:var(--hero-left);--p:50% 45%;--z:cover;--d:.25s;height:62%;left:2%;top:26%}
@@ -42,8 +42,8 @@ main{--now-h:70px}
 .hero .lead{max-width:28em;text-align:center;margin-bottom:var(--s-5)}
 /* 每句是一個區塊：優先在句號處換行；句子本身放不下時平均分行 */
 .hero .lead span{display:inline-block;text-wrap:balance}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-@media(max-width:760px){.trio{height:56vw}.hero h1{font-size:var(--fs-display);margin-top:-.4em}}
+.hero .cta{display:flex;gap:var(--s-4);flex-wrap:wrap;justify-content:center}
+@media(max-width:47.5em){.trio{height:56vw}.hero h1{font-size:var(--fs-display);margin-top:-.4em}}
 
 /* Hero 開場：圖示組合 → 散開露出中央照片 → 兩側照片展開。要求減少動態時不顯示圖示。
    圖示的菱形佔 viewBox 的 480/512，放大 106.667% 後與中央照片重合。
@@ -97,7 +97,7 @@ main{--now-h:70px}
 .deco i:nth-child(6){--drift:0.2;--x:4%;--y:32%;--w:2.8vw;--o:.18;--depth:-8px;background:var(--c-aqua)}
 .deco i:nth-child(7){--drift:0.14;--x:7%;--y:68%;--w:3.8vw;--o:.45}
 .deco i:nth-child(8){--drift:0.05;--x:13%;--y:84%;--w:.9vw;--o:.5;--depth:-18px;background:var(--c-aqua)}
-@media(min-width:1400px){.deco{display:block}}
+@media(min-width:87.5em){.deco{display:block}}
 @media(prefers-reduced-motion:no-preference){.deco{animation:intro-show var(--t-slow) 3s both}}
 
 /* 當期資訊列：緊接在 Hero 下方 */
@@ -108,10 +108,10 @@ main{--now-h:70px}
 .now-theme a:hover{text-decoration:underline}
 .now-bar .addr{font-size:var(--fs-small);font-weight:var(--w-medium)}
 .now-bar .bullet{margin:0 .8em}
-@media(max-width:1000px){.now-bar .container{flex-direction:column;align-items:flex-start;gap:0}}
+@media(max-width:62.5em){.now-bar .container{flex-direction:column;align-items:flex-start;gap:0}}
 
 /* 臨時公告「第一期入厝禮」：平常是左下角的菱形，點擊後移到畫面正中央，同時用 clip-path 變形成卡片，四個頂點依序對應四個角 */
-.gift-float{--d:168px;position:fixed;left:var(--s-4);bottom:var(--s-4);z-index:20;width:min(480px,calc(100% - var(--s-4)*2));background:var(--c-coral);color:var(--c-ink);
+.gift-float{--d:min(10.5rem,45vw);position:fixed;left:var(--s-4);bottom:var(--s-4);z-index:20;width:min(30rem,calc(100% - var(--s-4)*2));background:var(--c-coral);color:var(--c-ink);
  translate:0 calc(var(--lift,0px)*-1); /* 停在頁首時由 script 設定，不蓋住當期資訊列 */
  opacity:0;visibility:hidden;transition:var(--morph),z-index 0s var(--zd,calc(var(--t)*2)),left calc(var(--t)*2) var(--ease),bottom calc(var(--t)*2) var(--ease),translate calc(var(--t)*2) var(--ease),opacity var(--t),visibility var(--t)}
 /* 三層同形狀疊出外框：本體是珊瑚橘外線，::before 是白色間隔，::after 是珊瑚橘底。--i 是往內縮的距離，菱形的尖角要乘 √2，線條粗細才一致 */
@@ -126,29 +126,29 @@ main{--now-h:70px}
 .gift-dim{position:fixed;inset:0;z-index:31;background:rgb(18 60 58/.6);opacity:0;visibility:hidden;transition:opacity calc(var(--t)*2),visibility calc(var(--t)*2)}
 .gift-float.open + .gift-dim{opacity:1;visibility:visible}
 .gift-float.open,.gift-float.open::before,.gift-float.open::after{clip-path:polygon(var(--i) var(--i),calc(100% - var(--i)) var(--i),calc(100% - var(--i)) calc(100% - var(--i)),var(--i) calc(100% - var(--i)))}
-.gift-tag{position:absolute;z-index:1;left:0;bottom:0;width:var(--d);height:var(--d);padding:0;border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:var(--w-bold);line-height:1.4;white-space:nowrap;cursor:pointer;transition:opacity var(--t),color var(--t)}
+.gift-tag{position:absolute;z-index:1;left:0;bottom:0;width:var(--d);height:var(--d);padding:0;border:0;background:none;color:inherit;font:inherit;font-size:calc(var(--d)*.101);font-weight:var(--w-bold);line-height:1.4;white-space:nowrap;cursor:pointer;transition:opacity var(--t),color var(--t)}
 .gift-tag:hover,.gift-tag:focus-visible{color:#fff;outline:none}
 .gift-float:not(.open):has(.gift-tag:hover,.gift-tag:focus-visible)::after{background:var(--c-ink)} /* 外框會被菱形裁掉，焦點改用反色表示 */
 .gift-float.open .gift-tag{opacity:0}
-.gift-card{position:relative;z-index:1;padding:var(--s-5) var(--s-6) var(--s-6);opacity:0;transition:opacity var(--t)}
+.gift-card{position:relative;z-index:1;padding:var(--s-5) var(--s-6) var(--s-6);max-height:calc(100dvh - var(--s-4)*2);overflow-y:auto;opacity:0;transition:opacity var(--t)}
 .gift-float.open .gift-card{opacity:1;transition-delay:calc(var(--t)*.6)}
 .gift-card p{margin:0}
-.gift-amt{font-size:56px;font-weight:var(--w-black);line-height:1.3;white-space:nowrap}
+.gift-amt{font-size:min(3.5rem,14vw);font-weight:var(--w-black);line-height:1.3;white-space:nowrap}
 .gift-card .gift-text{margin-block:var(--s-2) var(--s-4)}
 .gift-card a{color:inherit;font-weight:var(--w-bold);text-underline-offset:4px}
 .gift-min{position:absolute;right:var(--s-2);top:var(--s-2);width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .gift-min::before{content:"";width:16px;height:2px;background:currentColor}
 .gift-min:hover{background:var(--c-ink);color:#fff}
 .gift-min:focus-visible{outline-offset:-5px}
-@media(max-width:600px){
-  .gift-float{--d:140px}.gift-tag{font-size:14px}.gift-amt{font-size:44px}
+@media(max-width:37.5em){
+  .gift-float{--d:min(8.75rem,45vw)}.gift-tag{font-size:calc(var(--d)*.1)}.gift-amt{font-size:min(2.75rem,14vw)}
   .gift-card{padding:var(--s-5)}
-  main:has(.gift-float) .hero{padding-block:var(--s-4) 164px} /* 首屏留位置給菱形，不碰到按鈕 */
+  main:has(.gift-float) .hero{padding-block:var(--s-4) calc(min(8.75rem,45vw) + var(--s-5))} /* 首屏留位置給菱形，不碰到按鈕 */
 }
 @media(prefers-reduced-motion:no-preference){.gift-float{animation:intro-show var(--t-slow) 3s backwards}} /* 等開場動畫結束再出現 */
 
 /* 區塊通用 */
-section[id]{scroll-margin-top:64px}
+section[id]{scroll-margin-top:4rem}
 .sec-head h2{margin:0}
 .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-7)}
 .cols-3>*{border-top:1px solid var(--c-line);padding-top:var(--s-5)}
@@ -158,29 +158,29 @@ section[id]{scroll-margin-top:64px}
 .about-photo.placeholder{display:grid;place-content:center;justify-items:center;gap:var(--s-2);background:var(--c-surface);border:1px solid var(--c-line);font-size:var(--fs-small);color:var(--c-ink-2)}
 .about-photo.placeholder::before{content:"";width:14px;aspect-ratio:1;background:var(--c-aqua);clip-path:var(--diamond)}
 .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8)}
-@media(max-width:760px){.cols-3,.cols-2{grid-template-columns:1fr;gap:var(--s-6)}}
+@media(max-width:47.5em){.cols-3,.cols-2{grid-template-columns:1fr;gap:var(--s-6)}}
 .why-col .h3{margin-bottom:var(--s-4)}
 .why-col li+li{margin-top:var(--s-3)}
 .join-cta{margin-top:var(--s-7);display:flex;flex-wrap:wrap;gap:var(--s-4);align-items:center}
 .theme-name{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3)}
 .theme-note{margin-top:var(--s-2)}
 /* 主題名片卡：左圖右文，圖片保持原比例、四周留白，文字不疊在圖上 */
-.theme-namecard{display:grid;grid-template-columns:minmax(0,1fr) 200px;align-items:center;gap:var(--s-6);max-width:880px;margin-top:var(--s-5);padding:var(--s-4);background:var(--c-surface);border:1px solid var(--c-line);color:var(--c-ink);text-align:left;text-decoration:none;transition:box-shadow var(--t)}
+.theme-namecard{display:grid;grid-template-columns:minmax(0,1fr) 12.5rem;align-items:center;gap:var(--s-6);max-width:55rem;margin-top:var(--s-5);padding:var(--s-4);background:var(--c-surface);border:1px solid var(--c-line);color:var(--c-ink);text-align:left;text-decoration:none;transition:box-shadow var(--t)}
 a.theme-namecard:hover{color:var(--c-ink);box-shadow:inset 0 0 0 2px var(--c-coral)}
 .theme-namecard img{display:block;width:100%;height:auto}
 .theme-namecard .info{display:grid;justify-items:start;gap:var(--s-2)}
 .theme-namecard .no{font-size:var(--fs-small);color:var(--c-ink-2);letter-spacing:.2em}
-.theme-namecard .name{font-size:clamp(22px,2.4vw,28px);font-weight:var(--w-black);letter-spacing:var(--ls-h2);line-height:var(--lh-h2)}
-@media(max-width:760px){.theme-namecard{grid-template-columns:1fr;gap:var(--s-4)}}
+.theme-namecard .name{font-size:clamp(1.375rem,2.4vw,1.75rem);font-weight:var(--w-black);letter-spacing:var(--ls-h2);line-height:var(--lh-h2)}
+@media(max-width:47.5em){.theme-namecard{grid-template-columns:1fr;gap:var(--s-4)}}
 .timeline.has-recruit{grid-template-columns:var(--cols,1fr 1fr 1.6fr)}
 .tl-seg.recruit{border-color:var(--c-ink)}
-@media(max-width:760px){.timeline.has-recruit{grid-template-columns:1fr}}
+@media(max-width:47.5em){.timeline.has-recruit{grid-template-columns:1fr}}
 
 /* ACCESS */
 .access{display:grid;justify-items:center;gap:var(--s-6);text-align:center}
 /* 伺服器與門牌同樣大小，比內文大、比標題小 */
 .access .address{padding-inline:clamp(20px,5vw,64px)}
-.access .address dd{font-size:clamp(20px,2.4vw,26px);font-weight:var(--w-bold);line-height:var(--lh-h3)}
+.access .address dd{font-size:clamp(1.25rem,2.4vw,1.625rem);font-weight:var(--w-bold);line-height:var(--lh-h3)}
 
 /* ACCESS 模糊背景：圖片層 → 深青遮罩 → 內容。上下多留 90px 給視差與模糊邊緣。 */
 .section.has-bg{position:relative;overflow:hidden;isolation:isolate;--ay:0}
@@ -196,7 +196,7 @@ a.theme-namecard:hover{color:var(--c-ink);box-shadow:inset 0 0 0 2px var(--c-cor
 .page-head h1{margin:0}
 .page-head .lead{max-width:var(--measure)}
 .rule-block+.rule-block{margin-top:var(--s-8)}
-.rule-block .h3{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-4);padding:var(--s-3) var(--s-4);font-size:clamp(20px,2.4vw,26px);background:var(--c-surface);border-left:6px solid var(--c-aqua)}
+.rule-block .h3{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-4);padding:var(--s-3) var(--s-4);font-size:clamp(1.25rem,2.4vw,1.625rem);background:var(--c-surface);border-left:6px solid var(--c-aqua)}
 .rule-block .h3::before{content:"";flex:none;width:.55em;height:.55em;background:var(--c-coral);clip-path:var(--diamond)}
 .rule-block li+li,.rule-block p+p{margin-top:var(--s-3)}
 .rule-block .text-alert{color:var(--c-coral-text)}
@@ -206,7 +206,7 @@ a.theme-namecard:hover{color:var(--c-ink);box-shadow:inset 0 0 0 2px var(--c-cor
 .spec-table th,.spec-table td{text-align:left;padding:var(--s-4) var(--s-5);border-bottom:1px solid var(--c-line);vertical-align:top}
 .spec-table th{width:9em;font-weight:var(--w-medium);color:var(--c-ink-2);font-size:var(--fs-small);letter-spacing:.1em}
 .spec-table tr:first-child th,.spec-table tr:first-child td{border-top:1px solid var(--c-line)}
-@media(max-width:760px){.spec-table th,.spec-table td{display:block;width:auto;padding:var(--s-2) var(--s-4)}.spec-table th{padding-top:var(--s-4);border:0}}
+@media(max-width:47.5em){.spec-table th,.spec-table td{display:block;width:auto;padding:var(--s-2) var(--s-4)}.spec-table th{padding-top:var(--s-4);border:0}}
 .form-pending{min-height:200px;display:grid;place-items:center;text-align:center;color:var(--c-ink-2);padding:var(--s-5)}
 .stack>*+*{margin-top:var(--s-5)}
 
@@ -216,6 +216,10 @@ a.theme-namecard:hover{color:var(--c-ink);box-shadow:inset 0 0 0 2px var(--c-cor
 .theme-card .pic img{width:100%;height:100%;object-fit:cover}
 .work-embed{align-content:center;justify-items:center}
 .work-embed blockquote{max-width:100%;margin:0}
+/* 內嵌貼文不分平台同寬：上限 544px（X 最多 550px，取 8 的倍數），再以 4px 取整。
+   取整也避免寬度帶小數時（例如 Windows 縮放 150%）Threads 的右邊框被裁掉。!important 用來蓋過平台寫的行內樣式 */
+.work-embed .twitter-tweet,.work-embed iframe[src*="threads."]{width:min(100%,544px)!important;width:round(down,min(100%,544px),4px)!important;margin-block:0!important}
+.work-embed .twitter-tweet iframe{width:100%!important}
 .work-embed .btn{cursor:pointer}
 .room-range+.room-range{margin-top:var(--s-7)}
 /* 區間標題是分組的分隔列（菱形＋文字＋細線），字級比房號卡小，避免看起來像另一張卡 */
@@ -225,7 +229,7 @@ a.theme-namecard:hover{color:var(--c-ink);box-shadow:inset 0 0 0 2px var(--c-cor
 /* 15 間一組，對應遊戲內的一頁；欄數用 15 的因數，每組都能排滿 */
 .room-grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:var(--s-2);list-style:none;padding:0}
 /* 入住中：深青實心；空房有作品：白底深青框；空房：淡框細字，不可點 */
-.room-cell{display:grid;place-items:center;min-height:48px;background:var(--c-ink);text-decoration:none;color:#fff;font-size:18px;font-weight:var(--w-black);font-variant-numeric:tabular-nums}
+.room-cell{display:grid;place-items:center;min-height:48px;background:var(--c-ink);text-decoration:none;color:#fff;font-size:1.125rem;font-weight:var(--w-black);font-variant-numeric:tabular-nums}
 .room-cell.is-past{background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-ink);color:var(--c-ink)}
 .room-cell.is-empty{background:none;box-shadow:inset 0 0 0 1px var(--c-line);color:var(--c-ink-2);font-weight:var(--w-light)}
 .room-grid a:hover{box-shadow:inset 0 0 0 3px var(--c-coral);color:#fff}
@@ -233,7 +237,7 @@ a.theme-namecard:hover{color:var(--c-ink);box-shadow:inset 0 0 0 2px var(--c-cor
 .room-legend{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);margin-bottom:var(--s-6);padding:0;list-style:none;font-size:var(--fs-small);color:var(--c-ink-2)}
 .room-legend li{display:flex;align-items:center;gap:var(--s-2)}
 .room-legend .room-cell{width:24px;min-height:20px}
-@media(max-width:900px){.room-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:56.25em){.room-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .meta-line{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5);align-items:center}
 .empty{padding:var(--s-8) 0;text-align:center;color:var(--c-ink-2)}
 .preparing{display:grid;place-content:center;justify-items:center;gap:var(--s-3);min-height:360px;padding:var(--s-6);background:var(--c-surface);border:1px solid var(--c-line);text-align:center}

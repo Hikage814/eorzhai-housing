@@ -33,19 +33,20 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
 .dd>div{padding:var(--s-4) var(--s-5);background:#fff;font-size:var(--fs-small)}
 .dd .y{border-top:4px solid var(--c-aqua)}.dd .n{border-top:4px solid var(--c-coral)}
 .dd b{display:block;margin-bottom:var(--s-2)}
-.token{font-family:Consolas,monospace;font-size:12px;background:#fff;padding:1px 6px}
+.token{font-family:Consolas,monospace;font-size:var(--fs-caption);background:#fff;padding:1px 6px}
 .hero-demo{position:relative;height:300px;display:grid;place-items:center;background:var(--g-glow),var(--c-bg);overflow:hidden}
 .hero-demo .trio{position:relative;width:min(640px,100%);height:210px}
 .hero-demo .diamond-frame{position:absolute}
 .hero-demo .a{height:62%;left:2%;top:26%}.hero-demo .b{height:100%;left:50%;translate:-50% 0;z-index:2}.hero-demo .c{height:70%;right:2%;top:12%}
-.hero-demo h3{position:absolute;bottom:14px;z-index:3;font-size:60px;font-weight:900;letter-spacing:.12em;padding-left:.12em;text-shadow:3px 3px 0 var(--c-bg),-3px -3px 0 var(--c-bg),3px -3px 0 var(--c-bg),-3px 3px 0 var(--c-bg)}
+.hero-demo h3{position:absolute;bottom:14px;z-index:3;font-size:min(3.75rem,16vw);font-weight:900;letter-spacing:.12em;padding-left:.12em;text-shadow:3px 3px 0 var(--c-bg),-3px -3px 0 var(--c-bg),3px -3px 0 var(--c-bg),-3px 3px 0 var(--c-bg)}
 .safe{position:relative;aspect-ratio:2/1;background:var(--c-night);color:#fff;display:grid;place-items:center;max-width:640px;font-size:var(--fs-small);text-align:center}
 .safe::before{content:"";position:absolute;inset:25%;border:2px dashed var(--c-aqua)}
 .safe span{position:absolute;left:var(--s-3);top:var(--s-2);color:#cfe3de}
 /* 臨時公告範例：把懸浮改成固定在範例框內 */
 .gift-demo{position:relative;height:400px}
 .gift-demo .gift-float{position:absolute;animation:none}
-@media(max-width:700px){.dd{grid-template-columns:1fr}}
+@media(max-width:47.5em){.spec table{display:block;overflow-x:auto}}
+@media(max-width:43.75em){.dd{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <h2>字體</h2>
   <p class="why">只用一個字體家族 Noto Sans TC，靠字重與字距分出層次：標題用 Black 加寬字距，英文副標用 Thin 加極寬字距，內文用 Regular。</p>
   <div class="stage bg">
-    <p class="h-display" style="font-size:clamp(48px,9vw,110px)">艾歐宅亞</p>
+    <p class="h-display" style="font-size:clamp(min(3rem,16vw),9vw,6.875rem)">艾歐宅亞</p>
     <p class="en" style="margin-top:8px">Eorzhai Housing Project</p>
   </div>
   <table style="margin-top:var(--s-5)">
@@ -106,13 +107,13 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
     <tr><td class="h3">Display</td><td>60 – 160px（大螢幕最大約 258px）</td><td>900</td><td>.12em</td><td>1.0</td><td>僅首頁 Hero 的企劃名稱；視窗夠高時跟著主視覺一起放大</td></tr>
     <tr><td class="h3">H2</td><td>28 – 44px</td><td>700</td><td>.08em</td><td>1.3</td><td>區塊標題</td></tr>
     <tr><td class="h3">H3</td><td>18 – 22px</td><td>700</td><td>.06em</td><td>1.5</td><td>卡片、步驟標題</td></tr>
-    <tr><td>Lead</td><td>16 – 18px</td><td>300</td><td>0</td><td>1.9</td><td>區塊開頭的一句話</td></tr>
+    <tr><td>Lead</td><td>16 – 18px</td><td>400；18px 時 300</td><td>0</td><td>1.9</td><td>區塊開頭的一句話</td></tr>
     <tr><td>Body</td><td>16px</td><td>400</td><td>0</td><td>1.9</td><td>內文，單行最長 34 字</td></tr>
     <tr><td>Small</td><td>14px</td><td>400 / 500</td><td>0</td><td>1.8</td><td>導覽、按鈕、備註</td></tr>
     <tr><td>Caption</td><td>12px</td><td>400</td><td>0</td><td>1.7</td><td>徽章、版權、說明</td></tr>
-    <tr><td>English</td><td>14 – 20px</td><td>100</td><td>.5em</td><td>1.8</td><td>英文副標，只出現在標題旁</td></tr></table>
+    <tr><td>English</td><td>14 – 20px</td><td>300；18px 以上 100</td><td>.5em</td><td>1.8</td><td>英文副標，只出現在標題旁</td></tr></table>
   <div class="dd" style="margin-top:var(--s-5)">
-    <div class="y"><b>要這樣</b>中文內文行高 1.9、單行不超過 34 字。細字重（100、300）只用在 18px 以上或裝飾性英文。</div>
+    <div class="y"><b>要這樣</b>中文內文行高 1.9、單行不超過 34 字。細字重（100、300）只用在 18px 以上；裝飾性英文較小時用 300，不用 100。字級用 <span class="token">rem</span>（本頁的 px 是瀏覽器預設字級下的大小），不寫固定 px，讓文字跟著瀏覽器的字級設定放大。</div>
     <div class="n"><b>不要這樣</b>不用全大寫小標、不在標題中單獨加強一個字、不在每個標題上方加小標籤。</div></div>
 </div></section>
 
@@ -132,7 +133,9 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <table style="margin-top:var(--s-5)">
     <tr><th>項目</th><th>規則</th></tr>
     <tr><td>區塊上下留白</td><td><span class="token">--section-y</span> 64 – 128px；區塊內標題與內容間距 48px（s-7）</td></tr>
-    <tr><td>內容寬度</td><td>一般 1120px；純文字頁（規範、FAQ）720px；左右邊距 20 – 60px</td></tr>
+    <tr><td>內容寬度</td><td>一般 1120px；純文字頁（規範、參觀）720px 置中；首頁 FAQ 寬 720px，左緣對齊其他區塊；左右邊距 20 – 60px，頁尾與內容切齊</td></tr>
+    <tr><td>導覽列寬度</td><td>滿版，只留左右邊距，不對齊 1120px 的內容</td></tr>
+    <tr><td>欄距</td><td>三欄 48px（s-7）；兩欄 64px（s-8）；卡片、側欄與內容 24px（s-5）；房間格 8px（s-2）</td></tr>
     <tr><td>圓角</td><td>預設 0（直角）。僅表單輸入框 2px</td></tr>
     <tr><td>陰影</td><td>全站只有一個：地址卡的浮起陰影。其他元件靠邊框、底色分層</td></tr>
     <tr><td>邊框與分隔線</td><td>1px 淡青線 <span class="token">--c-line</span>；強調用 3 – 6px 的珊瑚橘或以太綠粗線</td></tr></table>
@@ -189,7 +192,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <p class="why">一個畫面只有一個珊瑚橘按鈕。其餘用深青外框或文字連結。</p>
   <div class="stage bg"><div class="row">
     <a class="btn btn-primary" href="#">我要入厝</a><a class="btn btn-secondary" href="#">瀏覽作品</a><a class="link-arrow" href="#">前往貼文</a><a class="btn btn-secondary btn-sm" href="#">我要入厝</a></div></div>
-  <p class="small muted" style="margin-top:var(--s-3)">懸停：兩種按鈕都變深青底白字。鍵盤對焦：3px 外框，淺色底深青、深色底珊瑚橘。按鈕文字用「我要入厝」「瀏覽作品」這類動詞，不用「提交」「了解更多」。</p>
+  <p class="small muted" style="margin-top:var(--s-3)">懸停：兩種按鈕都變深青底白字。鍵盤對焦：3px 外框，淺色底深青、深色底珊瑚橘。按下：所有按鈕縮小到 96%。按鈕文字用「我要入厝」「瀏覽作品」這類動詞，不用「提交」「了解更多」。</p>
   <p class="sub">導覽列</p>
   <div class="stage bg" style="padding:0"><nav class="nav" aria-label="示意"><b style="display:flex;align-items:center;gap:var(--s-3)"><img src="../public/favicon.svg" alt="" width="24" height="24">艾歐宅亞</b>
     <ul><li><a href="#">關於</a></li><li><a href="#">參加流程</a></li><li><a href="#">FAQ</a></li><li><a href="#">當前主題</a></li><li><a href="#">歷期作品</a></li><li><a href="#">房間列表</a></li><li><a href="#">參觀與直播</a></li><li><a href="#">規範</a></li></ul>
@@ -344,13 +347,13 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
       <article class="work"><header class="work-head"><a class="work-room" href="#">31 號室</a></header>
         <div class="work-embed"><p class="small muted">這個平台不提供內嵌預覽。<a href="#">前往貼文</a></p></div></article>
     </div></div></div>
-  <p class="small muted" style="margin-top:var(--s-3)">依序是：載入中（卡片接近畫面時自動載入，不需點擊）、載入失敗（10 秒內沒出現內嵌框）、不支援的平台。標題列左側是房號與作品名（選填），房間頁的卡片右側另標主題名稱；不顯示玩家 ID；卡片沒有頁尾列。每行固定一張、寬度上限 640px。</p>
+  <p class="small muted" style="margin-top:var(--s-3)">依序是：載入中（卡片接近畫面時自動載入，不需點擊）、載入失敗（10 秒內沒顯示；之後貼文載好會自動換回預覽）、不支援的平台。標題列左側是房號與作品名（選填），房間頁的卡片右側另標主題名稱；不顯示玩家 ID；卡片沒有頁尾列。每行固定一張、寬度上限 640px 並置中；上方的走訪提示與說明文字同寬，和卡片左右切齊。內嵌貼文不分平台都是上限 544px、以 4px 取整並置中。</p>
 
   <p class="sub">房號區間導覽（主題頁）與期數選單（房間頁）</p>
   <div class="stage bg"><div class="cols">
     <nav class="room-nav" aria-label="房號區間示意" style="position:static"><p class="small muted">房間</p><ul><li><a href="#" aria-current="page">1–15 號室</a></li><li><a href="#">16–30 號室</a></li><li><a href="#">31–45 號室</a></li></ul></nav>
     <nav class="room-nav" aria-label="期數示意" style="position:static"><p class="small muted">主題</p><ul><li><a href="#" aria-current="true">第二期 主題名稱</a></li><li><span class="no-work">第一期 主題名稱</span></li></ul></nav></div></div>
-  <p class="small muted" style="margin-top:var(--s-3)">桌機在左側並隨捲動固定，窄螢幕改在上方。沒有投稿的期數以灰底顯示、不可點。</p>
+  <p class="small muted" style="margin-top:var(--s-3)">桌機在左側並隨捲動固定，兩種頁面都是寬 160px，與右欄間距 24px；窄螢幕改在上方。沒有投稿的期數以灰底顯示、不可點。</p>
 
   <p class="sub">房號列表（房間總覽）</p>
   <div class="stage bg"><h3 class="range-title">1–2 號室</h3><ul class="room-grid"><li><a href="#"><b>1 號室</b></a></li><li><a href="#"><b>2 號室</b></a></li></ul></div>
@@ -429,7 +432,8 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
   <p class="why">手機優先設計，再往大螢幕放寬。</p>
   <table>
     <tr><th>類別</th><th>規則</th></tr>
-    <tr><td>斷點</td><td>導覽列 1000px 以下收成選單；760px 以下為手機版（流程改直排、卡片單欄）；其餘用 <span class="token">auto-fill</span> 自動排欄，不另設斷點</td></tr>
+    <tr><td>斷點</td><td>導覽列 1000px 以下收成選單；760px 以下為手機版（流程改直排、卡片單欄）；600px 以下表單改單欄、頁尾改直排；房間格 900px 以下由每列 15 間改為 5 間。CSS 用 <span class="token">em</span> 寫（1em＝16px），瀏覽器字級放大時會提早換成窄版</td></tr>
+    <tr><td>放大文字</td><td>瀏覽器字級放大到 200%、視窗寬 320px 時，內容不可超出畫面或被裁切</td></tr>
     <tr><td>Hero 開場</td><td>約 3.9 秒：菱形出現 → 深青牆面滑入 → 珊瑚橘走道由左往右延伸 → 窗光由左上灑進 → 散開露出中央照片，兩側照片展開。標題與按鈕一開始就可用；減少動態時直接顯示三張照片</td></tr>
     <tr><td>Hero 視差</td><td>三個菱形與標題隨捲動與游標輕微位移</td></tr>
     <tr><td>Hero 尺寸</td><td>菱形高度一般為 250 – 470px；視窗夠高時放大，上限 760px，標題依比例放大。手機維持原尺寸</td></tr>
@@ -439,7 +443,7 @@ th{font-weight:var(--w-bold);background:var(--c-surface-2)}
     <tr><td>減少動態</td><td>系統設為「減少動態」時，所有動畫時間歸零（<span class="token">prefers-reduced-motion</span>）</td></tr>
     <tr><td>鍵盤</td><td>所有互動元素可用 Tab 到達；對焦框 3px，淺色底深青、深色底珊瑚橘，不得移除。每頁第一個是「跳到主要內容」；手機選單可用 Esc 關閉</td></tr>
     <tr><td>螢幕閱讀器</td><td>只有圖示的連結與按鈕要有名稱；同名但目的地不同的連結，名稱要分得出來；表單送出後焦點移到有名稱的結果區塊</td></tr>
-    <tr><td>點擊區域</td><td>手機上按鈕、選單與房號區間至少 44 × 44px</td></tr>
+    <tr><td>點擊區域</td><td>手機上按鈕、選單、房號區間與單獨成行的連結，高度至少 44px（按鈕寬度也是）；句子裡與頁尾的文字連結除外</td></tr>
     <tr><td>狀態不靠顏色</td><td>徽章一律是「菱形＋文字」，色條旁一定有文字說明</td></tr>
     <tr><td>圖片</td><td>主題 banner 與 Hero 截圖都要有 <span class="token">alt</span>；裝飾性菱形框用空 alt</td></tr>
     <tr><td>文字疊圖</td><td>Hero 標題疊在截圖上時，用薄荷白描邊（四方向 3px）確保可讀；更換截圖後要再驗證</td></tr>

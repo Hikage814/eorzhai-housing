@@ -44,7 +44,8 @@ const ogImage = new URL('/ogp.jpg', Astro.site).href;
     {demo && <meta name="robots" content="noindex" />}
     {demo && <style is:inline>.demo-flag{position:fixed;left:12px;bottom:12px;z-index:9999;padding:4px 10px;background:#c0392b;color:#fff;font-size:13px;font-weight:700;border-radius:4px;pointer-events:none}</style>}
   </head>
-  <body>
+  <!-- ontouchstart：iOS Safari 要有觸控監聽才會套用 :active -->
+  <body ontouchstart="">
     <a class="skip" href="#main">跳到主要內容</a>
     <Nav />
     <slot />

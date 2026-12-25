@@ -1,4 +1,5 @@
-/* 艾歐宅亞 Components — 依賴 tokens.css */
+/* 艾歐宅亞 Components — 依賴 tokens.css
+   斷點用 em（1em＝16px），瀏覽器字級放大時會提早換成窄版：37.5em＝600px、47.5em＝760px、62.5em＝1000px */
 *{box-sizing:border-box;margin:0}
 body{background:var(--c-bg);color:var(--c-ink);font-family:var(--f-sans);font-size:var(--fs-body);line-height:var(--lh-body)}
 img{max-width:100%;display:block}
@@ -28,8 +29,10 @@ main:focus{outline:none}
 .h-display{font-size:var(--fs-display);font-weight:var(--w-black);letter-spacing:var(--ls-display);line-height:var(--lh-display)}
 .h2{font-size:var(--fs-h2);font-weight:var(--w-bold);letter-spacing:var(--ls-h2);line-height:var(--lh-h2)}
 .h3{font-size:var(--fs-h3);font-weight:var(--w-bold);letter-spacing:var(--ls-h3);line-height:var(--lh-h3)}
-.en{font-size:var(--fs-en);font-weight:var(--w-thin);letter-spacing:var(--ls-en)}
-.lead{font-size:var(--fs-lead);font-weight:var(--w-light);line-height:var(--lh-lead)}
+.en{font-size:var(--fs-en);font-weight:var(--w-light);letter-spacing:var(--ls-en)}
+.lead{font-size:var(--fs-lead);line-height:var(--lh-lead)}
+/* 字級到 18px（視窗 1125px）以上才用更細的字重 */
+@media(min-width:70.3125em){.en{font-weight:var(--w-thin)}.lead{font-weight:var(--w-light)}}
 .small{font-size:var(--fs-small);line-height:var(--lh-small)}
 .muted{color:var(--c-ink-2)}
 
@@ -64,16 +67,18 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .btn-primary:hover{background:var(--c-ink);color:#fff}
 .btn-secondary{background:transparent;color:var(--c-ink);box-shadow:inset 0 0 0 1px var(--c-ink)}
 .btn-secondary:hover{background:var(--c-ink);color:#fff}
-.btn-sm{padding:8px 22px}
+.btn-sm{padding:9px 22px}
+/* 按下時微微縮小；觸控沒有懸停，靠這個回饋 */
+.btn:active:not(:disabled),button:active:not(:disabled),.footer-social a:active{scale:.96}
 .link-arrow{font-weight:var(--w-medium);color:var(--c-aqua-text)}
 
 /* ---- 導覽 ---- */
-.nav{display:flex;justify-content:space-between;align-items:center;gap:var(--s-5);padding:18px var(--gutter)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:var(--s-5);padding:var(--s-4) var(--gutter)}
 .nav b{font-weight:var(--w-black);letter-spacing:.3em}
-.nav ul{display:flex;gap:26px;list-style:none;font-size:var(--fs-small);font-weight:var(--w-medium)}
+.nav ul{display:flex;gap:var(--s-5);list-style:none;font-size:var(--fs-small);font-weight:var(--w-medium)}
 .nav a{color:inherit;text-decoration:none}
 .nav ul a:hover,.nav [aria-current]{color:var(--c-aqua-text);box-shadow:0 2px 0 var(--c-coral)}
-@media(max-width:1000px){.nav ul{display:none}}
+@media(max-width:62.5em){.nav ul{display:none}}
 
 /* ---- 狀態徽章（菱形＋文字，不單靠顏色） ---- */
 .badge{display:inline-flex;align-items:center;gap:.5em;padding:2px 12px 2px 10px;font-size:var(--fs-caption);font-weight:var(--w-medium);letter-spacing:.1em}
@@ -86,7 +91,7 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .badge-end{box-shadow:inset 0 0 0 1px var(--c-ink-2);color:var(--c-ink-2)}
 
 /* ---- JOIN 流程（真的有順序，才用編號） ---- */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6);list-style:none;padding:0;counter-reset:s;position:relative}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-7);list-style:none;padding:0;counter-reset:s;position:relative}
 .steps::before{content:"";position:absolute;left:0;right:0;top:26px;height:1px;background:var(--c-line)}
 .step{position:relative;counter-increment:s;padding-top:var(--s-8)}
 /* 53px＋border-box：菱形中心落在 26.5px，剛好是 1px 連接線的中心（橫排與直排都是） */
@@ -95,9 +100,10 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .step .h3{margin-bottom:var(--s-2)}
 /* Discord 頻道名稱標籤：只是標示，不是連結 */
 .channel{display:inline-block;margin:0 var(--s-1);padding:0 var(--s-2);background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius-field);color:var(--c-ink);line-height:1.6;white-space:nowrap}
-@media(max-width:760px){.steps{grid-template-columns:1fr}.steps::before{left:26px;right:auto;top:0;bottom:0;width:1px;height:auto}.step{padding:0 0 var(--s-6) var(--s-9)}.step::before{top:0}}
+@media(max-width:47.5em){.steps{grid-template-columns:1fr;gap:var(--s-6)}.steps::before{left:26px;right:auto;top:0;bottom:0;width:1px;height:auto}.step{padding:0 0 var(--s-6) var(--s-9)}.step::before{top:0}}
 
-/* ---- FAQ ---- */
+/* ---- FAQ（左緣對齊其他區塊，寬度維持窄欄） ---- */
+.faq{max-width:var(--container-narrow)}
 .faq details{border-top:1px solid var(--c-line)}
 .faq details:last-child{border-bottom:1px solid var(--c-line)}
 .faq summary{list-style:none;cursor:pointer;padding:var(--s-4) var(--s-8) var(--s-4) 0;position:relative;font-weight:var(--w-medium)}
@@ -117,30 +123,30 @@ ul.diamonds li::before{content:"";position:absolute;left:0;top:.7em;width:.55em;
 .tl-pin.reveal{left:calc(100%/2.6*1 - 10px);background:var(--c-ink)}
 /* 今天的位置：只有分線，不放文字 */
 .tl-now{position:absolute;top:-14px;width:3px;height:22px;margin-left:-1.5px;background:var(--c-ink);box-shadow:0 0 0 2px var(--c-bg)}
-@media(max-width:760px){.timeline{grid-template-columns:1fr;gap:var(--s-7)}.tl-pin{display:none}}
+@media(max-width:47.5em){.timeline{grid-template-columns:1fr;gap:var(--s-7)}.tl-pin{display:none}}
 
 /* ---- 主題 banner 卡（作品總覽） ---- */
 .theme-card{display:grid;grid-template-columns:1.4fr 1fr;background:var(--c-surface);text-decoration:none;color:var(--c-ink);transition:box-shadow var(--t)}
 a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 .theme-card .pic{aspect-ratio:16/9;background-size:cover;background-position:center}
 .theme-card .body{padding:var(--s-6);display:grid;align-content:center;gap:var(--s-3)}
-@media(max-width:760px){.theme-card{grid-template-columns:1fr}}
+@media(max-width:47.5em){.theme-card{grid-template-columns:1fr}}
 
 /* ---- 作品卡（核心：引導玩家進遊戲走訪） ---- */
 .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s-5)}
-.work{background:var(--c-surface);border:1px solid var(--c-line);display:grid;grid-template-rows:auto 1fr auto}
+.work{background:var(--c-surface);border:1px solid var(--c-line);display:grid;grid-template:auto 1fr auto/minmax(0,1fr)} /* minmax(0,…)：不讓內嵌貼文撐寬卡片、蓋住右框線 */
 .work-head{display:flex;align-items:baseline;gap:var(--s-3);padding:var(--s-4) var(--s-5) var(--s-3);border-bottom:1px solid var(--c-line)}
-.work-room{font-size:28px;font-weight:var(--w-black);letter-spacing:.06em;line-height:1;color:var(--c-ink);text-decoration:none}
+.work-room{font-size:1.75rem;font-weight:var(--w-black);letter-spacing:.06em;line-height:1;color:var(--c-ink);text-decoration:none}
 .work-room:hover{color:var(--c-aqua-text)}
 .work-theme{font-size:var(--fs-small);color:var(--c-ink-2)}
 .work-embed{min-height:200px;display:grid;place-items:center;padding:var(--s-5);background:var(--c-surface-2);text-align:center}
 .work-embed .btn{background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-ink)}
 /* 窄螢幕縮小左右留白：Threads 嵌入框太窄時，內文右側會被切掉 */
-@media(max-width:600px){.work-embed{padding-inline:var(--s-2)}}
+@media(max-width:37.5em){.work-embed{padding-inline:var(--s-2)}}
 
 /* ---- 分頁 ---- */
 .pager{display:flex;gap:var(--s-2);justify-content:center;list-style:none;padding:0}
-.pager a{display:grid;place-items:center;min-width:44px;height:44px;text-decoration:none;color:var(--c-ink);font-weight:var(--w-medium)}
+.pager a{display:grid;place-items:center;min-width:44px;min-height:44px;text-decoration:none;color:var(--c-ink);font-weight:var(--w-medium)}
 .pager a:hover{box-shadow:inset 0 0 0 1px var(--c-ink)}
 .pager [aria-current]{background:var(--c-ink);color:#fff}
 
@@ -163,7 +169,7 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 .booking[hidden],.form-done[hidden]{display:none}
 .field{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2);align-content:start;min-width:0}
 .field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5)}
-@media(max-width:600px){.field-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:37.5em){.field-row{grid-template-columns:minmax(0,1fr)}}
 /* iOS Safari 的日期欄位有自己的固定寬度，會凸出外框：拿掉原生外觀才會照 width 排版 */
 .field input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%}
 .field input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.9em}
@@ -175,19 +181,20 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 .field input:user-invalid,.field textarea:user-invalid{border:2px solid var(--c-coral-text)}
 .booking .btn{justify-self:start;min-height:48px}
 .booking .btn:disabled{opacity:.6;cursor:wait}
-@media(max-width:600px){.booking .btn{justify-self:stretch}}
+@media(max-width:37.5em){.booking .btn{justify-self:stretch}}
 .form-error{color:var(--c-coral-text);font-weight:var(--w-medium)}
 .form-done{display:grid;justify-items:center;gap:var(--s-4);padding:var(--s-8) var(--s-4);text-align:center}
 .form-done::before{content:"";width:40px;height:40px;background:var(--c-aqua);clip-path:var(--diamond)}
 
 /* ---- 頁尾 ---- */
 .footer{background:var(--c-night);color:#cfe3de;padding:var(--s-8) var(--gutter) var(--s-6);font-size:var(--fs-caption);line-height:var(--lh-caption)}
+.footer>.container{width:min(var(--container),100%)} /* 左右邊距已由 .footer 提供，不重複扣 */
 .footer a{color:#fff;display:inline-block;padding-block:5px}
 .footer .brand{font-size:var(--fs-small);font-weight:var(--w-black);letter-spacing:.3em;color:#fff}
 .footer .brand .en-name{display:inline-block;margin-left:var(--s-2);font-weight:var(--w-light);letter-spacing:.2em;color:#cfe3de}
 .footer .brand .mark svg{display:inline-block;width:28px;height:28px;margin-right:var(--s-3);vertical-align:middle}
-@media(max-width:600px){.footer .brand .en-name{display:block;margin-left:0}}
-.footer small{display:block;margin-top:var(--s-5);color:#9fbdb6}
+@media(max-width:37.5em){.footer .brand .en-name{display:block;margin-left:0}}
+.footer small{display:block;font-size:inherit;margin-top:var(--s-5);color:#9fbdb6}
 /* 上排：名稱＋可點的圖示按鈕；中排：hashtag；下排：聲明。分隔線區開「可操作」與「說明文字」 */
 .footer-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding-bottom:var(--s-5);margin-bottom:var(--s-4);border-bottom:1px solid #9fbdb640}
 .footer-social{display:flex;gap:var(--s-3);list-style:none;padding:0}
@@ -198,22 +205,23 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 /* 社群圖示＋hashtag：成組換行，不拆開；這裡的圖示只標示平台，用較淡的顏色 */
 .footer .tags{white-space:nowrap}
 .footer .tags svg{color:#9fbdb6}
-@media(max-width:600px){.footer-top{flex-direction:column;align-items:flex-start}}
+@media(max-width:37.5em){.footer-top{flex-direction:column;align-items:flex-start}}
 /* 社群圖示 */
 .icon,.footer .tags svg{display:inline-block;width:1.1em;height:1.1em;margin-right:.5em;vertical-align:-.2em;fill:currentColor}
 
 .diamond-frame.plain::before{display:none}
 
 /* 主題頁：左側房號區間導覽（捲動時固定）；窄螢幕改成上方橫排 */
-.room-layout{display:grid;grid-template-columns:120px minmax(0,1fr);gap:var(--s-5);align-items:start}
-/* 每行固定一間房；卡片寬度貼近內嵌貼文並置中 */
-.room-layout .works{grid-template-columns:minmax(0,1fr);width:100%;max-width:640px;margin-inline:auto}
-.room-nav{position:sticky;top:88px}
+.room-layout{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:var(--s-5);align-items:start}
+/* 每行固定一間房；右欄（提示框、說明、卡片）寬度貼近內嵌貼文並置中，左右切齊 */
+.room-layout>.stack,.room-layout>.works{width:100%;max-width:640px;margin-inline:auto}
+.room-layout .works{grid-template-columns:minmax(0,1fr)}
+.room-nav{position:sticky;top:5.5rem}
 .room-nav ul{display:grid;gap:var(--s-1);list-style:none;padding:0;margin-top:var(--s-2)}
 .room-nav a{display:flex;align-items:center;min-height:44px;padding:0 var(--s-3);text-decoration:none;color:var(--c-ink);font-weight:var(--w-medium);white-space:nowrap}
 .room-nav a:hover{box-shadow:inset 0 0 0 1px var(--c-ink)}
 .room-nav [aria-current]{background:var(--c-ink);color:#fff}
-@media(max-width:760px){.room-layout{grid-template-columns:minmax(0,1fr)}.room-nav{position:static}.room-nav ul{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.room-nav a,.room-nav .no-work{justify-content:center}}
+@media(max-width:47.5em){.room-layout{grid-template-columns:minmax(0,1fr)}.room-nav{position:static}.room-nav ul{grid-template-columns:repeat(auto-fill,minmax(6rem,1fr))}.room-nav a,.room-nav .no-work{justify-content:center}}
 
 /* 作品卡標題列：房號、作品名靠左，玩家靠右 */
 .work-title{min-width:0;overflow-wrap:anywhere;font-weight:var(--w-medium)}
@@ -229,12 +237,11 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 }
 @keyframes loading-diamond{0%,80%,100%{opacity:.25;scale:.7}40%{opacity:1;scale:1.15}}
 
-/* 房間頁：左側期數選單較寬、名稱可換行；沒投稿的期數灰底 */
-.period-layout{grid-template-columns:160px minmax(0,1fr)}
+/* 房間頁：期數名稱可換行；沒投稿的期數灰底 */
 .period-layout .room-nav a{white-space:normal}
 .room-nav .no-work{display:flex;align-items:center;min-height:44px;padding:0 var(--s-3);background:#dde2e1;color:var(--c-ink-2);font-weight:var(--w-medium);cursor:default}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:760px){.period-layout{grid-template-columns:minmax(0,1fr)}.period-layout .room-nav ul{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+@media(max-width:47.5em){.period-layout .room-nav ul{grid-template-columns:repeat(auto-fill,minmax(min(8.75rem,100%),1fr))}}
 
 /* 房間頁自介 */
 
@@ -250,7 +257,7 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 /* 懸浮按鈕可能蓋在淺色或深色底上：深青框外再加白邊 */
 .to-top:focus-visible{box-shadow:0 0 0 8px #fff}
 /* 手機版頁尾加高，避免按鈕蓋住版權文字 */
-@media(max-width:600px){.footer{padding-bottom:var(--s-9)}}
+@media(max-width:37.5em){.footer{padding-bottom:var(--s-9)}}
 
 /* 主題頁與房間頁標題區（公版）：主圖置中裁切鋪滿，蓋深青遮罩、白字；任何圖片的色調都壓到同一範圍 */
 .banner-head{position:relative;isolation:isolate;overflow:hidden;background:var(--c-night);color:#fff}
@@ -266,6 +273,6 @@ a.theme-card:hover{box-shadow:inset 0 0 0 2px var(--c-coral)}
 .banner-head .badge-end{box-shadow:inset 0 0 0 1px #cfe3de;color:#cfe3de}
 /* 規範頁的編修紀錄：只留軌跡，小字、預設收合 */
 .rules-log{margin-top:var(--s-7);font-size:var(--fs-caption);line-height:var(--lh-caption);color:var(--c-ink-2)}
-.rules-log summary{cursor:pointer;width:fit-content;padding:var(--s-2) 0}
+.rules-log summary{cursor:pointer;width:fit-content;padding:var(--s-3) 0}
 .rules-log ul{list-style:none;margin:0;padding:0}
 .rules-log p{margin:0}

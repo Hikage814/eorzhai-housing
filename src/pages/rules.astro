@@ -13,7 +13,7 @@ const log = (rulesLog as { date: string; text: string }[]).toSorted((a, b) => b.
     <div class="narrow page-head">
       <header class:list={['sec-head', { 'has-rev': log.length }]}>
         <p class="en">RULES</p><h1 class="h2">厝邊注意事項</h1>
-        {log.length > 0 && <p class="rev"><a href="#log">最後修訂　<time datetime={log[0].date}>{fmtDate(log[0].date)}</time></a></p>}
+        {log.length > 0 && <p class="rev"><a class="tap" href="#log">最後修訂　<time datetime={log[0].date}>{fmtDate(log[0].date)}</time></a></p>}
         {log.length > 1 && (
           <div class="notice warn recent" id="recent" data-date={log[0].date} hidden>
             <p>近期修訂　<time datetime={log[0].date}>{fmtDate(log[0].date)}</time>：{log[0].text}　<a href="#log">查看編修紀錄</a></p>
@@ -104,7 +104,7 @@ const log = (rulesLog as { date: string; text: string }[]).toSorted((a, b) => b.
         </div>
         <div class="join-cta">
           <a class="btn btn-primary" href="/#join">我要入厝</a>
-          <a class="link-arrow" href="/visit">只想參觀或直播？看參觀規範</a>
+          <a class="link-arrow tap" href="/visit">只想參觀或直播？看參觀規範</a>
         </div>
         <details class="rules-log" id="log">
           <summary>編修紀錄</summary>

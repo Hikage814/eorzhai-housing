@@ -21,7 +21,7 @@ const segs = theme && theme.make_start && theme.public_start && theme.public_end
       [day(theme.public_start), day(theme.public_end) + 1],
     ]
   : null;
-const cols = segs?.map(([a, b]) => `minmax(130px,${b - a}fr)`).join(' ');
+const cols = segs?.map(([a, b]) => `minmax(8.125rem,${b - a}fr)`).join(' ');
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 // ABOUT 三欄上方的公會活動照片：把檔案放進 src/assets/about/，命名 1、2、3（jpg／png／webp），一張都沒有時整排隱藏，只放了部分時其餘顯示佔位框
 const aboutFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/about/*.{jpg,jpeg,png,webp}', { eager: true });
@@ -164,14 +164,14 @@ const gift = Date.now() < giftEnd;
         </ol>
         <div class="join-cta">
           <a class="btn btn-primary" href={site.discord} {...ext}>加入 <DiscordIcon />Discord</a>
-          <a class="link-arrow" href="/rules">先看入厝規範與購買條件</a>
+          <a class="link-arrow tap" href="/rules">先看入厝規範與購買條件</a>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
     <section class="section alt" id="faq">
-      <div class="narrow">
+      <div class="container">
         <header class="sec-head"><p class="en">FAQ</p><h2 class="h2">常見問題</h2></header>
         <div class="faq">
           <details open><summary>入厝需要什麼條件？</summary><div class="a">不管你是裝潢愛好者或是裝潢初心者，都歡迎你來參加這個企劃。</div></details>

@@ -13,7 +13,7 @@ const supported = work.platform !== 'other';
   <div class="work-embed">
     {supported
       ? <div class="embed-loading" role="status" aria-label="預覽載入中"><i></i><i></i><i></i></div>
-      : <p class="small muted">這個平台不提供內嵌預覽。<a href={work.post} target="_blank" rel="noopener noreferrer">前往貼文</a></p>}
-    <p class="embed-fail small muted" hidden>預覽載入失敗。<a href={work.post} target="_blank" rel="noopener noreferrer">前往貼文</a></p>
+      : <p class="small muted">這個平台不提供內嵌預覽。<a class="tap" href={work.post} target="_blank" rel="noopener noreferrer">前往貼文</a></p>}
+    <p class="embed-fail small muted" hidden>預覽載入失敗。<a class="tap" href={work.post} target="_blank" rel="noopener noreferrer">前往貼文</a></p>
   </div>
 </article>
